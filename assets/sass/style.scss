@@ -13,17 +13,17 @@
   --color-bg: #fff;
   --color-bg-secondary: #f9f9f9;
   --color-bg-code: #f9f9f9;
-  --color-bg-sidebar: #202020;
+  --color-bg-sidebar: rgba(30, 30, 30, 0.5);
   --color-bg-sidebar-toggle: #555;
   --color-bg-sidebar-toggle-active: #555;
 
   --color-text: #454545;
   --color-text-muted: #676767;
   --color-text-heading: #404040;
-  --color-text-sidebar: #313131;
+  --color-text-sidebar: #f0f0f0;
 
   --color-link: #841212;
-  --color-link-sidebar: #9b0001;
+  --color-link-sidebar: #ff6b6b;
 
   --color-border: #eee;
   --color-border-light: #e5e5e5;
@@ -40,7 +40,7 @@
     --color-bg: #030303;
     --color-bg-secondary: #1e1e1e;
     --color-bg-code: #1e1e1e;
-    --color-bg-sidebar: rgba(0, 0, 0, 0.5);
+    --color-bg-sidebar: rgba(15, 15, 15, 0.5);
     --color-bg-sidebar-toggle: #592424;
     --color-bg-sidebar-toggle-active: #a73031;
 
@@ -400,16 +400,15 @@ main#main {
   font-size: .875rem;
   color: var(--color-text-sidebar);
   border-right: .5px solid var(--color-border-sidebar);
-  background-color: var(--color-bg-sidebar);
   padding-top: env(safe-area-inset-top);
   display: flex;
   flex-direction: column;
-  background: rgba(1, 1, 1, 0.5);
+  background: var(--color-bg-sidebar);
   backdrop-filter: blur(8px);
   /* Hidden off-screen by default */
   transform: translateX(-100%);
   visibility: hidden;
-  transition: transform .2s ease-in-out, visibility .2s ease-in-out;
+  transition: transform .13s ease-in-out, visibility .13s ease-in-out;
 }
 
 .sidebar .footer {
@@ -420,10 +419,6 @@ main#main {
   .sidebar {
     font-size: .75rem;  
   }
-}
-
-.sidebar {
-  background-color: var(--color-link);
 }
 
 .sidebar a {
@@ -645,11 +640,6 @@ del,
 u,
 .underline {
   text-decoration: underline;
-}
-
-
-.sidebar {
-  background-color: var(--color-bg-secondary);
 }
 
 .sidebar-toggle:active,
