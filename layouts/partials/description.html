@@ -3,8 +3,8 @@
 {{- if .IsHome -}}
     {{- $description = site.Params.Description -}}
 {{- else -}}
-    {{- if and (.Params.Description) (ne .Params.Description "") -}}
-        {{- $description = print .Params.Description -}}
+    {{- if and (.Description) (ne .Description "") -}}
+        {{- $description = print .Description -}}
     {{- else if and (.Params.Summary ) (ne .Params.Summary "") -}}
         {{- $description = print .Params.Summary -}}
     {{- else -}}

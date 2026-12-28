@@ -1,6 +1,6 @@
 module github.com/sergeyklay/gohugo-theme-ed/exampleSite
 
-go 1.18
+go 1.27.5
 
 replace github.com/sergeyklay/gohugo-theme-ed => ../
 

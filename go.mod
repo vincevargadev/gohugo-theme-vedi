@@ -1,6 +1,6 @@
 module github.com/vincevargadev/gohugo-theme-vedi
 
-go 1.18
+go 1.27.5
 
 require (
 	github.com/MihaiValentin/lunr-languages v0.0.0-20220731202355-707574c524a6 // indirect

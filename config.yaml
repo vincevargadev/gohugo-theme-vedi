@@ -2,7 +2,7 @@ module:
 
   hugoVersion:
     extended: true
-    min: '0.121.0'
+    min: '0.173.2'
 
   imports:
     - path: github.com/olivernn/lunr.js
