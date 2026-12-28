@@ -11,5 +11,5 @@ Follow these rules for every commit in this repository.
 
 # Local toolchain
 
-- Use Hugo 0.147.9 extended (`~/bin/hugo`, first on PATH). Newer Hugo versions reject deprecated config keys and template APIs still used by the theme.
-- Dart Sass (`sass`) is required for the SCSS pipeline, and Go 1.24+ is required for Hugo modules.
+- Use the latest Hugo extended (`hugo`, currently 0.173.2 via Homebrew). The theme requires Hugo 0.173.2+ and Go 1.27.5+ for Hugo modules.
+- Dart Sass (`sass`) is required for the SCSS pipeline.
