@@ -653,8 +653,11 @@ u,
   color: var(--color-text-muted);
 }
 
-.container a,
-.sidebar-toggle,
+.sidebar-toggle {
+  color: var(--color-accent);
+}
+
+.container a:hover,
 .related-posts li a:hover {
   color: var(--color-accent);
 }
