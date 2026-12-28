@@ -8,3 +8,8 @@ Follow these rules for every commit in this repository.
 - Write for developers with a couple of years of experience in plain, human-readable language. Focus on the end result from the end user's perspective. For developer ergonomics fixes, the developer is the end user.
 - Do not list the files that were changed.
 - Use code or technical terms only when they help clarity (for example a specific CSS property or an argument format), and explain them in plain language.
+
+# Local toolchain
+
+- Use Hugo 0.147.9 extended (`~/bin/hugo`, first on PATH). Newer Hugo versions reject deprecated config keys and template APIs still used by the theme.
+- Dart Sass (`sass`) is required for the SCSS pipeline, and Go 1.24+ is required for Hugo modules.
