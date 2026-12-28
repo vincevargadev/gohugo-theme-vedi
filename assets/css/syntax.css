@@ -5,7 +5,7 @@ hugo gen chromastyles --style=<theme-name>
 
 This file combines two themes for light/dark mode support. The "github" theme
 is used as the default, and "github-dark" is wrapped in a prefers-color-scheme
-media query. If you change themes, also update the pre background in style.scss.
+media query. If you change themes, also update the pre background in style.css.
 */
 
 /* GitHub Light (default) */

@@ -33,8 +33,6 @@ theme by [Alex Gil](https://twitter.com/elotroalex).
 - Automatic table of content generation
 - Simple search functionality
 - Comments system
-
-- Contact form
 - Custom `robots.txt` (changes values based on environment)
 - RSS/Atom/Json Feeds Discovery
 
