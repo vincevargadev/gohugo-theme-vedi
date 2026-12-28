@@ -14,6 +14,12 @@
 # Ignore generated content
 /exampleSite/public
 
+# Generated Hugo resource cache for the example site.
+/resources
+
+# Local deployment configuration (server details and SSH key paths).
+/.release.env
+
 # Files to ignore:
 
 # Temporary lock file while building.

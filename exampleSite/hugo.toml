@@ -29,6 +29,13 @@ refLinksErrorLevel = 'WARNING'
   # Used in site header
   tagline = 'a Hugo theme for software developers'
 
+  # Profile image used in the sidebar and site header
+  sidebarImage = '/profile.webp'
+  mastheadTitleImage = '/profile.webp'
+  mastheadTitle = 'vedi'
+  sidebarIntro = "Hi, I'm vedi."
+  sidebarTagline = 'A Hugo theme for software developers, forked from Ed.'
+
   # Custom footer text on left sidebar. Use HTMl if needed.
   # "&copy;" and "{year}" will be replaced by © and the current year.
   footer = 'Built with <a href="https://github.com/vincevargadev/gohugo-theme-vedi" target="_blank" rel="noopener noreferrer">vedi</a>. Distributed under an MIT license.'
@@ -127,15 +134,25 @@ refLinksErrorLevel = 'WARNING'
     pageRef = '/credits'
     weight = 3
   [[menus.main]]
+    identifier = 'posts'
+    name = 'Posts'
+    pageRef = '/posts'
+    weight = 4
+  [[menus.main]]
+    identifier = 'flutter'
+    name = 'Flutter'
+    pageRef = '/flutter'
+    weight = 5
+  [[menus.main]]
     identifier = 'documentation'
     name = 'Documentation'
     pageRef = '/documentation'
-    weight = 4
+    weight = 6
   [[menus.main]]
     identifier = 'search'
     name = 'Search'
     pageRef = '/search'
-    weight = 5
+    weight = 7
   [[menus.main]]
     identifier = 'github'
     name = 'GitHub Project'
