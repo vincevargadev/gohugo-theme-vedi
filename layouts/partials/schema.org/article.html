@@ -1,9 +1,7 @@
 {{- /* Get schema type. */}}
 {{- $schemaType := "Article" -}}
 
-{{- if (eq .Params.semanticType "contact") -}}
-    {{- $schemaType = "ContactPage" -}}
-{{- else if (eq .Params.semanticType "about") -}}
+{{- if (eq .Params.semanticType "about") -}}
     {{- $schemaType = "AboutPage" -}}
 {{- else if or (eq .Type "post") (eq .Type "posts") -}}
     {{- $schemaType = "BlogPosting" -}}

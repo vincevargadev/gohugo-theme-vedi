@@ -1,23 +1,23 @@
 {
-  "name": "ed",
+  "name": "vedi",
   "version": "0.8.0",
   "private": true,
-  "description": "Ed theme for minimal editions, based on Alex Gil theme.",
+  "description": "vedi theme for software developers, forked from the Ed theme.",
   "keywords": [
     "hugo",
     "theme",
     "minimal"
   ],
-  "homepage": "https://github.com/sergeyklay/gohugo-theme-ed#readme",
+  "homepage": "https://github.com/vincevargadev/gohugo-theme-vedi#readme",
   "bugs": {
-    "url": "https://github.com/sergeyklay/gohugo-theme-ed/issues"
+    "url": "https://github.com/vincevargadev/gohugo-theme-vedi/issues"
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/sergeyklay/gohugo-theme-ed.git"
+    "url": "git+https://github.com/vincevargadev/gohugo-theme-vedi.git"
   },
   "license": "MIT",
-  "author": "Serghei Iakovlev <egrep@protonmail.ch>",
+  "author": "Vince Varga",
   "main": "index.js",
   "scripts": {
     "build": "HUGO_RESOURCEDIR='../resources' HUGO_ENV=production hugo --gc --logLevel info --source=exampleSite --cleanDestinationDir --printUnusedTemplates --printPathWarnings --printMemoryUsage --printI18nWarnings --buildDrafts --buildExpired --buildFuture --forceSyncStatic",

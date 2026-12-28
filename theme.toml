@@ -1,19 +1,19 @@
-name = "Ed"
+name = "vedi"
 license = "MIT"
-licenselink = "https://github.com/sergeyklay/gohugo-theme-ed/blob/main/LICENSE"
-description = "Ed theme for minimal editions, based on Alex Gil theme"
+licenselink = "https://github.com/vincevargadev/gohugo-theme-vedi/blob/main/LICENSE"
+description = "vedi theme for software developers, forked from the Ed theme"
 
 # The home page of the theme, where the source can be found.
-homepage = "https://github.com/sergeyklay/gohugo-theme-ed/"
+homepage = "https://github.com/vincevargadev/gohugo-theme-vedi/"
 
 # If you have a running demo of the theme.
-demosite = "https://gohugo-theme-ed.netlify.app/"
+demosite = "https://vedi.vincevarga.dev/"
 
 tags = [
   "blog",
   "clean",
   "customizable",
-  "ed",
+  "developer",
   "light",
   "minimal",
   "minimalist",
@@ -27,7 +27,6 @@ tags = [
 features = [
   "blog",
   "clean",
-  "comments form",
   "favicon",
   "jsonfeed",
   "minimal",
@@ -43,12 +42,12 @@ features = [
   "simple"
 ]
 
-min_version = "0.121.0"
+min_version = "0.173.2"
 
 # If the theme has a single author.
 [author]
-  name = "Serghei Iakovlev"
-  homepage = "https://serghei.blog/"
+  name = "Vince Varga"
+  homepage = "https://vincevarga.dev/"
 
 # If porting an existing theme.
 [original]

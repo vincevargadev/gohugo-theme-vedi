@@ -1,24 +1,26 @@
-<h1 align=center>Ed | <a href="https://gohugo-theme-ed.netlify.app/?utm_source=github.com&utm_campaign=docs&utm_medium=smm">Demo</a></h1>
+<h1 align=center>vedi | <a href="https://vedi.vincevarga.dev/">Demo</a></h1>
 
-Ed is a [Hugo](http://gohugo.io) theme designed for textual editors based on
-[minimal computing](http://go-dh.github.io/mincomp/) principles, and focused
-on legibility, durability, ease and flexibility.
+vedi is a [Hugo](http://gohugo.io) theme for software developers. It is forked
+from the [Ed](https://github.com/sergeyklay/gohugo-theme-ed) theme by
+[Serghei Iakovlev](https://serghei.blog/), which is designed for textual
+editors based on [minimal computing](http://go-dh.github.io/mincomp/)
+principles, and focused on legibility, durability, ease and flexibility.
 
 ---
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/sergeyklay/gohugo-theme-ed/main/exampleSite/content/documentation/screenshot-home.png" alt="Mockup image" title="Mockup"/>
+  <img src="https://raw.githubusercontent.com/vincevargadev/gohugo-theme-vedi/main/exampleSite/content/documentation/screenshot-home.png" alt="Mockup image" title="Mockup"/>
 </p>
 
 ---
 
-This theme is adopted and finalized with new functionality from
+vedi inherits its foundation from the
 [Jekyll](https://jekyllrb.com) [Ed](https://github.com/minicomp/ed)
 theme by [Alex Gil](https://twitter.com/elotroalex).
 
-## Sample Ed editions
+## Demo
 
-- [Our sample site](https://gohugo-theme-ed.netlify.app/?utm_source=github.com&utm_campaign=docs&utm_medium=smm) is the first edition built with Ed.
+- [Theme showcase](https://vedi.vincevarga.dev/) is the home of the vedi theme.
 
 ## Features
 
@@ -32,15 +34,14 @@ theme by [Alex Gil](https://twitter.com/elotroalex).
 - Metadata in OpenGraph to play nice with social media and search engines
 - Automatic table of content generation
 - Simple search functionality
-- Comments system
 - Custom `robots.txt` (changes values based on environment)
 - RSS/Atom/Json Feeds Discovery
 
-## Installing and using Ed
+## Installing and using vedi
 
-To learn how to install and begin using Ed, please visit our
-[documentation page](https://gohugo-theme-ed.netlify.app/documentation/?utm_source=github.com&utm_campaign=docs&utm_medium=smm).
+To learn how to install and begin using vedi, please visit the
+[documentation page](exampleSite/content/documentation/index.md).
 
 ## License
 
-Ed licensed under the MIT License. See the [LICENSE](https://raw.githubusercontent.com/sergeyklay/gohugo-theme-ed/main/LICENSE) file for more information.
+vedi is licensed under the MIT License. See the [LICENSE](LICENSE) file for more information.

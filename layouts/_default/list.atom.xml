@@ -63,7 +63,7 @@
         {{ end }}
         <link rel="alternate" type="type/html" href="{{ $url }}?utm_source=atom_feed" />
         {{ printf `<title type="html"><![CDATA[%s]]></title>` .Title | safeHTML }}
-        {{/* See: https://discourse.gohugo.io/t/using-regularpages-related-gives-me-keywords-index-support-error/35657?u=egrep */}}
+        {{/* See: https://discourse.gohugo.io/t/using-regularpages-related-gives-me-keywords-index-support-error/35657 */}}
         {{ $related := first 5 (where (where .Site.Pages ".Params.tags" "intersect" .Params.tags) "Permalink" "!=" .Permalink) }}
         {{ range $related }}
             <link href="{{ .Permalink }}?utm_source=atom_feed" rel="related" type="text/html" title="{{ .Title }}" />

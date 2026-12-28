@@ -1,6 +1,6 @@
 ---
 title: Documentation
-author: Alex Gil
+author: Vince Varga
 featuredImage: screenshot-home.png
 ---
 
@@ -12,15 +12,15 @@ featuredImage: screenshot-home.png
 
 This documentation was built with beginners in mind, but has the necessary information for more seasoned producers.
 
-To install and use Ed you will be using your terminal. If you need a refresher, I highly recommend "{{< link src="https://www.computervillage.org/articles/CommandLine.pdf" class="external" target="_blank" hreflang="en" rel="noopener noreferrer" >}}The Command Line Crash Course{{< /link >}}". Working knowledge of HTML and CSS is also taken for granted. If you're new to HTML and CSS, you may want to check out the relevant courses on {{< link src="https://www.codecademy.com/learn/web" class="external" target="_blank" hreflang="en" rel="noopener noreferrer" >}}codecademy.com{{< /link >}}.
+To install and use vedi you will be using your terminal. If you need a refresher, I highly recommend "{{< link src="https://www.computervillage.org/articles/CommandLine.pdf" class="external" target="_blank" hreflang="en" rel="noopener noreferrer" >}}The Command Line Crash Course{{< /link >}}". Working knowledge of HTML and CSS is also taken for granted. If you're new to HTML and CSS, you may want to check out the relevant courses on {{< link src="https://www.codecademy.com/learn/web" class="external" target="_blank" hreflang="en" rel="noopener noreferrer" >}}codecademy.com{{< /link >}}.
 
 ---
 
-## Installing Ed
+## Installing vedi
 
-Before starting, please be sure that you have {{< link src="https://gohugo.io/getting-started/quick-start/#step-1-install-hugo" class="external" target="_blank" hreflang="en" rel="noopener noreferrer" >}}installed Hugo{{< /link >}} and {{< link src="https://gohugo.io/getting-started/quick-start/#step-2-create-a-new-site" class="external" target="_blank" hreflang="en" rel="noopener noreferrer" >}}created a new site{{< /link >}}. After that, you are ready to install Ed.
+Before starting, please be sure that you have {{< link src="https://gohugo.io/getting-started/quick-start/#step-1-install-hugo" class="external" target="_blank" hreflang="en" rel="noopener noreferrer" >}}installed Hugo{{< /link >}} and {{< link src="https://gohugo.io/getting-started/quick-start/#step-2-create-a-new-site" class="external" target="_blank" hreflang="en" rel="noopener noreferrer" >}}created a new site{{< /link >}}. After that, you are ready to install vedi.
 
-Please note, to install Ed, you must have {{< link src="https://golang.org/dl/" class="external" target="_blank" hreflang="en" rel="noopener noreferrer" >}}Go >= 1.12{{< /link >}} installed on your computer. You probably have Go already, but if you don't, the easiest way is probably to install is to follow {{< link src="https://go.dev/doc/install" class="external" target="_blank" hreflang="en" rel="noopener noreferrer" >}}Go installation instruction{{< /link >}}. To check if Go is running on your system enter the following line on your terminal (remember to ignore the `$`):
+Please note, to install vedi, you must have {{< link src="https://golang.org/dl/" class="external" target="_blank" hreflang="en" rel="noopener noreferrer" >}}Go >= 1.27.5{{< /link >}} installed on your computer. You probably have Go already, but if you don't, the easiest way is probably to install is to follow {{< link src="https://go.dev/doc/install" class="external" target="_blank" hreflang="en" rel="noopener noreferrer" >}}Go installation instruction{{< /link >}}. To check if Go is running on your system enter the following line on your terminal (remember to ignore the `$`):
 
 ```bash
 $ go version
@@ -43,7 +43,7 @@ go: to add module requirements and sums:
     go mod tidy
 ```
 
-Take a look inside the `{{< link src="https://github.com/sergeyklay/gohugo-theme-ed/tree/main/exampleSite" class="external" target="_blank" hreflang="en" rel="noopener noreferrer" >}}exampleSite{{< /link >}}` folder of the Ed theme. You'll find a file called `{{< link src="https://github.com/sergeyklay/gohugo-theme-ed/blob/main/exampleSite/hugo.toml" class="external" target="_blank" hreflang="en" rel="noopener noreferrer" >}}hugo.toml{{< /link >}}`. Copy this file in the root directory of your Hugo site. After copying, review the contents of this file and adjust the settings according to your project's needs.
+Take a look inside the `{{< link src="https://github.com/vincevargadev/gohugo-theme-vedi/tree/main/exampleSite" class="external" target="_blank" hreflang="en" rel="noopener noreferrer" >}}exampleSite{{< /link >}}` folder of the vedi theme. You'll find a file called `{{< link src="https://github.com/vincevargadev/gohugo-theme-vedi/blob/main/exampleSite/hugo.toml" class="external" target="_blank" hreflang="en" rel="noopener noreferrer" >}}hugo.toml{{< /link >}}`. Copy this file in the root directory of your Hugo site. After copying, review the contents of this file and adjust the settings according to your project's needs.
 
 By default, when you copy configuration file to the root of your Hugo site, it should contain the following lines:
 
@@ -54,7 +54,7 @@ By default, when you copy configuration file to the root of your Hugo site, it s
   # that are not relevant at the moment
   # ...
   [[module.imports]]
-    path = 'github.com/sergeyklay/gohugo-theme-ed'
+    path = 'github.com/vincevargadev/gohugo-theme-vedi'
 ```
 
 If these lines are missing for some reason, make sure to add them:
@@ -62,7 +62,7 @@ If these lines are missing for some reason, make sure to add them:
 ```toml
 [module]
   [[module.imports]]
-    path = 'github.com/sergeyklay/gohugo-theme-ed'
+    path = 'github.com/vincevargadev/gohugo-theme-vedi'
 ```
 
 Finally, install Hugo Modules using the following command (remember you can copy and paste):
@@ -75,8 +75,8 @@ Your terminal output should look similar to the following:
 
 ```
 go: no module dependencies to download
-go: downloading github.com/sergeyklay/gohugo-theme-ed v0.8.0
-go: added github.com/sergeyklay/gohugo-theme-ed v0.8.0
+go: downloading github.com/vincevargadev/gohugo-theme-vedi v0.8.0
+go: added github.com/vincevargadev/gohugo-theme-vedi v0.8.0
 hugo: downloading modules …
 hugo: collected modules in 5342 ms
 ```
@@ -89,23 +89,23 @@ After installing the theme successfully it requires a just a few more steps to g
 
 If you create a new Hugo project, the `content` folder is blank by default. You can copy the `content` folder from `exampleSite/content` to the project root directory to preview.
 
-To see if Ed is working properly we will take advantage of Hugo's built in server. You can build the first version of your site and run the Hugo server at the same time by entering:
+To see if vedi is working properly we will take advantage of Hugo's built in server. You can build the first version of your site and run the Hugo server at the same time by entering:
 
 ```bash
 $ hugo server
 ```
 
-Copy the url from your terminal log and paste it into your browser of choice. This url usually looks something like this `http://localhost:1313`. At this point you should be looking at your very own working version of Ed:
+Copy the url from your terminal log and paste it into your browser of choice. This url usually looks something like this `http://localhost:1313`. At this point you should be looking at your very own working version of vedi:
 
-{{< img src="screenshot-home.png" alt="Your very own Ed" >}}
+{{< img src="screenshot-home.png" alt="Your very own vedi" >}}
 
 ---
 
 ## Hugo
 
-Ed is a Hugo theme. That means you will need some familiarity with Hugo to take advantage of its full potential. While running a Hugo site is a bit more involved than Wordpress and other similar tools, the payoff in the long term is worth the effort to learn it. If you are new to Hugo, I recommend you take a look at {{< link src="https://strapi.io/blog/guide-to-using-hugo-site-generator" class="external" target="_blank" hreflang="en" rel="noopener noreferrer" >}}A Guide to Using Hugo{{< /link >}} at *Strapi*, {{< link src="https://gohugo.io/hosting-and-deployment/hosting-on-github/" class="external" target="_blank" hreflang="en" rel="noopener noreferrer" >}}Host on GitHub{{< /link >}} on *Hugo Documentation Site* and {{< link src="https://gohugo.io/documentation/" class="external" target="_blank" hreflang="en" rel="noopener noreferrer" >}}Hugo's own documentation{{< /link >}} to start getting a sense of how it works.
+vedi is a Hugo theme. That means you will need some familiarity with Hugo to take advantage of its full potential. While running a Hugo site is a bit more involved than Wordpress and other similar tools, the payoff in the long term is worth the effort to learn it. If you are new to Hugo, I recommend you take a look at {{< link src="https://strapi.io/blog/guide-to-using-hugo-site-generator" class="external" target="_blank" hreflang="en" rel="noopener noreferrer" >}}A Guide to Using Hugo{{< /link >}} at *Strapi*, {{< link src="https://gohugo.io/hosting-and-deployment/hosting-on-github/" class="external" target="_blank" hreflang="en" rel="noopener noreferrer" >}}Host on GitHub{{< /link >}} on *Hugo Documentation Site* and {{< link src="https://gohugo.io/documentation/" class="external" target="_blank" hreflang="en" rel="noopener noreferrer" >}}Hugo's own documentation{{< /link >}} to start getting a sense of how it works.
 
-Once you have gone through these tutorials, you can get started using Ed. Remember to always and only edit content files for your site using {{< link src="https://en.wikipedia.org/wiki/Text_editor" class="external" target="_blank" hreflang="en" rel="noopener noreferrer" >}}a plain text editor{{< /link >}}, and *not* a word processor. I'm composing this file using a plain text editor called {{< link src="https://code.visualstudio.com/" class="external" target="_blank" hreflang="en" rel="noopener noreferrer" >}}Visual Studio Code{{< /link >}}.
+Once you have gone through these tutorials, you can get started using vedi. Remember to always and only edit content files for your site using {{< link src="https://en.wikipedia.org/wiki/Text_editor" class="external" target="_blank" hreflang="en" rel="noopener noreferrer" >}}a plain text editor{{< /link >}}, and *not* a word processor. I'm composing this file using a plain text editor called {{< link src="https://code.visualstudio.com/" class="external" target="_blank" hreflang="en" rel="noopener noreferrer" >}}Visual Studio Code{{< /link >}}.
 
 You should make sure that all your texts have the YAML {{< link src="https://gohugo.io/content-management/front-matter/" class="external" target="_blank" hreflang="en" rel="noopener noreferrer" >}}Front Matter{{< /link >}} (the information at the top of the file). YAML stands for "YAML Ain't Markup Language" --- no disrespect to XML --- and it's the main way that Hugo handles named data. Here's an example of YAML Front Matter:
 
@@ -140,7 +140,7 @@ For more information about all available standard front matter variables, please
 
 ## Markdown and CommonMark
 
-Ed is designed for scholars and amateur editors who want to produce either a clean reading edition or a scholarly annotated edition of a text. The main language we use to write in the Hugo environment is called Markdown. To learn more about the Markdown family, see Dennis Tenen and Grant Wythoff's "{{< link src="http://programminghistorian.org/en/lessons/sustainable-authorship-in-plain-text-using-pandoc-and-markdown" class="external" target="_blank" hreflang="en" rel="noopener noreferrer" >}}Sustainable Authorship in Plain Text using Pandoc and Markdown{{< /link >}}".
+vedi is designed for scholars and amateur editors who want to produce either a clean reading edition or a scholarly annotated edition of a text. The main language we use to write in the Hugo environment is called Markdown. To learn more about the Markdown family, see Dennis Tenen and Grant Wythoff's "{{< link src="http://programminghistorian.org/en/lessons/sustainable-authorship-in-plain-text-using-pandoc-and-markdown" class="external" target="_blank" hreflang="en" rel="noopener noreferrer" >}}Sustainable Authorship in Plain Text using Pandoc and Markdown{{< /link >}}".
 
 By default, Hugo uses a special Markdown processor called Goldmark. The processor can be said to use it's own 'flavor' of Markdown called CommonMark, and sometimes the Markdown syntax will be different than other flavors of Markdown. CommonMark is a rationalized version of Markdown syntax with a spec whose goal is to remove the ambiguities and inconsistency surrounding the original Markdown specification. It offers a standardized specification that defines the common syntax of the language along with a suite of comprehensive tests to validate Markdown implementations against this specification. You can become familiar with the CommonMark syntax in the {{< link src="https://spec.commonmark.org/" class="external" target="_blank" hreflang="en" rel="noopener noreferrer" >}}CommonMark documentation{{< /link >}}. Another way to become familiar is to examine the sample text source files we provided.
 
@@ -148,15 +148,15 @@ By default, Hugo uses a special Markdown processor called Goldmark. The processo
 
 ## Configuring Author Selection
 
-Ed offers flexible author management that adapts to both simple and
+vedi offers flexible author management that adapts to both simple and
 complex content needs. By leveraging Hugo’s templating capabilities and the
 theme’s configuration structure, you can control how authors are displayed
 without redundancy. This section explains how to set up author defaults,
 customize individual posts, and maintain clean frontmatter for your content.
 
-### Author Display in Ed
+### Author Display in vedi
 
-Ed uses the author’s name for displaying attribution on individual post
+vedi uses the author’s name for displaying attribution on individual post
 pages, right below the title. This ensures that readers can easily see who wrote
 the article. Additionally, the author’s name is included in the HTML metadata of
 each page, such as:
@@ -174,14 +174,14 @@ by adding the following setting to your configuration:
 ```
 
 Furthermore, the author is also used in the built-in RSS templates and the feed
-templates provided by the Ed theme. If the author is defined in the site
+templates provided by the vedi theme. If the author is defined in the site
 configuration, it will automatically be included in these feeds, allowing
 subscribers to see the post’s attribution directly within their feed readers.
 
 #### Setting a Global Default Author
 
 In many cases, a site has a primary author for the majority of posts. Instead of
-specifying the author in every single page’s frontmatter, Ed allows you to
+specifying the author in every single page’s frontmatter, vedi allows you to
 define a global default in your Hugo configuration. To set this up, add the
 following snippet to your `hugo.toml` file:
 
@@ -193,12 +193,12 @@ following snippet to your `hugo.toml` file:
 
 This snippet registers `John Doe` as the default author for any post that doesn’t
 explicitly specify an author. Now, when your content files omit the author
-parameter, Ed will automatically use this global setting.
+parameter, vedi will automatically use this global setting.
 
 #### Overriding the Author per Page
 
 For cases where an individual post has a different author or multiple contributors,
-simply include the `author` parameter in the frontmatter of that page. Ed
+simply include the `author` parameter in the frontmatter of that page. vedi
 supports both single-author and multi-author configurations:
 
 - **Single Author:** If a post has one unique author, specify it as a string:
@@ -220,7 +220,7 @@ supports both single-author and multi-author configurations:
   ---
   ```
 
-Ed will format and display these authors appropriately, using commas to
+vedi will format and display these authors appropriately, using commas to
 separate the names.
 
 #### Template Logic and Author Handling
@@ -253,7 +253,7 @@ This ensures consistent and clean display of author names throughout the site.
 #### Important Considerations
 
 - **Default Fallback:** When both the frontmatter and `params.author.name` are
-  empty, Ed will return an empty string, leading to no author being
+  empty, vedi will return an empty string, leading to no author being
   displayed. Always ensure that either the frontmatter or the global
   configuration is populated.
 - **Email and Other Metadata:** While `params.author.email` can be set globally,
@@ -288,7 +288,7 @@ These footnotes can be placed anywhere, but they will always be generated at the
 
 Please note, you need to indent all lines at the same level to make them stay inside the footnote.
 
-At the moment (May 2022) time the footnotes system provided by Hugo does have one limitation: It does not support non-numbered footnotes, and it only allows you to have one set of footnotes for a text. In some cases we have to separate the author's footnotes from our own, in others we want to represent the author's own footnote style. In these cases we have to use custom Ed's shortcode for footnotes. Here's an example:
+At the moment (May 2022) time the footnotes system provided by Hugo does have one limitation: It does not support non-numbered footnotes, and it only allows you to have one set of footnotes for a text. In some cases we have to separate the author's footnotes from our own, in others we want to represent the author's own footnote style. In these cases we have to use custom vedi's shortcode for footnotes. Here's an example:
 
 ```markdown
 ... At this time, Anna,{{</* footnote "fn2" */>}} my intended wife, came on;
@@ -320,15 +320,15 @@ To use a line break in block elements add two spaces after the end of the line w
 
 ## Pages
 
-Your editions are treated as {{< link src="https://gohugo.io/content-management/sections/" class="external" target="_blank" hreflang="en" rel="noopener noreferrer" >}}sections{{< /link >}} or {{< link src="https://gohugo.io/content-management/page-bundles/" class="external" target="_blank" hreflang="en" rel="noopener noreferrer" >}}page bundles{{< /link >}} in Ed. Other web pages in your site exist outside the `content` folder. Default homepage, for example, is constructed from the `index.html` file found on the `layouts` folder of Ed theme.
+Your editions are treated as {{< link src="https://gohugo.io/content-management/sections/" class="external" target="_blank" hreflang="en" rel="noopener noreferrer" >}}sections{{< /link >}} or {{< link src="https://gohugo.io/content-management/page-bundles/" class="external" target="_blank" hreflang="en" rel="noopener noreferrer" >}}page bundles{{< /link >}} in vedi. Other web pages in your site exist outside the `content` folder. Default homepage, for example, is constructed from the `index.html` file found on the `layouts` folder of vedi theme.
 
-You will notice that the homepage in particular has a `.html` file ending instead of a `.md` ending. All template files in Hugo are HTML, and the index behaves as a template file. Although these files are mostly written in HTML, notice that they may contain {{< link src="https://gohugo.io/templates/introduction/" class="external" target="_blank" hreflang="en" rel="noopener noreferrer" >}}template tags{{< /link >}}. To create your own homepage create `index.html` file in project `layouts` folder, making sure that your changes to `index.html` are written in valid HTML. The same goes for all Ed's template files in the `layouts` folder.
+You will notice that the homepage in particular has a `.html` file ending instead of a `.md` ending. All template files in Hugo are HTML, and the index behaves as a template file. Although these files are mostly written in HTML, notice that they may contain {{< link src="https://gohugo.io/templates/introduction/" class="external" target="_blank" hreflang="en" rel="noopener noreferrer" >}}template tags{{< /link >}}. To create your own homepage create `index.html` file in project `layouts` folder, making sure that your changes to `index.html` are written in valid HTML. The same goes for all vedi's template files in the `layouts` folder.
 
 ---
 
 ## Tables of Content
 
-You will find three kinds of Tables of Content in Ed. The first example is in the list of Latest Publications in the Homepage. This list is generated using the {{< link src="https://gohugo.io/templates/introduction/" class="external" target="_blank" hreflang="en" rel="noopener noreferrer" >}}templating language{{< /link >}}. This is one of the major components of Hugo, and I recommend you deepen your knowledge of it if you want to modify the logic that automates much of Ed. Here is the code that generates the Latest Publications list on the homepage:
+You will find three kinds of Tables of Content in vedi. The first example is in the list of Latest Publications in the Homepage. This list is generated using the {{< link src="https://gohugo.io/templates/introduction/" class="external" target="_blank" hreflang="en" rel="noopener noreferrer" >}}templating language{{< /link >}}. This is one of the major components of Hugo, and I recommend you deepen your knowledge of it if you want to modify the logic that automates much of vedi. Here is the code that generates the Latest Publications list on the homepage:
 
 ```html
 <div class="toc">
@@ -363,9 +363,9 @@ The third way is simple as the previous one, but very useful for long texts. If 
 toc: true
 ```
 
-Ed will activate the optional table of content sidebar (`layouts/partials/sidebar-toc.html` in Ed) and move the table of contents to a special sidebar for that page.
+vedi will activate the optional table of content sidebar (`layouts/partials/sidebar-toc.html` in vedi) and move the table of contents to a special sidebar for that page.
 
-The internal links pointing to the right sections in your document are generated from the title names automatically. If you can figure out how Ed accomplishes this trick, you have graduated from the Ed school of minimal editions.
+The internal links pointing to the right sections in your document are generated from the title names automatically. If you can figure out how vedi accomplishes this trick, you have graduated from the vedi school of minimal editions.
 
 ---
 
@@ -398,7 +398,7 @@ This allows you to override or extend the theme’s default styles with your own
 
 ## Comments
 
-Ed theme now supports adding a comments system to your site, enhancing interactive engagement. Currently, the theme supports integration with {{< link src="https://giscus.app/" class="external" target="_blank" hreflang="en" rel="noopener noreferrer" >}}giscus{{< /link >}}.
+vedi theme now supports adding a comments system to your site, enhancing interactive engagement. Currently, the theme supports integration with {{< link src="https://giscus.app/" class="external" target="_blank" hreflang="en" rel="noopener noreferrer" >}}giscus{{< /link >}}.
 
 {{< link src="https://giscus.app/" class="external" target="_blank" hreflang="en" rel="noopener noreferrer" >}}giscus{{< /link >}} is a comments system powered by {{< link src="https://docs.github.com/en/discussions/" class="external" target="_blank" hreflang="en" rel="noopener noreferrer" >}}GitHub Discussions{{< /link >}}. It leverages GitHub's infrastructure to provide a free, open source platform for comments.
 
@@ -441,7 +441,7 @@ You can obtain the `repoId` and `categoryId` by configuring your repository on t
 
 ### Comment Configuration for Content Types
 
-In the Ed theme, comments are disabled by default for all content types to maintain simplicity and focus for users. This includes all posts and pages. This setting helps ensure that comments are only enabled where they are explicitly needed, allowing for more granular control over site interactions.
+In the vedi theme, comments are disabled by default for all content types to maintain simplicity and focus for users. This includes all posts and pages. This setting helps ensure that comments are only enabled where they are explicitly needed, allowing for more granular control over site interactions.
 
 ```toml
 # Default site configuration to disable comments globally
@@ -517,19 +517,16 @@ giscus supports multiple languages, and you can set the desired language for you
 
 ---
 
-This enhancement to the Ed theme allows you to leverage the power of community discussions directly on your site, making it more dynamic and engaging for visitors.
+This enhancement to the vedi theme allows you to leverage the power of community discussions directly on your site, making it more dynamic and engaging for visitors.
 
 For more information on giscus, visit the {{< link src="https://giscus.app/" class="external" target="_blank" hreflang="en" rel="noopener noreferrer" >}}giscus website{{< /link >}}.
 
 ## Getting help
 
-That should do it. If you have suggestions on how to improve Ed, make sure to leave us a line on {{< link src="https://github.com/sergeyklay/gohugo-theme-ed/issues" class="external" target="_blank" hreflang="en" rel="noopener noreferrer" >}}our issues page{{< /link >}}, or send us a pull request. If you run into an issue that isn't answered by this documentation or the `{{< link src="https://github.com/sergeyklay/gohugo-theme-ed/tree/main/exampleSite" class="external" target="_blank" hreflang="en" rel="noopener noreferrer" >}}exampleSite{{< /link >}}`, then visit the {{< link src="https://discourse.gohugo.io/" class="external" target="_blank" hreflang="en" rel="noopener noreferrer" >}}Hugo forum{{< /link >}}. The folks there are helpful and friendly. **Before** asking your question, be sure to read the {{< link src="https://discourse.gohugo.io/t/requesting-help/9132" class="external" target="_blank" hreflang="en" rel="noopener noreferrer" >}}requesting help guidelines{{< /link >}}. Feel free to tag me in your question, my forum username is {{< link src="https://discourse.gohugo.io/u/egrep/summary" class="external" target="_blank" hreflang="en" rel="noopener noreferrer" >}}@egrep{{< /link >}}.
+That should do it. If you have suggestions on how to improve vedi, make sure to leave us a line on {{< link src="https://github.com/vincevargadev/gohugo-theme-vedi/issues" class="external" target="_blank" hreflang="en" rel="noopener noreferrer" >}}our issues page{{< /link >}}, or send us a pull request. If you run into an issue that isn't answered by this documentation or the `{{< link src="https://github.com/vincevargadev/gohugo-theme-vedi/tree/main/exampleSite" class="external" target="_blank" hreflang="en" rel="noopener noreferrer" >}}exampleSite{{< /link >}}`, then visit the {{< link src="https://discourse.gohugo.io/" class="external" target="_blank" hreflang="en" rel="noopener noreferrer" >}}Hugo forum{{< /link >}}. The folks there are helpful and friendly. **Before** asking your question, be sure to read the {{< link src="https://discourse.gohugo.io/t/requesting-help/9132" class="external" target="_blank" hreflang="en" rel="noopener noreferrer" >}}requesting help guidelines{{< /link >}}.
 
 
 Happy editing!
 
-Serghei Iakovlev\
-April 2024
-
-Alex Gil\
-April 2016
+The vedi contributors\
+December 2026

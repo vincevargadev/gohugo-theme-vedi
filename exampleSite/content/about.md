@@ -16,10 +16,10 @@ scholarly digital edition a very costly and therefore limited affair.
 
 
 As we see it, a minimal edition is one that aims to reduce the size and complexity of the back and
-front end while flattening the learning curves for the user and the producer. Out of the box, the Ed
+front end while flattening the learning curves for the user and the producer. Out of the box, the vedi
 theme can help you build a simple reading edition, or a traditional scholarly edition with footnotes
 and a bibliography, without breaking the bank. In our estimate, these are the two most immediately
-useful type of editions for editors and readers. An edition produced with Ed consists of static
+useful type of editions for editors and readers. An edition produced with vedi consists of static
 pages whose rate of decay is substantially lower than database-driven systems. As an added bonus,
 these static pages require less bandwidth. Our hope is that our approach can help beginners and
 veterans deploy beautiful editions with less effort, and that it can help us teach a 'full stack'
@@ -29,10 +29,10 @@ high-quality editions on github.io in large quantities based on the
 {{< link src="http://jonreeve.com/2015/09/introducing-git-lit/" class="external" target="_blank" hreflang="en" rel="noopener noreferrer" >}}git-lit{{< /link >}} model by Jonathan Reeve. We're coming
 for you, Kindle!
 
-## Sample Ed editions.
+## Sample vedi editions.
 
 
-- [Our sample site]({{< ref "/" >}}) is the first edition built with Ed.
+- [Our sample site]({{< ref "/" >}}) is the first edition built with vedi.
 
 ## Current Features
 
@@ -50,9 +50,9 @@ for you, Kindle!
 - RSS/Atom/Json Feeds Discovery
 
 
-## Installing and using Ed
+## Installing and using vedi
 
-To learn how to install and begin using Ed, please visit our
+To learn how to install and begin using vedi, please visit our
 [documentation page]({{< relref "/documentation" >}} "Visit the documentation").
 
 ---
