@@ -13,17 +13,17 @@
   --color-bg: #fff;
   --color-bg-secondary: #f9f9f9;
   --color-bg-code: #f9f9f9;
-  --color-bg-sidebar: rgba(30, 30, 30, 0.5);
+  --color-bg-sidebar: transparent;
   --color-bg-sidebar-toggle: #555;
   --color-bg-sidebar-toggle-active: #555;
 
   --color-text: #454545;
   --color-text-muted: #676767;
   --color-text-heading: #404040;
-  --color-text-sidebar: #f0f0f0;
+  --color-text-sidebar: #454545;
 
   --color-link: #841212;
-  --color-link-sidebar: #ff6b6b;
+  --color-link-sidebar: #841212;
 
   --color-border: #eee;
   --color-border-light: #e5e5e5;
@@ -75,79 +75,6 @@ $break-laptop: 1220px;
 }
 
 
-
-
-// - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -  Placeholder
-// Style the placeholder text of a form element.
-//
-// Usage: @include input-placeholder(#ABB7B7, 15%);
-
-@mixin input-placeholder($color, $alpha) {
-  ::-webkit-input-placeholder {
-    color: lighten($color, $alpha);
-  }
-
-  ::-moz-placeholder {
-    color: lighten($color, $alpha);
-  }
-
-  :-ms-input-placeholder {
-    color: lighten($color, $alpha);
-  }
-
-  :-moz-placeholder {
-    color: lighten($color, $alpha);
-  }
-}
-
-
-// - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - clip-path
-// Create a clipping region that sets what part of an element should be shown.
-//
-// Usage: @include clip-path(
-//             padding-box,
-//             circle(50px at 0 100px),
-//             // ...
-//        );
-
-@mixin clip-path($clip-list...) {
-  // combine the passed transforms into a space separated list
-  $clip-list: join($clip-list, null, space);
-
-  -webkit-clip-path: $clip-list;
-     -moz-clip-path: $clip-list;
-      -ms-clip-path: $clip-list;
-          clip-path: $clip-list;
-}
-
-
-// - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - visually-hidden
-// Visually hides text content for accessibility. This text should
-// only be visible to screen reader users.
-//
-// Usage: @include visually-hidden();
-
-@mixin visually-hidden {
-  // Outside the DOM flow
-  position: absolute !important;
-  // Do not wrap content
-  white-space: nowrap;
-  // Hide borders
-  border: 0;
-  // Nearly collapsed
-  height: 1px;
-  width: 1px;
-  // Remove padding / margin
-  padding: 0;
-  margin: -1px;
-  // Do not allow overflow
-  overflow: hidden;
-  // Hide the 1px x 1px element completely
-  // - clip: old browsers
-  // - clip-path: modern browsers
-  clip: rect(1px, 1px, 1px, 1px);
-  @include clip-path(inset(50%));
-}
 
 
 * {
@@ -383,7 +310,9 @@ main#main {
 */
 
 .sidebar-checkbox {
-  position: absolute;
+  position: fixed;
+  top: 0;
+  left: 0;
   opacity: 0;
   pointer-events: none;
 }
@@ -394,7 +323,7 @@ main#main {
   top: 0;
   bottom: 0;
   width: 16rem;
-  z-index: 300; /* Always above masthead (250) for smooth transitions */
+  z-index: 300;
   overflow-y: auto;
   font-family: "PT Sans", Helvetica, Arial, sans-serif;
   font-size: .875rem;
@@ -404,7 +333,7 @@ main#main {
   display: flex;
   flex-direction: column;
   background: var(--color-bg-sidebar);
-  backdrop-filter: blur(8px);
+  backdrop-filter: blur(10px);
   /* Hidden off-screen by default */
   transform: translateX(-100%);
   visibility: hidden;
@@ -483,7 +412,6 @@ a.sidebar-nav-item:focus {
   }
 }
 
-/* Sidebar toggle - fixed position to escape masthead stacking context */
 .sidebar-toggle {
   display: flex;
   align-items: center;
@@ -495,12 +423,10 @@ a.sidebar-nav-item:focus {
   cursor: pointer;
   border: 1px solid var(--color-border);
   transition: background-color .15s, border-color .15s, box-shadow .15s;
-  /* Fixed position to stay above everything */
   position: fixed;
   top: calc(var(--masthead-padding-y) + env(safe-area-inset-top));
   left: 1rem;
-  z-index: 400; /* Above everything including open sidebar */
-  /* Focus styles for keyboard navigation */
+  z-index: 400;
   &:focus {
     outline: none;
     box-shadow: 0 0 0 3px var(--color-accent);
@@ -533,14 +459,6 @@ a.sidebar-nav-item:focus {
 }
 
 
-/*
-  Slide effect
-
-  Handle the sliding effects of the sidebar and content in one spot, separate from the default
-  styles.
-
-  Using checkbox hack with label in masthead for clean layout integration.
-*/
 
 #sidebar-toggle:checked ~ .sidebar {
   transform: translateX(0);
@@ -654,11 +572,6 @@ u,
 }
 
 .sidebar-toggle {
-  color: var(--color-accent);
-}
-
-.container a:hover,
-.related-posts li a:hover {
   color: var(--color-accent);
 }
 
@@ -777,13 +690,7 @@ template {
 
 .post .byline {
   font-style: italic;
-  font-weight: normal;
-  letter-spacing: 0;
-  margin-top: -.5rem;
-}
-
-.post .byline {
-  margin-bottom: 1rem;
+  font-size: 0.8em;
 }
 
 nav.pagination {
@@ -829,71 +736,42 @@ ul.pager {
   }
 }
 
-// Tags - displayed as simple rectangles at top of posts
-// Categories displayed as plain text links
 .post-categories {
-  font-family: var(--font-body);
-  font-size: 0.9em;
+  font-size: 0.8em;
+}
+
+.post-tags, .post-categories {
   margin-bottom: 0.75em;
-  
-  a {
-    color: var(--color-accent);
-    text-decoration: none;
-    
-    &:hover {
-      text-decoration: underline;
-    }
-  }
 }
 
-// Category page header (plain text style, not pills)
-.category-header {
-  font-family: var(--font-body);
-  margin-bottom: 1.5em;
-  
-  .category-label {
-    color: var(--color-text);
-  }
-  
-  a {
-    color: var(--color-accent);
-    text-decoration: none;
-    
-    &:hover {
-      text-decoration: underline;
-    }
-  }
-}
-
-.post-tags-header {
-  margin-bottom: 1.5em;
-  display: inline-flex;
-}
-
-// Term page header (e.g., tag pages)
 .term-header {
   display: flex;
   align-items: baseline;
   gap: 0.5em;
-  margin-bottom: 1.5em;
+  margin: 0.75em 0 1em;
   flex-wrap: wrap;
-
-  .term-label {
-    font-family: var(--font-body);
-    font-size: 0.9em;
-    color: var(--color-text);
-  }
-
-  .post-tags-header {
-    margin-bottom: 0;
-  }
-  
-  .post-tags li {
-    font-size: 0.85em;
-  }
 }
 
-.post-tags {
+a.tag {
+  text-transform: lowercase;
+  display: inline-block;
+  padding: 0.1em 0.5em;
+  background: transparent;
+  color: var(--color-link);
+  text-decoration: none;
+  font-size: 0.75em;
+  border: 1px solid var(--color-link);
+  border-radius: 9999px;
+  transition: background-color 100ms, color 100ms;
+  font-family: sans-serif;
+
+  &:hover {
+    background: var(--color-link);
+    color: #fff;
+  } 
+}
+
+.tags ul {
   margin: 0;
   padding: 0;
   list-style: none;
@@ -901,32 +779,17 @@ ul.pager {
   display: flex;
   flex-wrap: wrap;
   gap: 0.25em;
-
-  li {
-    font-family: var(--font-heading);
-    font-size: .75em;
+  .terms & {
+    gap: 0.75em;
   }
-
-  a {
-    display: inline-block;
-    padding: 0.1em 0.5em;
-    background: transparent;
-    color: var(--color-accent);
-    text-decoration: none;
-    border: 1px solid var(--color-accent);
-    border-radius: 9999px;
-    transition: background-color 100ms, color 100ms;
-
-    &:hover {
-      background: var(--color-accent);
-      color: #fff;
-    }
+  .tag-count {
+    font-size: 80%;
   }
 }
 
 a.external {
   &:after {
-    background-color: var(--color-accent);
+    background-color: var(--color-link);
     content: "";
     display: inline-flex;
     height: 10px;
@@ -937,29 +800,6 @@ a.external {
             mask-size: cover;
     -webkit-mask-image: url("/img/external-link.svg");
             mask-image: url("/img/external-link.svg");
-  }
-}
-
-ul.tags-cloud {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  max-width: 960px;
-  margin: auto;
-  padding: 2rem 0 1rem;
-  list-style: none;
-  border: 2px solid white;
-  border-radius: 5px;
-
-  .tag {
-    display: flex;
-    align-items: center;
-    margin: 0.25rem 1rem;
-  }
-
-  .tag-link {
-    padding: 5px 5px 0;
-    transition: 0.15s;
   }
 }
 
@@ -1002,14 +842,10 @@ ul.tags-cloud {
   visibility: visible;
 }
 
-.screen-reader-text {
-  @include visually-hidden();
-}
-
-
-
+// Anchor links scroll behind the fixed header. This adds an invisible
+// offset so the target appears below the header, not hidden under it.
+// Needed when a page is opened with a hash (ID) in the URL.
 // https://stackoverflow.com/questions/10732690/offsetting-an-html-anchor-to-adjust-for-fixed-header
-// Only apply anchor offset to content areas and specific anchors, not navigation elements
 main [id]::before,
 .content [id]::before,
 #top-of-site-anchor::before {
@@ -1020,18 +856,30 @@ main [id]::before,
   visibility: hidden;
 }
 
-/* Code */
 code,
 pre {
   font-family: Menlo, Monaco, "Courier New", monospace;
 }
+
 code {
   padding: .25em .5em;
   font-size: 85%;
-  color: #bf616a;
-  background-color: var(--color-bg-secondary);
-  border-radius: 3px;
+  border-radius: 4px;
+
+  // Colors from the GitHub Light theme
+  color: #1f2328;
+  background-color: #f7f7f7;
+
+
+  @media (prefers-color-scheme: dark) {
+    & {
+      // Colors from the GitHub Dark theme
+      color: #e6edf3;
+      background-color: #0d1117;
+    }
+  }
 }
+
 pre {
   display: block;
   margin-top: 0;
@@ -1041,23 +889,11 @@ pre {
   line-height: 1.4;
   white-space: pre;
   overflow-x: auto;
-  background-color: #fff;
 }
-@media (prefers-color-scheme: dark) {
-  pre {
-    background-color: #0d1117;
-  }
-}
+
 pre code {
   padding: 0;
-  font-size: 100%;
-  color: #1f2328;
   background-color: transparent;
-}
-@media (prefers-color-scheme: dark) {
-  pre code {
-    color: #e6edf3;
-  }
 }
 
 /* Pygments via Hugo */
@@ -1095,6 +931,11 @@ pre code {
     outline: none;
     border-color: #5e5e5e;
   }
+
+  @media (prefers-color-scheme: dark) {
+    border-color: #fff;
+    color: #fff;
+  }
 }
 
 .form-item {
@@ -1120,7 +961,9 @@ pre code {
   }
 }
 
-@include input-placeholder(#ABB7B7, 15%);
+::placeholder {
+  color: lighten(#ABB7B7, 15%);
+}
 
 .button {
   display: inline-block;
@@ -1204,6 +1047,48 @@ pre code {
     opacity: 1;
     color: var(--color-accent);
     text-decoration: none;
+  }
+}
+
+.sidebar p.social {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+}
+
+.sidebar p.social a {
+  color: var(--color-text-muted);
+  display: inline-block;
+  line-height: 1;
+  transition: color 0.2s ease;
+}
+
+.sidebar p.social a.github:hover,
+.sidebar p.social a.github:focus {
+  color: #000;
+}
+
+.sidebar p.social a.linkedin:hover,
+.sidebar p.social a.linkedin:focus {
+  color: #2366c2;
+}
+
+.sidebar p.social a.farcaster:hover,
+.sidebar p.social a.farcaster:focus {
+  color: #7959ff;
+}
+
+.sidebar p.social a.x:hover,
+.sidebar p.social a.x:focus,
+.sidebar p.social a.email:hover,
+.sidebar p.social a.email:focus {
+  color: var(--color-text);
+}
+
+@media (prefers-color-scheme: dark) {
+  .sidebar p.social a.github:hover,
+  .sidebar p.social a.github:focus {
+    color: #fff;
   }
 }
 

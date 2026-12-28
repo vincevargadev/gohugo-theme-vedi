@@ -1,24 +1,24 @@
 {{ define "main" }}
 
-{{/* This template is for list of all Tags */}}
-<div class="articles">
-    <h1 class="page-title">
+<div class="articles terms">
+    <h2 class="page-title">
         {{ with .Title }}
             {{ i18n "tag_cloud" . }}
         {{ end }}
-    </h1>
+    </h2>
 
     {{ $tags := site.Taxonomies.tags.ByCount }}
 
-    <div class="tags-wrapper">
-        <ul class="tags-cloud">
+    <div class="tags">
+        <ul>
             {{ range uniq $tags }}
                 {{ if .Term }}
                     {{ $tagURL := printf "tags/%s" .Term | relURL }}
-                    <li class="tag">
-                        <a class="tag-link" href="{{ $tagURL }}">
-                            {{ .Term }} ({{ .Count }})
+                    <li>
+                        <a href="{{ $tagURL }}" class="tag">
+                            {{ .Term }}
                         </a>
+                        <span class="tag-count">{{ .Count }}</span>
                     </li>
                 {{ end }}
             {{ end }}

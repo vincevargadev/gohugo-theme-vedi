@@ -1,38 +1,20 @@
 {{ define "main" }}
+<div class="term">
+    <h2 class="term-header">
+        <span>{{.Data.Singular | title }}:</span>
+        <a href="{{ .Permalink }}" class="{{.Data.Singular}}">{{ .Title }}</a>
+    </h2>
 
-{{/* This template is for list of all publications in a Term (for example a Tag or Category) */}}
-<div class="articles">
-    {{/* Check if this is a category or tag taxonomy */}}
-    {{ if eq .Data.Singular "category" }}
-    {{/* Category display - plain text style */}}
-    <div class="category-header">
-        <span class="category-label">Category:</span>
-        <a href="{{ .Permalink }}">{{ .Title }}</a>
-    </div>
-    {{ else }}
-    {{/* Tag display - pill style */}}
-    <div class="term-header">
-        <span class="term-label">{{ i18n "publications_tagged_label" | default "Publications tagged" }}</span>
-        <span class="post-tags-header">
-            <ul class="post-tags">
-                <li><a href="{{ .Permalink }}">{{ .Title | lower }}</a></li>
-            </ul>
-        </span>
-    </div>
-    {{ end }}
-
-    {{/* Render term content if any */}}
     {{ with .Content }}
-        <div class="section-content">
+        <div class="term-content">
             {{ . }}
         </div>
     {{ end }}
 
-    {{/* Render posts list like mini-toc */}}
-    <div class="toc" role="navigation">
-        <ul class="texts">
+    <div class="term-pages-list" role="navigation">
+        <ul>
             {{ range .Paginator.Pages }}
-                <li class="text-title">
+                <li>
                     {{ partial "post-toc-summary" . }}
                 </li>
             {{ end }}
@@ -40,5 +22,4 @@
         {{ partial "pagination.html" . }}
     </div>
 </div>
-
 {{ end }}

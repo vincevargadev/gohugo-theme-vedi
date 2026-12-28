@@ -1,8 +1,8 @@
 {{ $tags := .Params.Tags | default slice }}
-<ul class="post-tags">
+<ul>
     {{ range $index, $name := sort $tags -}}
         <li>
-            <a href="/tags/{{ (printf "%s" $name) | urlize }}">
+            <a href="/tags/{{ (printf "%s" $name) | urlize }}" class="tag">
                 {{ $name | markdownify }}
             </a>
         </li>

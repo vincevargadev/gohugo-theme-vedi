@@ -94,10 +94,6 @@ refLinksErrorLevel = 'WARNING'
     location = 'Wrocław, Poland'
 
   [params.social]
-    # Array of Facebook Page Admin IDs for Domain Insights
-    facebookAdminIds = []
-    # Facebook Page ID
-    facebookId = ''
     # Twitter username for the website
     twitter = 'egreps'
 

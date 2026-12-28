@@ -5,9 +5,11 @@
         <h1 class="text-title">
             {{ .Params.pageTitle | default .Title }}
         </h1>
+        {{- if not .Date.IsZero }}
         <p class="byline">
             {{ partial "post-meta/date.html" . }}
         </p>
+        {{- end }}
     </header>
 
     {{- with .Params.categories }}
@@ -21,7 +23,7 @@
     {{- end }}
 
     {{- if .Params.Tags }}
-    <div class="post-tags-header">
+    <div class="post-tags tags">
         {{ partial "post-tags.html" . }}
     </div>
     {{- end }}
