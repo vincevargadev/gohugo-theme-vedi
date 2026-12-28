@@ -1,0 +1,9 @@
+# Caddy configuration snippet for vedi.vincevarga.dev
+# This file is deployed to /etc/caddy/conf.d/vedi.vincevarga.dev.caddy
+# The main Caddyfile imports all snippets: import /etc/caddy/conf.d/*.caddy
+
+vedi.vincevarga.dev {
+    root * /var/www/vedi.vincevarga.dev
+    encode gzip
+    file_server
+}
