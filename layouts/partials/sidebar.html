@@ -6,10 +6,10 @@
         <img src="{{site.Params.SidebarImage}}">
     </div>
     <div class="sidebar-item sidebar-intro">
-        <p>{{ site.Params.SidebarIntro }}</p>
+        <p>{{ site.Params.SidebarIntro | safeHTML }}</p>
     </div>
     <div class="sidebar-item sidebar-tagline">
-        <p>{{ site.Params.SidebarTagline}}</p>
+        <p>{{ site.Params.SidebarTagline | safeHTML }}</p>
     </div>
 
     <nav class="sidebar-nav">

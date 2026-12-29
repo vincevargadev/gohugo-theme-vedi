@@ -318,10 +318,6 @@ main#main {
   padding: 0rem 1rem 0.8rem 1rem;
 }
 
-.sidebar-intro {
-  font-style: italic;
-}
-
 .sidebar-item p:last-child {
   margin-bottom: 0;
 }

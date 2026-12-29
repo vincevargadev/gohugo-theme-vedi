@@ -33,8 +33,8 @@ refLinksErrorLevel = 'WARNING'
   sidebarImage = '/profile.webp'
   mastheadTitleImage = '/profile.webp'
   mastheadTitle = 'vedi'
-  sidebarIntro = "Hi, I'm vedi."
-  sidebarTagline = 'A Hugo theme for software developers, forked from Ed.'
+  sidebarIntro = 'veni, vedi, <em>vici</em>'
+  sidebarTagline = '<em>vedi</em> is a lightweight, beautiful Hugo theme for software developers and other technical content writers. Batteries included.'
 
   # Custom footer text on left sidebar. Use HTMl if needed.
   # "&copy;" and "{year}" will be replaced by © and the current year.
@@ -91,7 +91,7 @@ refLinksErrorLevel = 'WARNING'
     location = 'Munich, Germany'
 
   [params.social]
-    github = 'https://github.com/vincevargadev'
+    github = 'https://github.com/vincevargadev/gohugo-theme-vedi'
     linkedin = 'https://linkedin.com/in/vincevargadev'
     x = 'https://x.com/vincevargadev'
     farcaster = 'https://farcaster.xyz/vincevargadev'
@@ -142,6 +142,11 @@ refLinksErrorLevel = 'WARNING'
     identifier = 'documentation'
     name = 'Documentation'
     pageRef = '/documentation'
+    weight = 5
+  [[menus.main]]
+    identifier = 'known-issues'
+    name = 'Known Issues'
+    pageRef = '/known-issues'
     weight = 6
   [[menus.main]]
     identifier = 'search'
