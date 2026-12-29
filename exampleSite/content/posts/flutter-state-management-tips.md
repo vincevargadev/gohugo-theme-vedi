@@ -11,6 +11,8 @@ categories:
   - Tutorials
 ---
 
+This page is AI-generated fake content for theme demonstration purposes.
+
 State is simply the data your app needs to remember: a counter value, the
 items in a shopping cart, or whether the user is signed in. Flutter widgets are
 immutable descriptions of the UI, so when state changes, Flutter rebuilds the

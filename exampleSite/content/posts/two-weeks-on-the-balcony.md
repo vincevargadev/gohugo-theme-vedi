@@ -6,6 +6,8 @@ tags:
   - personal
 ---
 
+This page is AI-generated fake content for theme demonstration purposes.
+
 I'm taking the next two weeks off. The plan is gloriously small: sit on my
 balcony, eat fresh blueberries, read a good book, and leave my phone on silent.
 

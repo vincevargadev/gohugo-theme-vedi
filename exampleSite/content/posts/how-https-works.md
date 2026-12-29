@@ -10,6 +10,8 @@ tags:
   - diagrams
 ---
 
+This page is AI-generated fake content for theme demonstration purposes.
+
 HTTPS is simply HTTP sent inside a TLS connection. Before your browser sends a
 password, a cookie, or even the first request for a web page, it and the server
 run a short conversation called the TLS handshake. The handshake agrees on

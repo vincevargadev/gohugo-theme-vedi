@@ -11,6 +11,8 @@ categories:
   - Tutorials
 ---
 
+This page is AI-generated fake content for theme demonstration purposes.
+
 In Rust, an `async` function does not run when you call it. Calling it returns
 a `Future`, which is a value representing work that will finish later. The
 `.await` operator is where that future gets polled, and where the current task

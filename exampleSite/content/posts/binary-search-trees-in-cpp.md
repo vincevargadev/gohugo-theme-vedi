@@ -10,6 +10,8 @@ tags:
   - algorithms
 ---
 
+This page is AI-generated fake content for theme demonstration purposes.
+
 A binary search tree (BST) stores keys in order: every key in a node's left
 subtree is smaller, and every key in its right subtree is larger. If the tree
 stays roughly balanced, a lookup visits only a handful of nodes. If it does

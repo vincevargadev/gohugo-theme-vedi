@@ -10,6 +10,8 @@ tags:
   - mathjax
 ---
 
+This page is AI-generated fake content for theme demonstration purposes.
+
 Organic chemistry has a reputation for names that look like passwords. Once
 you spot the pattern, much of it turns out to be simple counting — and benzene
 is a nice reminder that a simple drawing can hide a subtler story about

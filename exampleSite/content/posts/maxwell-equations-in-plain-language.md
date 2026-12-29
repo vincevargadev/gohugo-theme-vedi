@@ -10,6 +10,8 @@ tags:
   - mathjax
 ---
 
+This page is AI-generated fake content for theme demonstration purposes.
+
 Maxwell's equations are four equations that describe how electric and magnetic
 fields behave, how charges and currents create them, and how the two fields
 affect each other. They are compact enough to fit on a T-shirt, yet they explain
