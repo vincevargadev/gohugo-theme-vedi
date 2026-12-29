@@ -3,9 +3,10 @@
     tex: {
       displayMath: [['\\[', '\\]'], ['$$', '$$']],
       inlineMath: [['\\(', '\\)']],
+      packages: { '[+]': ['mhchem'] },
     },
     loader: {
-      load: ['ui/safe']
+      load: ['[tex]/mhchem', 'ui/safe']
     },
   };
 </script>
