@@ -36,4 +36,12 @@
         </a>
         {{- end -}}
     </p>
+    {{- with site.Menus.feeds }}
+    <p class="feeds">
+        {{- range $index, $feed := . }}
+            {{- if $index }}<span class="feed-separator" aria-hidden="true">&middot;</span>{{ end }}
+            <a href="{{ $feed.URL }}" data-feed-type="{{ $feed.Identifier }}">{{ $feed.Name }}</a>
+        {{- end }}
+    </p>
+    {{- end }}
 </div>

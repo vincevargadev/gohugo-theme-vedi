@@ -8,10 +8,6 @@ This page lists known limitations and unfinished work in *vedi* and its showcase
 
 - Light and dark mode follow the operating system setting. There is no manual light/dark toggle yet.
 
-## Feeds
-
-- The showcase publishes RSS 2.0, Atom, and JSON feeds. RSS is the format most feed readers and services support. Atom and JSON are inherited from the Ed theme, and whether they are worth keeping is still being reviewed. All three remain enabled for now.
-
 ## Documentation and feature list
 
 - The README, About page, and documentation still describe many inherited Ed features. They do not yet clearly list the new features of *vedi* (such as automatic light and dark mode) or explain the theme's focus on software developers.

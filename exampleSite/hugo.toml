@@ -33,7 +33,7 @@ refLinksErrorLevel = 'WARNING'
   sidebarImage = '/profile.webp'
   mastheadTitleImage = '/profile.webp'
   mastheadTitle = 'vedi'
-  sidebarIntro = 'veni, vedi, <em>vici</em>'
+  sidebarIntro = 'veni, <em>vedi</em>, vici'
   sidebarTagline = '<em>vedi</em> is a lightweight, beautiful Hugo theme for software developers and other technical content writers. Batteries included.'
 
   # Custom footer text on left sidebar. Use HTMl if needed.
@@ -172,7 +172,7 @@ refLinksErrorLevel = 'WARNING'
     weight = 2
   [[menus.feeds]]
     identifier = 'json'
-    name = 'Json Feed'
+    name = 'JSON Feed'
     url = '/feed.json'
     weight = 3
 

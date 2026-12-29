@@ -24,14 +24,6 @@
                 {{- print .Name | safeHTML -}}
             </a>
         {{- end }}
-
-
-
-        {{- range site.Menus.feeds }}
-            <a class="sidebar-nav-item" href="{{ .URL }}" data-feed-type="{{ .Identifier }}">
-                {{- print .Name | safeHTML -}}
-            </a>
-        {{- end }}
     </nav>
 
     {{ partial "footer" . }}
