@@ -139,11 +139,6 @@ refLinksErrorLevel = 'WARNING'
     pageRef = '/posts'
     weight = 4
   [[menus.main]]
-    identifier = 'flutter'
-    name = 'Flutter'
-    pageRef = '/flutter'
-    weight = 5
-  [[menus.main]]
     identifier = 'documentation'
     name = 'Documentation'
     pageRef = '/documentation'
