@@ -2,6 +2,14 @@
 title: Credits
 ---
 
+### {{< link src="https://vincevarga.dev/about/" class="external" target="_blank" hreflang="en" rel="noopener noreferrer" >}}Vince Varga{{< /link >}} | Software Engineer
+
+Vince Varga is a software engineer with over 10 years of experience. Vince has worked as a full-stack software developer on data pipelines, web frontends and backends, and mobile apps. He studied Physics at the Budapest University of Technology and Economics. He forked the Hugo Ed theme to create *vedi*, where he focuses on design changes and ergonomics updates for software developers and people writing technical or scientific posts with code, Mermaid diagrams, math, physics, or chemistry.
+
+---
+
+*The credits below are copied verbatim from the Hugo Ed theme (`gohugo-theme-ed`), which carried them over from the Jekyll Ed theme. They include people who worked on the original Ed themes, contributed search, metadata, or styling, built the Poole/Lanyon base themes, or collaborated on the Minimal Editions project. The list is not exhaustive.*
+
 ### {{< link src="https://www.linkedin.com/in/egrep/" class="external" target="_blank" hreflang="en" rel="noopener noreferrer" >}}Serghei Iakovlev{{< /link >}} | Software Engineer
 
 Serghei Iakovlev is a software engineer with 20 years of experience in IT who enjoys finding elegant solutions to non-trivial problems. Serghei focused on the goal and driven by visual sophistication and laser-sharp precision, he takes pride in every finished project, and never stop learning along the way. Serghei work as the Head Of Development with 20 teams of 90+ engineers to develop {{< link src="https://airslate.com" class="external" target="_blank" hreflang="en" rel="noopener noreferrer" >}}airSlate{{< /link >}} --- better nocode workflow automation platform.
