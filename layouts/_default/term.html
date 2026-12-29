@@ -2,7 +2,7 @@
 <div class="term">
     <h2 class="term-header">
         <span>{{.Data.Singular | title }}:</span>
-        <a href="{{ .Permalink }}" class="{{.Data.Singular}}">{{ .Title }}</a>
+        <a href="{{ .RelPermalink }}" class="{{.Data.Singular}}">{{ .Title }}</a>
     </h2>
 
     {{ with .Content }}
