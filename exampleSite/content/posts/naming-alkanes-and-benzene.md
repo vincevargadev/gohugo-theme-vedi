@@ -1,7 +1,7 @@
 ---
-title: "Naming Organic Molecules: From Methane to Benzene"
+title: "Naming Organic Molecules: From Methane to Ethene"
 date: 2026-04-22
-description: "How alkane names encode the number of carbon atoms, how to draw a simple molecule with MathJax, and what the circle inside a benzene ring really means."
+description: "How alkane names encode carbon atoms, how to draw condensed structures with MathJax, and how double bonds work in ethene."
 math: true
 tags:
   - chemistry
@@ -13,9 +13,8 @@ tags:
 This page is AI-generated fake content for theme demonstration purposes.
 
 Organic chemistry has a reputation for names that look like passwords. Once
-you spot the pattern, much of it turns out to be simple counting — and benzene
-is a nice reminder that a simple drawing can hide a subtler story about
-electrons.
+you spot the pattern, much of it turns out to be simple counting — with a few
+suffixes that tell you how the carbons are connected.
 
 <!--more-->
 
@@ -76,30 +75,6 @@ The same pattern continues as the chains get longer, which is why the prefixes
 in the table are worth memorizing. Once you know that *oct-* means eight, octane
 and octanol stop looking arbitrary.
 
-## Benzene: the ring with a circle
-
-Benzene has the formula \(\ce{C6H6}\). Its six carbon atoms form a planar
-hexagon, and each carbon is bonded to two neighboring carbons in the ring and
-to one hydrogen atom. Every carbon also contributes one electron to a set of
-\(\pi\) electrons that are shared around the entire ring.
-
-Chemists draw benzene in two common ways:
-
-- **Kekulé structure:** a hexagon with alternating single and double bonds.
-- **Delocalized structure:** a hexagon with a circle inside.
-
-The circle does not represent an oxygen atom, and it is not a separate particle
-trapped in the middle. Benzene contains only carbon and hydrogen. The circle is
-a shorthand for the six \(\pi\) electrons being *delocalized*: they are spread
-around the whole ring instead of sitting in three fixed double bonds.
-
-That delocalization makes benzene the simplest aromatic compound. Aromatic
-rings are cyclic, planar, and fully conjugated, with \(4n+2\) \(\pi\) electrons;
-for benzene, \(n=1\) gives six. The extra stability is why benzene tends to
-undergo substitution reactions that keep the ring intact rather than addition
-reactions that break it. The older German name *benzol* still shows up in some
-places, but the systematic name is benzene.
-
 ## Beyond the suffixes
 
 Alkanes are only the beginning. Change the suffix and the same carbon-counting
@@ -107,7 +82,19 @@ prefixes keep working: *-ene* marks a double bond, as in ethene, and *-yne* mark
 a triple bond, as in ethyne. Numbers and additional suffixes then describe
 functional groups and where they sit on the chain.
 
+Here is ethene, also commonly called ethylene, with a double bond drawn by
+MathJax:
+
+\[
+\ce{H2C=CH2}
+\]
+
+The two carbons share a double bond, shown by the two lines of the `=` sign.
+For comparison, ethane is \(\ce{CH3-CH3}\), with only a single bond between the
+carbons. The double bond makes ethene planar and more reactive than ethane, and
+it is the building block for polyethylene.
+
 Still, the next time a name like hexane or octane shows up, you already know
-half the story: count the carbons. Benzene adds the twist — sometimes a ring
-shares its electrons around the whole molecule, and a single circle says all of
-that at once.
+half the story: count the carbons. Then check the suffix — *-ane*, *-ene*, or
+*-yne* — and you know whether the carbons are joined by single, double, or
+triple bonds.
