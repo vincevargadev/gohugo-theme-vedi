@@ -1,6 +1,6 @@
 ---
 title: "Maxwell's Equations in Plain Language"
-date: 2026-02-06
+date: 2026-07-19
 description: "A tour of Maxwell's equations: what each one says, how they simplify when nothing is moving, and where the classical picture breaks down."
 math: true
 tags:

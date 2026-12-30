@@ -1,6 +1,6 @@
 ---
 title: "How HTTPS Works: A TLS Handshake in Plain English"
-date: 2026-01-18
+date: 2026-08-11
 description: "What the padlock in your browser actually means, how a certificate proves a server's identity, and how TLS 1.3 sets up an encrypted connection."
 tags:
   - tls

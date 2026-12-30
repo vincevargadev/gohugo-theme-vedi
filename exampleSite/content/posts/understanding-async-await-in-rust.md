@@ -1,6 +1,6 @@
 ---
 title: "Understanding async/await in Rust"
-date: 2026-08-11
+date: 2026-03-14
 description: "What .await does to a Rust future, with practical examples for timers, HTTP requests, concurrent tasks, and a small TCP server."
 tags:
   - rust

@@ -1,6 +1,6 @@
 ---
 title: "Two Weeks on the Balcony"
-date: 2026-07-19
+date: 2026-02-06
 description: "A short note about the next two weeks: a balcony, fresh blueberries, and very little else."
 tags:
   - personal

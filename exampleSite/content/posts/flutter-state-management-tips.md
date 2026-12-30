@@ -1,6 +1,6 @@
 ---
 title: "Flutter State Management: StatefulWidget, InheritedWidget, and Beyond"
-date: 2026-03-14
+date: 2026-01-18
 description: "How built-in Flutter state management works with StatefulWidget and InheritedWidget, what InheritedTheme adds, and which packages to consider next."
 tags:
   - flutter
