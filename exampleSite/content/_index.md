@@ -40,9 +40,7 @@ Installation and configuration instructions are in the
 - Built-in client-side search powered by Lunr
 - RSS 2.0, Atom, and JSON Feed output
 - Open Graph, Twitter Card, and Schema.org metadata
-- Lightweight frontend using plain CSS and vanilla JavaScript: approx. 19 KiB
-  total (17 KiB CSS, 2 KiB JS) on a regular page; search, MathJax, and Mermaid
-  pages load more
+- Lightweight: approx. 5 KiB gzipped (4 KiB CSS, 1 KiB JS; search, MathJax, and Mermaid pages load more)
 - Tags, categories, tag pages, and pagination
 - Automatic table of contents in the sidebar or as a shortcode
 - Heading anchor links for sharing sections
