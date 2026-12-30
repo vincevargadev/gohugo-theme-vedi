@@ -422,7 +422,7 @@ Or list multiple authors:
 
 ```yaml
 ---
-title: "Collaborative Article"
+title: "Article with Multiple Authors"
 author:
   - Jane Smith
   - John Doe
@@ -516,18 +516,20 @@ separator row:
 ```markdown
 | Operation | Average case | Worst case |
 | :--- | :---: | ---: |
-| Search | \(O(\log n)\) | \(O(n)\) |
-| Insert | \(O(\log n)\) | \(O(n)\) |
-| Delete | \(O(\log n)\) | \(O(n)\) |
+| Hash table lookup | \(O(1)\) | \(O(n)\) |
+| Quicksort | \(O(n \log n)\) | \(O(n^2)\) |
+| Dynamic array append | \(O(1)\) | \(O(n)\) |
+| Binary search | \(O(\log n)\) | \(O(\log n)\) |
 ```
 
 renders as:
 
 | Operation | Average case | Worst case |
 | :--- | :---: | ---: |
-| Search | \(O(\log n)\) | \(O(n)\) |
-| Insert | \(O(\log n)\) | \(O(n)\) |
-| Delete | \(O(\log n)\) | \(O(n)\) |
+| Hash table lookup | \(O(1)\) | \(O(n)\) |
+| Quicksort | \(O(n \log n)\) | \(O(n^2)\) |
+| Dynamic array append | \(O(1)\) | \(O(n)\) |
+| Binary search | \(O(\log n)\) | \(O(\log n)\) |
 
 Wide tables scroll or wrap according to the browser width. Keep cells short
 when possible.
@@ -546,6 +548,16 @@ Footnotes are rendered at the bottom of the page.[^note]
 
 [^note]: This is the footnote text. Footnotes can span multiple lines by
     indenting continuation lines.
+
+[^short]: Short and sweet.
+
+[^rich]: A footnote with `inline code`, **bold text**, *italic text*, and
+    inline math \(a^2 + b^2 = c^2\).
+
+One more example footnote is very short.[^short]
+
+A richer footnote can include `inline code`, **bold text**, *italic text*, and
+inline LaTeX math \(a^2 + b^2 = c^2\).[^rich]
 
 *vedi* also provides shortcodes for custom, author-separated footnotes when you
 need more than one footnote series:
@@ -651,13 +663,21 @@ by Chroma work without extra configuration.
 
 ### Programming languages
 
+Only a few popular languages have examples here. Syntax highlighting is
+provided by [Chroma](https://github.com/alecthomas/chroma), the highlighter
+built into Hugo, so Chroma determines which languages are supported. Many more
+languages work by using their fence identifier, including Lua, PHP, Ruby,
+Scala, SQL, Haskell, and Elixir.
+
 #### C
 
 ```c
 #include <stdbool.h>
 
+/* A right triangle satisfies a^2 + b^2 = c^2. */
 bool is_right_triangle(int a, int b, int c) {
     int x = a, y = b, z = c;
+    /* Sort the sides so z is the hypotenuse. */
     if (x > y) { int t = x; x = y; y = t; }
     if (y > z) { int t = y; y = z; z = t; }
     if (x > y) { int t = x; x = y; y = t; }
@@ -671,6 +691,7 @@ bool is_right_triangle(int a, int b, int c) {
 #include <algorithm>
 #include <vector>
 
+// Return the second-largest value, or a default value for short inputs.
 template <typename T>
 T second_largest(std::vector<T> values) {
     if (values.size() < 2) return T{};
@@ -682,7 +703,9 @@ T second_largest(std::vector<T> values) {
 #### Rust
 
 ```rust
+// Check whether two words contain the same letters.
 fn is_anagram(a: &str, b: &str) -> bool {
+    // Sort the characters of both words before comparing them.
     let mut left: Vec<char> = a.chars().collect();
     let mut right: Vec<char> = b.chars().collect();
     left.sort_unstable();
@@ -701,9 +724,11 @@ import (
     "strings"
 )
 
+// wordCount counts how often each word appears in text.
 func wordCount(text string) map[string]int {
     counts := make(map[string]int)
     for _, word := range strings.Fields(text) {
+        // Normalize words so "Go" and "go" count together.
         counts[strings.ToLower(word)]++
     }
     return counts
@@ -717,17 +742,11 @@ func main() {
 #### Java
 
 ```java
-import java.util.List;
-
-public class Greeter {
-    private final String name;
-
-    public Greeter(String name) {
-        this.name = name;
-    }
-
-    public String greet(List<String> topics) {
-        return "Hello " + name + ", today we cover " + String.join(", ", topics);
+// A factory that creates factories, because enterprise.
+public class AbstractFactoryFactory {
+    public static void main(String[] args) {
+        // TODO: delegate this to AbstractFactoryFactoryFactory.
+        System.out.println("Hello from the AbstractFactoryFactory!");
     }
 }
 ```
@@ -735,23 +754,30 @@ public class Greeter {
 #### Kotlin
 
 ```kotlin
-data class Article(val title: String, val tags: List<String>)
+package com.example.greeting
 
-fun articlesForTag(articles: List<Article>, tag: String): List<Article> =
-    articles.filter { tag in it.tags }
+import android.os.Bundle
+import android.widget.TextView
+import androidx.appcompat.app.AppCompatActivity
 
-fun main() {
-    val sample = listOf(Article("HTTP", listOf("web", "http")))
-    println(articlesForTag(sample, "web").map { it.title })
+// A minimal Android activity that shows a greeting.
+class MainActivity : AppCompatActivity() {
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        // Set the content view directly instead of inflating a layout file.
+        setContentView(TextView(this).apply { text = "Hello, Android!" })
+    }
 }
 ```
 
 #### JavaScript
 
 ```javascript
+// Fetch a list of posts and parse the response as JSON.
 async function loadPosts(url) {
   const response = await fetch(url);
   if (!response.ok) {
+    // Throw so callers can handle a failed request.
     throw new Error(`Request failed: ${response.status}`);
   }
   return response.json();
@@ -761,12 +787,14 @@ async function loadPosts(url) {
 #### TypeScript
 
 ```typescript
+// Shape of a post returned by the API.
 type Post = {
   title: string;
   tags: string[];
   published: boolean;
 };
 
+// Return the titles of published posts, preserving their order.
 function publishedTitles(posts: Post[]): string[] {
   return posts.filter((post) => post.published).map((post) => post.title);
 }
@@ -775,46 +803,62 @@ function publishedTitles(posts: Post[]): string[] {
 #### Dart
 
 ```dart
-class Counter {
-  int _value = 0;
+import 'package:flutter/material.dart';
 
-  int get value => _value;
+// A simple Flutter widget that displays a greeting.
+class Greeting extends StatelessWidget {
+  const Greeting({super.key, required this.name});
 
-  void increment() {
-    _value++;
+  final String name;
+
+  @override
+  Widget build(BuildContext context) {
+    // Center the greeting using the current theme's text style.
+    return Center(
+      child: Text(
+        'Hello, $name!',
+        style: Theme.of(context).textTheme.headlineMedium,
+      ),
+    );
   }
-}
-
-void main() {
-  final counter = Counter()..increment();
-  print(counter.value);
 }
 ```
 
 #### Swift
 
 ```swift
-struct Article {
-    let title: String
-    let tags: [String]
-}
+import SwiftUI
 
-func titles(for tag: String, in articles: [Article]) -> [String] {
-    articles.filter { $0.tags.contains(tag) }.map(\.title)
+// A simple SwiftUI screen with a greeting and a counter.
+struct GreetingView: View {
+    @State private var count = 0
+
+    var body: some View {
+        VStack(spacing: 16) {
+            // Update the count when the button is tapped.
+            Text("Tapped \(count) times")
+            Button("Tap me") {
+                count += 1
+            }
+        }
+        .padding()
+    }
 }
 ```
 
 #### Objective-C
 
-```objective-c
+```objc
 #import <Foundation/Foundation.h>
 
+// A simple greeter class that wraps a Foundation string.
 @interface Greeter : NSObject
 - (NSString *)greet:(NSString *)name;
 @end
 
 @implementation Greeter
 - (NSString *)greet:(NSString *)name {
+    // Build a greeting using Foundation string formatting.
     return [NSString stringWithFormat:@"Hello, %@!", name];
 }
 @end
@@ -826,6 +870,7 @@ func titles(for tag: String, in articles: [Article]) -> [String] {
 #!/usr/bin/env bash
 set -euo pipefail
 
+# Count the lines in each Markdown file in the current directory.
 for file in *.md; do
   if [[ -f "$file" ]]; then
     printf '%s: %s lines\n' "$file" "$(wc -l < "$file")"
@@ -1516,17 +1561,24 @@ the sidebar toggle is hidden.
 
 ---
 
+## JavaScript and no-JavaScript behavior
+
+The site is intended to remain fully functional without JavaScript. Pages,
+links, styles, code highlighting, and feeds work with scripts disabled. Features
+that are JavaScript by nature, such as client-side search, MathJax rendering,
+and Mermaid diagrams, are optional enhancements on top of the readable HTML.
+
+The sidebar is the one current exception: its keyboard and touch behavior relies
+on JavaScript, and a no-JavaScript-compatible sidebar will be fixed soon.
+
+---
+
 ## Getting help
 
-If something in this documentation is unclear or out of date, open an issue on
-the [theme repository](https://github.com/vincevargadev/gohugo-theme-vedi/issues).
-For theme-specific questions, include your Hugo version, your configuration,
-and the page or template involved. Check the
-[Known Issues]({{< relref "/known-issues" >}}) page for current limitations and
-unfinished work.
-
-For general Hugo questions, use the [Hugo forum](https://discourse.gohugo.io/)
-and read the [Hugo documentation](https://gohugo.io/documentation/). The
+The [Known Issues]({{< relref "/known-issues" >}}) page lists current limitations
+and unfinished work. For general Hugo questions, use the
+[Hugo forum](https://discourse.gohugo.io/) and read the
+[Hugo documentation](https://gohugo.io/documentation/). The
 [Credits]({{< relref "/credits" >}}) page lists the people and projects behind
 *vedi* and its upstream themes.
 
