@@ -10,8 +10,8 @@
 [updated_on]
   other = 'Updated on'
 
-[latest_publications]
-  other = 'Latest publications'
+[latest_posts]
+  other = 'Latest posts'
 
 [edited_by]
   other = 'Edited by {{ . }}'
@@ -28,11 +28,11 @@
 [by]
   other = 'by {{ . }}'
 
-[all_publications]
-  other = 'All publications'
+[all_posts]
+  other = 'All posts'
 
-[publications_tagged]
-  other = 'Publications tagged "{{ . }}"'
+[posts_tagged]
+  other = 'Posts tagged "{{ . }}"'
 
 [table_of_contents]
   other = 'Contents'

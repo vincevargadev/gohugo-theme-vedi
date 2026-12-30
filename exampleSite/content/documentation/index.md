@@ -237,10 +237,10 @@ enableRobotsTXT = true
 | `showSidebarFooter` | `true` | Set to `false` to hide the sidebar footer text. |
 | `mainSections` | `['posts']` | Sections included in the home page, feeds, and search index. |
 | `dateFormat` | `'January 02, 2006'` | Date format on pages and post listings. Hugo time layout syntax applies. |
-| `dateFormatToc` | `'2006.01.02'` | Date format in Latest Publications and term lists. |
+| `dateFormatToc` | `'2006.01.02'` | Date format in the Latest posts list and term lists. |
 | `readmore` | `true` | Show a Read more link when a post has a summary divider. |
 | `feedSize` | `25` | Number of items in each feed. |
-| `recentPostsSize` | `6` | Number of posts shown in Latest Publications lists. |
+| `recentPostsSize` | `6` | Number of posts shown in the Latest posts list. |
 | `assets.logo` | `/img/open-graph-logo.png` | Default social share and feed logo, relative to `assets/`. |
 | `assets.disable_fingerprinting` | `false` | Set to `true` to skip asset integrity hashes. |
 
@@ -373,7 +373,7 @@ The rest of the article starts here.
 | Field | Purpose |
 | --- | --- |
 | `title` | Page title used in headings, browser tabs, feeds, and metadata. |
-| `date` | Publication date. |
+| `date` | Post date. |
 | `lastmod` | Last update date. Shown when it is later than `date`. |
 | `draft` | Drafts are skipped in production builds unless built with `--buildDrafts`. |
 | `description` | Meta description, Open Graph description, and summary fallback. |
@@ -430,7 +430,7 @@ author:
 The page-level `author` takes precedence over `[params.author].name`. Author
 values are used in `<meta name="author">`, Open Graph and Twitter metadata,
 Schema.org data, RSS, Atom, JSON Feed, and `humans.txt`. The article template
-shows the publication date byline, not an author bio.
+shows the post's date, not an author bio.
 
 ---
 
@@ -591,7 +591,7 @@ with *vedi*:
 | `abbr` | `title`, `text` | Abbreviation with a tooltip. |
 | `raw-html` | Inner content | Output raw HTML without Markdown processing. |
 | `year` | None | Output the current year. |
-| `mini-toc` | None | Render the Latest Publications list used on the home page. |
+| `mini-toc` | None | Render the Latest posts list used on the home page. |
 | `form-search` | None | Render the Lunr client-side search form and scripts. |
 | `footnote` | Footnote identifier | Insert a custom footnote marker. |
 | `citation` | Footnote identifier, text | Insert a custom footnote list item. |
@@ -1275,11 +1275,11 @@ toc: true
 When `toc` is enabled, the normal sidebar is replaced by a sidebar containing the
 page's headings and a Home link. This is useful for long reference documents.
 
-### Latest Publications on the home page
+### Latest posts on the home page
 
 When `content/_index.md` has no body content, the home page lists the main
 section pages with pagination. When `content/_index.md` does have body content,
-the home page renders the introduction followed by the Latest Publications list.
+the home page renders the introduction followed by the Latest posts list.
 The list comes from `layouts/partials/mini-toc.html` and sorts pages by date:
 
 ```html
@@ -1293,15 +1293,15 @@ The list comes from `layouts/partials/mini-toc.html` and sorts pages by date:
 
 {{ if gt (len $section) $maxPosts }}
   <a href="{{ (site.GetPage (printf "/%s" (index $mainSections 0))).RelPermalink }}">
-    {{ i18n "all_publications" }}
+    {{ i18n "all_posts" }}
   </a>
 {{ end }}
 ```
 
 Configure the number of entries with `recentPostsSize` in `hugo.toml`. When
-there are more posts than the configured limit, the list adds an All
-publications link to the first main section page. You can reuse the list on
-another page with the `mini-toc` shortcode:
+there are more posts than the configured limit, the list adds an `All posts`
+link to the first main section page. You can reuse the list on another page
+with the `mini-toc` shortcode:
 
 ```markdown
 {{</* mini-toc */>}}
