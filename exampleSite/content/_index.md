@@ -18,6 +18,26 @@ RSS, Atom, and JSON feeds.
 Under the hood it stays intentionally small: plain CSS, a little vanilla
 JavaScript, no frontend framework, and small asset bundles that load quickly.
 
+## Features
+
+- Responsive layout with a fixed masthead and sidebar navigation
+- Automatic light and dark appearance that follows the operating system
+- Syntax highlighting with separate light and dark Chroma styles
+- Inline and display LaTeX math through MathJax, including `mhchem` chemistry
+- Mermaid diagrams and GoAT ASCII diagrams
+- Built-in client-side search powered by Lunr
+- Tags, categories, tag pages, and pagination
+- Automatic table of contents in the sidebar or as a shortcode
+- Heading anchor links for sharing sections
+- Footnotes with backlinks and custom footnote and citation shortcodes
+- RSS 2.0, Atom, and JSON Feed output
+- Open Graph, Twitter Card, and Schema.org metadata
+- Environment-aware `robots.txt`
+- Lightweight frontend using plain CSS and vanilla JavaScript, with no
+  frontend framework or Sass build step
+- Custom head and script partials for small additions
+- Open source under the MIT license
+
 *vedi* is built on {{< link src="https://gohugo.io/" class="external" target="_blank" rel="noopener noreferrer" >}}Hugo{{< /link >}},
 an open-source static site generator written in Go. Hugo describes itself as
 “the world’s fastest framework for building websites”: it turns Markdown

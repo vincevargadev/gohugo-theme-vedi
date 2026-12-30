@@ -35,8 +35,7 @@ This page is the single public checklist for known limitations and unfinished wo
 
 ## Documentation and showcase content
 
-- The README and About page still describe many inherited Ed features and do not clearly present the features and focus of *vedi*, such as automatic light and dark mode and the developer focus.
-- The About page still contains inherited Ed text and an outdated feature list. Review whether to rewrite it as showcase content or remove it and move anything useful into the documentation.
+- The README still describes many inherited Ed features and does not clearly present the features and focus of *vedi*, such as automatic light and dark mode and the developer focus.
 - The screenshots still use old Ed light-theme assets, including `exampleSite/content/documentation/screenshot-home.png`. Replace them with current *vedi* screenshots for mobile and desktop, light and dark mode, sidebar open and closed, and later the no-JavaScript-compatible sidebar.
 
 ## Example site configuration

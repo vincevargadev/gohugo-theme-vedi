@@ -124,35 +124,30 @@ refLinksErrorLevel = 'WARNING'
     pageRef = '/'       # path to the page
     weight = 1          # order of the menu item
   [[menus.main]]
-    identifier = 'about'
-    name = 'About'
-    pageRef = '/about'
-    weight = 2
-  [[menus.main]]
     identifier = 'credits'
     name = 'Credits'
     pageRef = '/credits'
-    weight = 3
+    weight = 2
   [[menus.main]]
     identifier = 'posts'
     name = 'Posts'
     pageRef = '/posts'
-    weight = 4
+    weight = 3
   [[menus.main]]
     identifier = 'documentation'
     name = 'Documentation'
     pageRef = '/documentation'
-    weight = 5
+    weight = 4
   [[menus.main]]
     identifier = 'known-issues'
     name = 'Known Issues'
     pageRef = '/known-issues'
-    weight = 6
+    weight = 5
   [[menus.main]]
     identifier = 'search'
     name = 'Search'
     pageRef = '/search'
-    weight = 7
+    weight = 6
   [[menus.main]]
     identifier = 'github'
     name = 'GitHub Project'
