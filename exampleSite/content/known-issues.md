@@ -25,7 +25,6 @@ This page is the single public checklist for known limitations and unfinished wo
 - There are no styled admonition or callout blocks for notes, warnings, errors, or alerts.
 - There is no author sign-off or bio block at the end of posts.
 - There is no built-in series feature for grouping related posts.
-- Latest Publications on the home page lists only `recentPostsSize` posts and has no "See more" link to the full posts page.
 - There is no prompt to add the site to the home screen after a configurable number of visits, and no offline cache or service worker for previously visited pages.
 
 ## Theming and styling

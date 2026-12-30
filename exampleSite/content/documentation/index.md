@@ -240,7 +240,7 @@ enableRobotsTXT = true
 | `dateFormatToc` | `'2006.01.02'` | Date format in Latest Publications and term lists. |
 | `readmore` | `true` | Show a Read more link when a post has a summary divider. |
 | `feedSize` | `25` | Number of items in each feed. |
-| `recentPostsSize` | `5` | Number of posts in the home page Latest Publications list. |
+| `recentPostsSize` | `6` | Number of posts shown in Latest Publications lists. |
 | `assets.logo` | `/img/open-graph-logo.png` | Default social share and feed logo, relative to `assets/`. |
 | `assets.disable_fingerprinting` | `false` | Set to `true` to skip asset integrity hashes. |
 
@@ -923,7 +923,7 @@ title = 'Example site'
 
 [params]
   readmore = true
-  recentPostsSize = 5
+  recentPostsSize = 6
 ```
 
 #### JSON
@@ -1279,21 +1279,29 @@ page's headings and a Home link. This is useful for long reference documents.
 
 When `content/_index.md` has no body content, the home page lists the main
 section pages with pagination. When `content/_index.md` does have body content,
-The actual template lives in `layouts/partials/mini-toc.html` and sorts pages
-by date:
+the home page renders the introduction followed by the Latest Publications list.
+The list comes from `layouts/partials/mini-toc.html` and sorts pages by date:
 
 ```html
 {{ $mainSections := site.Params.mainSections | default (slice "posts") }}
 {{ $section := where site.RegularPages.ByDate.Reverse "Section" "in" $mainSections }}
-{{ $maxPosts := site.Params.recentPostsSize | default 5 }}
+{{ $maxPosts := site.Params.recentPostsSize | default 6 }}
 
 {{ range (first $maxPosts $section) }}
   {{ partial "post-toc-summary" . }}
 {{ end }}
+
+{{ if gt (len $section) $maxPosts }}
+  <a href="{{ (site.GetPage (printf "/%s" (index $mainSections 0))).RelPermalink }}">
+    {{ i18n "all_publications" }}
+  </a>
+{{ end }}
 ```
 
-Configure the number of entries with `recentPostsSize` in `hugo.toml`. You can
-reuse the list on another page with the `mini-toc` shortcode:
+Configure the number of entries with `recentPostsSize` in `hugo.toml`. When
+there are more posts than the configured limit, the list adds an All
+publications link to the first main section page. You can reuse the list on
+another page with the `mini-toc` shortcode:
 
 ```markdown
 {{</* mini-toc */>}}

@@ -9,7 +9,7 @@
 {{ $sectionCount := len $section }}
 
 {{ if ge $sectionCount 1 }}
-    {{ $maxPosts := site.Params.recentPostsSize | default 5 }}
+    {{ $maxPosts := site.Params.recentPostsSize | default 6 }}
 
     <div class="toc" role="navigation">
         <h2>{{ i18n "latest_publications" }}</h2>
@@ -21,5 +21,12 @@
                 </li>
             {{ end }}
         </ul>
+        {{ if gt $sectionCount $maxPosts }}
+            {{ with site.GetPage (printf "/%s" (index $mainSections 0)) }}
+                <p class="toc-more">
+                    <a href="{{ .RelPermalink }}">{{ i18n "all_publications" }} <span aria-hidden="true">&rarr;</span></a>
+                </p>
+            {{ end }}
+        {{ end }}
     </div>
 {{ end }}
