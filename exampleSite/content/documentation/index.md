@@ -1,5 +1,6 @@
 ---
 title: Documentation
+description: Install, configure, and use the vedi Hugo theme for technical writing.
 author: Vince Varga
 featuredImage: screenshot-home.png
 math: true
@@ -9,145 +10,909 @@ math: true
 
 ---
 
-## Prerequisites
+## What is *vedi*?
 
-This documentation was built with beginners in mind, but has the necessary information for more seasoned producers.
+*vedi* is a lightweight, modern [Hugo](https://gohugo.io/) theme for software
+developers and other technical writers. It gives you a fast, responsive blog
+with clean typography and useful defaults without a frontend framework or a
+complicated asset pipeline.
 
-To install and use vedi you will be using your terminal. If you need a refresher, I highly recommend "{{< link src="https://www.computervillage.org/articles/CommandLine.pdf" class="external" target="_blank" hreflang="en" rel="noopener noreferrer" >}}The Command Line Crash Course{{< /link >}}". Working knowledge of HTML and CSS is also taken for granted. If you're new to HTML and CSS, you may want to check out the relevant courses on {{< link src="https://www.codecademy.com/learn/web" class="external" target="_blank" hreflang="en" rel="noopener noreferrer" >}}codecademy.com{{< /link >}}.
+*vedi* is a fork of the [Ed theme](https://github.com/sergeyklay/gohugo-theme-ed).
+It keeps Ed's focus on readable, durable writing while adding automatic light
+and dark appearance, client-side search, syntax highlighting, mathematics,
+diagrams, and RSS, Atom, and JSON feeds. See the
+[Credits]({{< relref "/credits" >}}) page for the people and projects that made
+it possible.
+
+### Design principles
+
+- **Small and readable.** One plain CSS stylesheet handles the layout and
+  theming, with a separate generated Chroma stylesheet for syntax highlighting.
+  There is no Sass build step, Node.js dependency, or bundled JavaScript
+  framework.
+- **Minimal JavaScript.** Vanilla JavaScript adds sidebar behavior, search, and
+  the back-to-top button. MathJax and Mermaid load only on pages that use them.
+- **Light and dark by default.** Colors follow the operating system with
+  `prefers-color-scheme`. There is no manual theme toggle.
+- **Developer content first.** Fenced code blocks, LaTeX math, Mermaid
+  diagrams, GoAT ASCII diagrams, tags, feeds, and page metadata are built in.
+- **Hugo native.** Content is Markdown, templates are Hugo templates, and the
+  theme installs as a Hugo Module.
+
+### Included features
+
+- Responsive layout with a sidebar and a fixed masthead
+- Automatic light and dark appearance
+- Syntax highlighting with separate light and dark Chroma colors
+- Inline and display LaTeX math through MathJax, including `mhchem` chemistry
+- Mermaid diagrams and GoAT ASCII diagrams
+- Client-side search powered by Lunr
+- Tags, categories, tag pages, and pagination
+- RSS 2.0, Atom, and JSON Feed output
+- Open Graph, Twitter Card, and Schema.org metadata
+- Table of contents support on pages and in the sidebar
+- Sidebar footer social links and feed links
+- Custom head and script partials for small additions
 
 ---
 
-## Installing vedi
+## Prerequisites and installation
 
-Before starting, please be sure that you have {{< link src="https://gohugo.io/getting-started/quick-start/#step-1-install-hugo" class="external" target="_blank" hreflang="en" rel="noopener noreferrer" >}}installed Hugo{{< /link >}} and {{< link src="https://gohugo.io/getting-started/quick-start/#step-2-create-a-new-site" class="external" target="_blank" hreflang="en" rel="noopener noreferrer" >}}created a new site{{< /link >}}. After that, you are ready to install vedi.
+### Requirements
 
-Please note, to install vedi, you must have {{< link src="https://golang.org/dl/" class="external" target="_blank" hreflang="en" rel="noopener noreferrer" >}}Go >= 1.27.5{{< /link >}} installed on your computer. You probably have Go already, but if you don't, the easiest way is probably to install is to follow {{< link src="https://go.dev/doc/install" class="external" target="_blank" hreflang="en" rel="noopener noreferrer" >}}Go installation instruction{{< /link >}}. To check if Go is running on your system enter the following line on your terminal (remember to ignore the `$`):
+- [Hugo](https://gohugo.io/installation/) 0.173.2 or newer
+- [Go](https://go.dev/doc/install) 1.27.5 or newer when using Hugo Modules
+- Git and a terminal
 
-```bash
-$ go version
-```
-
-If you don't get an error, you're good to go. Using the `cd` command on your terminal, navigate to the folder where you keep your web projects. Once you're in the folder where project live, initialize the {{< link src="https://gohugo.io/hugo-modules" class="external" target="_blank" hreflang="en" rel="noopener noreferrer" >}}Hugo Modules{{< /link >}} system using the following line (replace `<your_user>` and `<your_project>` by real names):
-
-*Note: If you have already initialized Hugo Modules for your site, you can skip this step.*
+Check your installed versions:
 
 ```bash
-$ hugo mod init github.com/<your_user>/<your_project>
+hugo version
+go version
 ```
 
-If you haven't run this command before, your terminal output should
-look similar to the following:
+### Create a Hugo site
 
+Create a new site and initialize Hugo Modules in the project directory:
+
+```bash
+hugo new site my-site
+cd my-site
+git init
+hugo mod init github.com/<your_user>/<your_project>
 ```
-go: creating new go.mod: module github.com/<your_user>/<your_project>
-go: to add module requirements and sums:
-    go mod tidy
-```
 
-Take a look inside the `{{< link src="https://github.com/vincevargadev/gohugo-theme-vedi/tree/main/exampleSite" class="external" target="_blank" hreflang="en" rel="noopener noreferrer" >}}exampleSite{{< /link >}}` folder of the vedi theme. You'll find a file called `{{< link src="https://github.com/vincevargadev/gohugo-theme-vedi/blob/main/exampleSite/hugo.toml" class="external" target="_blank" hreflang="en" rel="noopener noreferrer" >}}hugo.toml{{< /link >}}`. Copy this file in the root directory of your Hugo site. After copying, review the contents of this file and adjust the settings according to your project's needs.
-
-By default, when you copy configuration file to the root of your Hugo site, it should contain the following lines:
+Add the theme to the end of `hugo.toml`:
 
 ```toml
 [module]
-  # ...
-  # there might be additional settings here
-  # that are not relevant at the moment
-  # ...
   [[module.imports]]
     path = 'github.com/vincevargadev/gohugo-theme-vedi'
 ```
 
-If these lines are missing for some reason, make sure to add them:
+Download the module:
+
+```bash
+hugo mod get github.com/vincevargadev/gohugo-theme-vedi
+```
+
+For a complete starting point, copy
+[`exampleSite/hugo.toml`](https://github.com/vincevargadev/gohugo-theme-vedi/blob/main/exampleSite/hugo.toml)
+into your project root, then review its settings. You can also copy pages from
+[`exampleSite/content`](https://github.com/vincevargadev/gohugo-theme-vedi/tree/main/exampleSite/content)
+to try the theme immediately. Remove any demo content you do not want to
+publish.
+
+The `exampleSite/hugo.toml` uses the production URL
+`https://vedi.vincevarga.dev/`. Replace `baseURL` with your own site address.
+
+### Run the local server
+
+Start Hugo with drafts enabled:
+
+```bash
+hugo server --buildDrafts
+```
+
+Open the local URL printed by Hugo, usually
+`http://localhost:1313/`. The showcase home page should look like this:
+
+{{< img src="screenshot-home.png" alt="The vedi showcase home page" >}}
+
+For a production build:
+
+```bash
+HUGO_ENV=production hugo --gc --minify
+```
+
+---
+
+## Project structure and pages
+
+A typical site using *vedi* looks like this:
+
+```text
+my-site/
+  assets/
+    img/
+  content/
+    _index.md
+    posts/
+      _index.md
+      my-post.md
+    search.md
+    tags/
+      _index.md
+  layouts/
+    partials/
+      custom-head.html
+      custom-scripts.html
+  static/
+    profile.webp
+  hugo.toml
+```
+
+- `content/` holds Markdown pages and page bundles.
+- `layouts/` holds optional template overrides. Files placed here replace files
+  with the same path in the theme.
+- `assets/` holds resources processed by Hugo Pipes, such as a custom logo.
+- `static/` holds files copied to the output as-is, such as `profile.webp`.
+- `hugo.toml` configures the site, menus, feeds, taxonomies, and theme
+  parameters.
+
+### Sections and regular pages
+
+A directory inside `content/` is a section. For example, `content/posts/` is the
+posts section. The `_index.md` file in a section supplies its title and
+description and renders at the top of the section listing page.
+
+Create a new post from the command line:
+
+```bash
+hugo new content posts/my-new-post.md
+```
+
+*vedi* ships an archetype with the common fields already filled in as a
+starting point.
+
+### Page bundles
+
+Use a leaf bundle when a page has its own images or files. Create a directory
+with an `index.md` file and keep page resources next to it:
+
+```text
+content/
+  posts/
+    my-post/
+      index.md
+      diagram.png
+      cover.webp
+```
+
+The page can then refer to those resources with relative links such as
+`![Diagram](diagram.png)` or use one as its social preview image with
+`featuredImage: cover.webp` in the front matter.
+
+The documentation page itself is a leaf bundle. Its `screenshot-home.png` file
+lives next to `index.md` and is used as the page's featured image.
+
+---
+
+## Configuration
+
+The showcase configuration in `exampleSite/hugo.toml` is the best reference.
+This section covers the settings most sites need.
+
+### Basic site settings
 
 ```toml
-[module]
-  [[module.imports]]
-    path = 'github.com/vincevargadev/gohugo-theme-vedi'
+baseURL = 'https://example.com/'
+title = 'My Site'
+copyright = '© 2026 Your Name'
+enableRobotsTXT = true
+
+[params]
+  description = 'A short site description used in meta tags and feeds.'
+  keywords = ['hugo', 'software', 'writing']
+  tagline = 'Notes on software and other things'
+  sidebarImage = '/profile.webp'
+  mastheadTitleImage = '/profile.webp'
+  mastheadTitle = 'My Site'
+  sidebarIntro = 'Hello, <em>reader</em>'
+  sidebarTagline = 'A short introduction in the sidebar.'
+  footer = 'Built with <a href="https://github.com/vincevargadev/gohugo-theme-vedi">vedi</a>.'
 ```
 
-Finally, install Hugo Modules using the following command (remember you can copy and paste):
+### Theme parameters
 
-```bash
-$ hugo mod get
+| Parameter | Default or example | Purpose |
+| --- | --- | --- |
+| `description` | Site description | Used in meta descriptions, feeds, and manifest data. |
+| `keywords` | List of strings | Fallback meta keywords when a page has no `keywords` or `tags`. |
+| `tagline` | Short tagline | Used as the manifest `short_name`. |
+| `sidebarImage` | `/profile.webp` | Image at the top of the sidebar. |
+| `mastheadTitleImage` | `/profile.webp` | Small image beside the masthead title. |
+| `mastheadTitle` | Site name | Link text in the fixed masthead. |
+| `sidebarIntro` | HTML string | Intro line in the sidebar. HTML is allowed. |
+| `sidebarTagline` | HTML string | Description below the sidebar intro. HTML is allowed. |
+| `footer` | HTML string | Footer text in the sidebar. |
+| `showSidebarFooter` | `true` | Set to `false` to hide the sidebar footer text. |
+| `mainSections` | `['posts']` | Sections included in the home page, feeds, and search index. |
+| `dateFormat` | `'January 02, 2006'` | Date format on pages and post listings. Hugo time layout syntax applies. |
+| `dateFormatToc` | `'2006.01.02'` | Date format in Latest Publications and term lists. |
+| `readmore` | `true` | Show a Read more link when a post has a summary divider. |
+| `feedSize` | `25` | Number of items in each feed. |
+| `recentPostsSize` | `5` | Number of posts in the home page Latest Publications list. |
+| `assets.logo` | `/img/open-graph-logo.png` | Default social share and feed logo, relative to `assets/`. |
+| `assets.disable_fingerprinting` | `false` | Set to `true` to skip asset integrity hashes. |
+
+### Author and social links
+
+Author metadata is used in page metadata, Schema.org data, feeds, and
+`humans.txt`.
+
+```toml
+[params.author]
+  name = 'Your Name'
+  email = 'you@example.com'
+  github = 'your-github-handle'
+  twitter = 'your-x-handle'
+  location = 'Your City'
+
+[params.social]
+  github = 'https://github.com/your-name'
+  linkedin = 'https://linkedin.com/in/your-name'
+  x = 'https://x.com/your-name'
+  farcaster = 'https://farcaster.xyz/your-name'
+  email = 'you@example.com'
 ```
 
-Your terminal output should look similar to the following:
+Each `[params.social]` entry is optional. The corresponding icon appears in the
+sidebar footer only when the value is set.
 
+### Menus
+
+The sidebar navigation comes from `[menus.main]`. Use `pageRef` for internal
+pages and `url` for external links:
+
+```toml
+[[menus.main]]
+  identifier = 'home'
+  name = 'Home'
+  pageRef = '/'
+  weight = 1
+
+[[menus.main]]
+  identifier = 'posts'
+  name = 'Posts'
+  pageRef = '/posts'
+  weight = 2
+
+[[menus.main]]
+  identifier = 'search'
+  name = 'Search'
+  pageRef = '/search'
+  weight = 3
+
+[[menus.main]]
+  identifier = 'github'
+  name = 'GitHub Project'
+  url = 'https://github.com/vincevargadev/gohugo-theme-vedi/'
+  weight = 20
+  params = { external = true }
 ```
-go: no module dependencies to download
-go: downloading github.com/vincevargadev/gohugo-theme-vedi v0.8.0
-go: added github.com/vincevargadev/gohugo-theme-vedi v0.8.0
-hugo: downloading modules …
-hugo: collected modules in 5342 ms
+
+Setting `params = { external = true }` opens the link in a new tab and adds
+`rel="noopener noreferrer"`.
+
+Feeds use a separate `[menus.feeds]` menu. See [Feeds](#feeds) below.
+
+### Taxonomies and output formats
+
+The showcase uses tags and also keeps categories available for posts:
+
+```toml
+[taxonomies]
+  tag = 'tags'
+  category = 'categories'
+
+[outputs]
+  home = ['html', 'rss', 'manifest', 'atom', 'jsonfeed', 'json', 'humanstxt']
+  page = ['html']
+  rss = ['rss']
+  section = ['html', 'rss', 'atom', 'jsonfeed']
+  taxonomy = ['html', 'rss']
+  term = ['html', 'rss']
 ```
+
+The output format definitions for Atom, JSON Feed, manifest, and `humans.txt`
+live in `exampleSite/hugo.toml`. Copy them when you want those outputs enabled.
+
+### Custom head and scripts
+
+*vedi* provides two empty partials that you can override in your project:
+
+- `layouts/partials/custom-head.html` is inserted near the end of `<head>`.
+- `layouts/partials/custom-scripts.html` is inserted before the theme scripts.
+
+Use them for analytics, custom styles, verification tags, or small scripts
+without forking the theme.
 
 ---
 
-## Getting started
+## Content and front matter
 
-After installing the theme successfully it requires a just a few more steps to get your site running.
-
-If you create a new Hugo project, the `content` folder is blank by default. You can copy the `content` folder from `exampleSite/content` to the project root directory to preview.
-
-To see if vedi is working properly we will take advantage of Hugo's built in server. You can build the first version of your site and run the Hugo server at the same time by entering:
-
-```bash
-$ hugo server
-```
-
-Copy the url from your terminal log and paste it into your browser of choice. This url usually looks something like this `http://localhost:1313`. At this point you should be looking at your very own working version of vedi:
-
-{{< img src="screenshot-home.png" alt="Your very own vedi" >}}
-
----
-
-## Hugo
-
-vedi is a Hugo theme. That means you will need some familiarity with Hugo to take advantage of its full potential. While running a Hugo site is a bit more involved than Wordpress and other similar tools, the payoff in the long term is worth the effort to learn it. If you are new to Hugo, I recommend you take a look at {{< link src="https://strapi.io/blog/guide-to-using-hugo-site-generator" class="external" target="_blank" hreflang="en" rel="noopener noreferrer" >}}A Guide to Using Hugo{{< /link >}} at *Strapi*, {{< link src="https://gohugo.io/hosting-and-deployment/hosting-on-github/" class="external" target="_blank" hreflang="en" rel="noopener noreferrer" >}}Host on GitHub{{< /link >}} on *Hugo Documentation Site* and {{< link src="https://gohugo.io/documentation/" class="external" target="_blank" hreflang="en" rel="noopener noreferrer" >}}Hugo's own documentation{{< /link >}} to start getting a sense of how it works.
-
-Once you have gone through these tutorials, you can get started using vedi. Remember to always and only edit content files for your site using {{< link src="https://en.wikipedia.org/wiki/Text_editor" class="external" target="_blank" hreflang="en" rel="noopener noreferrer" >}}a plain text editor{{< /link >}}, and *not* a word processor. I'm composing this file using a plain text editor called {{< link src="https://code.visualstudio.com/" class="external" target="_blank" hreflang="en" rel="noopener noreferrer" >}}Visual Studio Code{{< /link >}}.
-
-You should make sure that all your texts have the YAML {{< link src="https://gohugo.io/content-management/front-matter/" class="external" target="_blank" hreflang="en" rel="noopener noreferrer" >}}Front Matter{{< /link >}} (the information at the top of the file). YAML stands for "YAML Ain't Markup Language" --- no disrespect to XML --- and it's the main way that Hugo handles named data. Here's an example of YAML Front Matter:
+All content files use YAML front matter by default. A typical post looks like
+this:
 
 ```yaml
 ---
-# Common-Defined params
-title: "Cahier d'un retour au pays natal"
-draft: true # Is this text a draft?
+title: "Understanding HTTP Caching"
+date: 2026-06-15
+lastmod: 2026-06-20
+description: "A practical guide to cache headers, revalidation, and CDNs."
 tags:
-  - Tag
-  - "Another tag"
-date: 2022-02-01T14:56:58+02:00
-lastmod: 2022-05-01T14:56:58+02:00
+  - http
+  - networking
+  - caching
+categories:
+  - Tutorials
+author: Your Name
+math: false
+toc: false
+featuredImage: cover.webp
+---
 
-# Theme-Defined params
-author: Aimé Césaire # Author of the text
-editor: Alex Gil # Editor of the text
-source: Project Guttenberg # The source of the text
-rights: Public Domain # Rights for this text
-pageTitle: Hello! # The title for the content w/o setting <title> tag
-toc: true # Enable Table of Contents for specific page
-private: true # Hide text from search engines
-semanticType: about # Semantic type of the work (used for Schema.org)
-featuredImage: screenshot-home.png # Featured image of the text
+A short summary can go before the `<!--more-->` divider.
 
+<!--more-->
+
+The rest of the article starts here.
+```
+
+### Common front matter fields
+
+| Field | Purpose |
+| --- | --- |
+| `title` | Page title used in headings, browser tabs, feeds, and metadata. |
+| `date` | Publication date. |
+| `lastmod` | Last update date. Shown when it is later than `date`. |
+| `draft` | Drafts are skipped in production builds unless built with `--buildDrafts`. |
+| `description` | Meta description, Open Graph description, and summary fallback. |
+| `summary` | Alternative description used when `description` is not set. |
+| `tags` | Tag terms. Tags appear on posts and create tag pages. |
+| `categories` | Category terms. Categories appear on posts when the taxonomy is configured. |
+| `author` | One author name or a list of author names. |
+| `pageTitle` | Heading override that leaves `title` unchanged for browser titles and metadata. |
+| `toc` | Set to `true` to render the table of contents in the sidebar instead of the normal sidebar. |
+| `math` | Set to `true` to load MathJax on the page. |
+| `featuredImage` | Page bundle resource used for social preview images and Schema.org data. |
+| `private` | Omits the page from the search index and Schema.org output. |
+| `searchable` | Set to `false` to keep a page out of the search index. |
+| `semanticType` | Set to `about` to use `AboutPage` in Schema.org output. |
+| `lang` | Language code applied to the article element. |
+| `keywords` | Overrides the site keywords for this page's meta keywords. |
+
+### Summary divider
+
+Place `<!--more-->` in a post to control the summary shown on listing pages.
+The content before the divider becomes the summary, and the Read more link
+appears when `readmore = true` and the post is truncated.
+
+### Authors and metadata
+
+Set a site-wide default author in `hugo.toml`:
+
+```toml
+[params.author]
+  name = 'Your Name'
+  email = 'you@example.com'
+```
+
+Override it on a single page:
+
+```yaml
+---
+title: "Guest Post"
+author: "Jane Smith"
 ---
 ```
 
-For more information about all available standard front matter variables, please read {{< link src="https://gohugo.io/content-management/front-matter/" class="external" target="_blank" hreflang="en" rel="noopener noreferrer" >}}Hugo Front Matter{{< /link >}}.
+Or list multiple authors:
+
+```yaml
+---
+title: "Collaborative Article"
+author:
+  - Jane Smith
+  - John Doe
+---
+```
+
+The page-level `author` takes precedence over `[params.author].name`. Author
+values are used in `<meta name="author">`, Open Graph and Twitter metadata,
+Schema.org data, RSS, Atom, JSON Feed, and `humans.txt`. The article template
+shows the publication date byline, not an author bio.
 
 ---
 
-## Mathematics in Vedi
+## Markdown and CommonMark
 
-### Display math
+Content is written in Markdown and processed by Hugo's Goldmark renderer,
+which follows CommonMark. You can read the full syntax in the
+[CommonMark specification](https://spec.commonmark.org/).
 
-You can include mathematical equations and expressions in Markdown using [LaTeX](https://www.latex-project.org/) markup. To set this up, we followed the [Hugo Mathematics Documentation](https://gohugo.io/content-management/mathematics/).
+### Basic formatting
 
-We use [MathJax](https://www.mathjax.org/), a *"JavaScript display engine for mathematics that works in all browsers"*.
+Use standard Markdown for headings, paragraphs, lists, links, emphasis, and
+inline code:
 
-To enable MathJax on a page, add `math: true` to the page's frontmatter:
+```markdown
+## Section heading
+
+This is a paragraph with **bold**, *italic*, `inline code`, and a
+[link](https://gohugo.io/).
+
+- First item
+- Second item
+- Third item
+
+1. First step
+2. Second step
+```
+
+Raw HTML inside Markdown is disabled by Hugo's default Goldmark renderer. To
+add an intentional HTML fragment, use the `raw-html` shortcode:
+
+```markdown
+{{</* raw-html */>}}
+<p><mark>highlighted text</mark>, <ins>inserted text</ins>, <del>deleted text</del>, <u>underlined text</u>, H<sub>2</sub>O, and x<sup>2</sup>.</p>
+{{</* /raw-html */>}}
+```
+
+renders as:
+
+{{< raw-html >}}
+<p><mark>highlighted text</mark>, <ins>inserted text</ins>, <del>deleted text</del>, <u>underlined text</u>, H<sub>2</sub>O, and x<sup>2</sup>.</p>
+{{< /raw-html >}}
+
+Alternatively, set `markup.goldmark.renderer.unsafe = true` in `hugo.toml` to
+allow inline HTML directly in Markdown. Only enable that setting when you trust
+everyone who can edit the site content.
+
+Abbreviations can use the `abbr` shortcode:
+
+```markdown
+{{</* abbr title="Structured Query Language" text="SQL" */>}}
+```
+
+For example, {{< abbr title="Structured Query Language" text="SQL" >}} is a
+language for querying relational databases.
+
+### Blockquotes
+
+```markdown
+> This is an example blockquote.
+>
+> It can span multiple paragraphs.
+> Just keep using the `>` prefix.
+```
+
+renders as:
+
+> This is an example blockquote.
+>
+> It can span multiple paragraphs.
+> Just keep using the `>` prefix.
+
+Add two trailing spaces at the end of a line for a hard line break inside a
+paragraph or blockquote.
+
+### Tables
+
+Tables use the usual GFM pipe syntax. Alignment is controlled by colons in the
+separator row:
+
+```markdown
+| Operation | Average case | Worst case |
+| :--- | :---: | ---: |
+| Search | \(O(\log n)\) | \(O(n)\) |
+| Insert | \(O(\log n)\) | \(O(n)\) |
+| Delete | \(O(\log n)\) | \(O(n)\) |
+```
+
+renders as:
+
+| Operation | Average case | Worst case |
+| :--- | :---: | ---: |
+| Search | \(O(\log n)\) | \(O(n)\) |
+| Insert | \(O(\log n)\) | \(O(n)\) |
+| Delete | \(O(\log n)\) | \(O(n)\) |
+
+Wide tables scroll or wrap according to the browser width. Keep cells short
+when possible.
+
+### Footnotes and citations
+
+Hugo's built-in footnotes use standard Markdown syntax:
+
+```markdown
+Footnotes are rendered at the bottom of the page.[^note]
+
+[^note]: This is the footnote text.
+```
+
+Footnotes are rendered at the bottom of the page.[^note]
+
+[^note]: This is the footnote text. Footnotes can span multiple lines by
+    indenting continuation lines.
+
+*vedi* also provides shortcodes for custom, author-separated footnotes when you
+need more than one footnote series:
+
+```markdown
+An inline custom marker{{</* footnote "fn-intro" */>}} appears here.
+
+{{</* footnotesList */>}}
+{{</* citation "fn-intro" "The custom footnote text." */>}}
+{{</* /footnotesList */>}}
+```
+
+An inline custom marker{{< footnote "fn-intro" >}} appears here.
+
+{{< footnotesList >}}
+{{< citation "fn-intro" "The custom footnote text. Use the footnote shortcode for the marker and citation inside the footnotesList wrapper." >}}
+{{< /footnotesList >}}
+
+### Shortcodes
+
+Shortcodes add reusable HTML to Markdown content. These shortcodes are included
+with *vedi*:
+
+| Shortcode | Parameters | Purpose |
+| --- | --- | --- |
+| `toc` | None | Insert the page table of contents. |
+| `link` | `src`, `title`, `class`, `target`, `rel`, `hreflang` | Link with optional attributes. `src` is converted with `absURL`. |
+| `img` | `src`, `alt`, `width`, `height`, `class` | Image tag with optional attributes. |
+| `abbr` | `title`, `text` | Abbreviation with a tooltip. |
+| `raw-html` | Inner content | Output raw HTML without Markdown processing. |
+| `year` | None | Output the current year. |
+| `mini-toc` | None | Render the Latest Publications list used on the home page. |
+| `form-search` | None | Render the Lunr client-side search form and scripts. |
+| `footnote` | Footnote identifier | Insert a custom footnote marker. |
+| `citation` | Footnote identifier, text | Insert a custom footnote list item. |
+| `footnotesList` | Inner content | Wrap custom footnote items. |
+
+The current year is {{< year >}}.
+
+Use `raw-html` when a page needs an intentional HTML block that Markdown should
+not rewrite. Content inside it is not processed as Markdown and is not sanitized
+by the theme, so only use it with trusted content.
+
+---
+
+## Code and syntax highlighting
+
+Hugo uses Chroma for syntax highlighting. Fenced code blocks with a language
+identifier are highlighted automatically, and *vedi* provides matching light
+and dark syntax colors. Inline code uses backticks.
+
+### Basic fenced code
+
+```go
+package main
+
+import "fmt"
+
+func main() {
+    fmt.Println("Hello from vedi")
+}
+```
+
+### Advanced highlighting options
+
+Chroma supports line numbers, line highlighting, and custom starting line
+numbers through code fence attributes:
+
+````markdown
+```go {linenos=table,hl_lines=[4,"8-9"],linenostart=1}
+package main
+
+import "fmt"
+
+func main() {
+    total := 0
+    for i := 1; i <= 10; i++ {
+        total += i
+    }
+    fmt.Println("sum:", total)
+}
+```
+````
+
+renders as:
+
+```go {linenos=table,hl_lines=[4,"8-9"],linenostart=1}
+package main
+
+import "fmt"
+
+func main() {
+    total := 0
+    for i := 1; i <= 10; i++ {
+        total += i
+    }
+    fmt.Println("sum:", total)
+}
+```
+
+The theme reads language identifiers from the fence. Most languages supported
+by Chroma work without extra configuration.
+
+### Programming languages
+
+#### C
+
+```c
+#include <stdbool.h>
+
+bool is_right_triangle(int a, int b, int c) {
+    int x = a, y = b, z = c;
+    if (x > y) { int t = x; x = y; y = t; }
+    if (y > z) { int t = y; y = z; z = t; }
+    if (x > y) { int t = x; x = y; y = t; }
+    return x * x + y * y == z * z;
+}
+```
+
+#### C++
+
+```cpp
+#include <algorithm>
+#include <vector>
+
+template <typename T>
+T second_largest(std::vector<T> values) {
+    if (values.size() < 2) return T{};
+    std::sort(values.begin(), values.end());
+    return values[values.size() - 2];
+}
+```
+
+#### Rust
+
+```rust
+fn is_anagram(a: &str, b: &str) -> bool {
+    let mut left: Vec<char> = a.chars().collect();
+    let mut right: Vec<char> = b.chars().collect();
+    left.sort_unstable();
+    right.sort_unstable();
+    left == right
+}
+```
+
+#### Go
+
+```go
+package main
+
+import (
+    "fmt"
+    "strings"
+)
+
+func wordCount(text string) map[string]int {
+    counts := make(map[string]int)
+    for _, word := range strings.Fields(text) {
+        counts[strings.ToLower(word)]++
+    }
+    return counts
+}
+
+func main() {
+    fmt.Println(wordCount("go go gadget"))
+}
+```
+
+#### Java
+
+```java
+import java.util.List;
+
+public class Greeter {
+    private final String name;
+
+    public Greeter(String name) {
+        this.name = name;
+    }
+
+    public String greet(List<String> topics) {
+        return "Hello " + name + ", today we cover " + String.join(", ", topics);
+    }
+}
+```
+
+#### Kotlin
+
+```kotlin
+data class Article(val title: String, val tags: List<String>)
+
+fun articlesForTag(articles: List<Article>, tag: String): List<Article> =
+    articles.filter { tag in it.tags }
+
+fun main() {
+    val sample = listOf(Article("HTTP", listOf("web", "http")))
+    println(articlesForTag(sample, "web").map { it.title })
+}
+```
+
+#### JavaScript
+
+```javascript
+async function loadPosts(url) {
+  const response = await fetch(url);
+  if (!response.ok) {
+    throw new Error(`Request failed: ${response.status}`);
+  }
+  return response.json();
+}
+```
+
+#### TypeScript
+
+```typescript
+type Post = {
+  title: string;
+  tags: string[];
+  published: boolean;
+};
+
+function publishedTitles(posts: Post[]): string[] {
+  return posts.filter((post) => post.published).map((post) => post.title);
+}
+```
+
+#### Dart
+
+```dart
+class Counter {
+  int _value = 0;
+
+  int get value => _value;
+
+  void increment() {
+    _value++;
+  }
+}
+
+void main() {
+  final counter = Counter()..increment();
+  print(counter.value);
+}
+```
+
+#### Swift
+
+```swift
+struct Article {
+    let title: String
+    let tags: [String]
+}
+
+func titles(for tag: String, in articles: [Article]) -> [String] {
+    articles.filter { $0.tags.contains(tag) }.map(\.title)
+}
+```
+
+#### Objective-C
+
+```objective-c
+#import <Foundation/Foundation.h>
+
+@interface Greeter : NSObject
+- (NSString *)greet:(NSString *)name;
+@end
+
+@implementation Greeter
+- (NSString *)greet:(NSString *)name {
+    return [NSString stringWithFormat:@"Hello, %@!", name];
+}
+@end
+```
+
+#### Bash
+
+```bash
+#!/usr/bin/env bash
+set -euo pipefail
+
+for file in *.md; do
+  if [[ -f "$file" ]]; then
+    printf '%s: %s lines\n' "$file" "$(wc -l < "$file")"
+  fi
+done
+```
+
+### Markup and data formats
+
+#### YAML
+
+```yaml
+title: Example post
+draft: false
+tags:
+  - hugo
+  - yaml
+```
+
+#### TOML
+
+```toml
+baseURL = 'https://example.com/'
+title = 'Example site'
+
+[params]
+  readmore = true
+  recentPostsSize = 5
+```
+
+#### JSON
+
+```json
+{
+  "version": "https://jsonfeed.org/version/1.1",
+  "title": "Example feed",
+  "items": []
+}
+```
+
+#### HTML
+
+```html
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>Example page</title>
+  </head>
+  <body>
+    <main>
+      <h1>Hello, world</h1>
+    </main>
+  </body>
+</html>
+```
+
+#### CSS
+
+```css
+:root {
+  --color-link: #841212;
+}
+
+a {
+  color: var(--color-link);
+  text-decoration: none;
+}
+```
+
+#### Markdown
+
+```markdown
+## Heading
+
+A paragraph with a [link](https://gohugo.io/) and `code`.
+
+- First item
+- Second item
+```
+
+---
+
+## Mathematics
+
+*vedi* integrates [MathJax](https://www.mathjax.org/) for LaTeX math and loads
+it only when a page needs it. Add `math: true` to the front matter of a page:
 
 ```yaml
 ---
@@ -156,158 +921,154 @@ math: true
 ---
 ```
 
-This ensures MathJax is only loaded on pages that need it, improving performance for the rest of your site.
-
-Alternatively, if you want MathJax available on every page without adding it to each frontmatter, you can enable it globally in your `hugo.toml`:
+To load MathJax on every page instead, set the parameter in `hugo.toml`:
 
 ```toml
 [params]
   math = true
 ```
 
-Note that MathJax adds ~100+ kB to each page load, so enabling it globally is only recommended if most of your content uses mathematical notation.
-
-
-#### Wrap content within `\[` and `\]`
-
-To add block math equations, wrap your content with `\[` and `\]`, between `$$`:
-
-```latex
-\[
-\begin{aligned}
-KL(\hat{y} || y) &= \sum_{c=1}^{M}\hat{y}_c \log{\frac{\hat{y}_c}{y_c}} \\
-JS(\hat{y} || y) &= \frac{1}{2}(KL(y||\frac{y+\hat{y}}{2}) + KL(\hat{y}||\frac{y+\hat{y}}{2}))
-\end{aligned}
-\]
-```
-
-which will render to:
-
-\[
-\begin{aligned}
-KL(\hat{y} || y) &= \sum_{c=1}^{M}\hat{y}_c \log{\frac{\hat{y}_c}{y_c}} \\
-JS(\hat{y} || y) &= \frac{1}{2}(KL(y||\frac{y+\hat{y}}{2}) + KL(\hat{y}||\frac{y+\hat{y}}{2}))
-\end{aligned}
-\]
-
-#### Wrap content within `$$`
-
-Alternatively, you can also place your content within `$$`:
-
-```latex
-$$
-\nabla \cdot \mathbf{E} = \frac{\rho}{\varepsilon_0}
-$$
-
-$$
-C_p[\ce{H2O(l)}] = \pu{75.3 J // mol K}
-$$
-```
-
-which will render to:
-
-$$
-\nabla \cdot \mathbf{E} = \frac{\rho}{\varepsilon_0}
-$$
-
-$$
-C_p[\ce{H2O(l)}] = \pu{75.3 J // mol K}
-$$
+Enabling it globally is only recommended if most pages use math, because
+MathJax adds a network request and JavaScript work to each page. The theme's
+MathJax configuration enables `mhchem` for chemical formulas.
 
 ### Inline math
 
-#### Wrap content within `\(` and `\)`
-
-You can create inline math like:
+Wrap inline math in `\(` and `\)`:
 
 ```latex
-The field satisfies \(\nabla \cdot \mathbf{E} = \rho/\varepsilon_0\).
+The field satisfies \(\nabla \cdot \mathbf{E} = \rho / \varepsilon_0\).
+Bubble sort takes \(O(n^2)\) time in the worst case.
 ```
 
-which will render to:
+renders as:
 
-The field satisfies \(\nabla \cdot \mathbf{E} = \rho/\varepsilon_0\).
+The field satisfies \(\nabla \cdot \mathbf{E} = \rho / \varepsilon_0\).
+Bubble sort takes \(O(n^2)\) time in the worst case.
 
-As another example:
+### Display math
+
+Use `\[` and `\]` for display math:
 
 ```latex
-Bubble sort has worst-case and average-case time complexity \(O(n^{2})\) and uses \(O(1)\) auxiliary space.
+\[
+\int_0^1 x^2 \, dx = \frac{1}{3}
+\]
 ```
 
-Bubble sort has worst-case and average-case time complexity \(O(n^{2})\) and uses \(O(1)\) auxiliary space.
+renders as:
 
----
+\[
+\int_0^1 x^2 \, dx = \frac{1}{3}
+\]
 
-## Syntax highlighting
+Alternatively, wrap the expression in `$$`:
 
-You can add [syntax highlighting](https://gohugo.io/content-management/syntax-highlighting/) to your code examples.
-
-> **Note**: syntax highlighting colors are not yet customized so they might not look so great and matching the theme. I'll update this later.
-
-Some examples:
-
-### Rust
-
-```rust
-fn is_anagram(a: &str, b: &str) -> bool {
-    if a.chars().count() != b.chars().count() {
-        return false;
-    }
-
-    let mut freq = HashMap::new();
-
-    for ch in a.chars() {
-        *freq.entry(ch).or_insert(0) += 1;
-    }
-    for ch in b.chars() {
-        match freq.get_mut(&ch) {
-            Some(v) => {
-                *v -= 1;
-                if *v == 0 {
-                    freq.remove(&ch);
-                }
-            }
-            None => return false,
-        }
-    }
-
-    freq.is_empty()
-}
+```latex
+$$
+\lim_{n \to \infty} \left(1 + \frac{1}{n}\right)^n = e
+$$
 ```
 
-### Dart
+renders as:
 
-```dart
-void bubbleSort(List<int> list) {
-  final n = list.length;
-  for (var i = 0; i < n - 1; i++) {
-    for (var j = 0; j < n - i - 1; j++) {
-      if (list[j] > list[j + 1]) {
-        final temp = list[j];
-        list[j] = list[j + 1];
-        list[j + 1] = temp;
-      }
-    }
-  }
-}
+$$
+\lim_{n \to \infty} \left(1 + \frac{1}{n}\right)^n = e
+$$
+
+### Aligned equations and matrices
+
+Use `aligned`, `bmatrix`, and other standard LaTeX environments inside display
+math:
+
+```latex
+\[
+\begin{aligned}
+\mathrm{NPV} &= \sum_{t=0}^{n} \frac{CF_t}{(1+r)^t} \\
+A &= \begin{bmatrix}
+a_{11} & a_{12} \\
+a_{21} & a_{22}
+\end{bmatrix}
+\end{aligned}
+\]
 ```
 
-### C
+renders as:
 
-```c
-#include <stdbool.h>
+\[
+\begin{aligned}
+\mathrm{NPV} &= \sum_{t=0}^{n} \frac{CF_t}{(1+r)^t} \\
+A &= \begin{bmatrix}
+a_{11} & a_{12} \\
+a_{21} & a_{22}
+\end{bmatrix}
+\end{aligned}
+\]
 
-bool is_right_triangle(int a, int b, int c) {
-    // Sort the sides so c is the largest
-    int x = a, y = b, z = c;
-    if (x > y) { int t = x; x = y; y = t; }
-    if (y > z) { int t = y; y = z; z = t; }
-    if (x > y) { int t = x; x = y; y = t; }
+### Physics examples
 
-    // Check Pythagorean condition
-    return x*x + y*y == z*z;
-}
+Maxwell's equations in differential form:
+
+```latex
+\[
+\begin{aligned}
+\nabla \cdot \mathbf{E} &= \frac{\rho}{\varepsilon_0} \\
+\nabla \cdot \mathbf{B} &= 0 \\
+\nabla \times \mathbf{E} &= -\frac{\partial \mathbf{B}}{\partial t} \\
+\nabla \times \mathbf{B} &= \mu_0 \mathbf{J} + \mu_0 \varepsilon_0 \frac{\partial \mathbf{E}}{\partial t}
+\end{aligned}
+\]
 ```
+
+renders as:
+
+\[
+\begin{aligned}
+\nabla \cdot \mathbf{E} &= \frac{\rho}{\varepsilon_0} \\
+\nabla \cdot \mathbf{B} &= 0 \\
+\nabla \times \mathbf{E} &= -\frac{\partial \mathbf{B}}{\partial t} \\
+\nabla \times \mathbf{B} &= \mu_0 \mathbf{J} + \mu_0 \varepsilon_0 \frac{\partial \mathbf{E}}{\partial t}
+\end{aligned}
+\]
+
+### Chemistry and `mhchem`
+
+The `mhchem` extension included with *vedi* typesets chemical formulas and
+reactions with `\ce{...}` and physical quantities with `\pu{...}`:
+
+```latex
+\[
+\ce{2H2 + O2 -> 2H2O}
+\]
+
+\[
+C_p[\ce{H2O(l)}] = \pu{75.3 J // mol K}
+\]
+```
+
+renders as:
+
+\[
+\ce{2H2 + O2 -> 2H2O}
+\]
+
+\[
+C_p[\ce{H2O(l)}] = \pu{75.3 J // mol K}
+\]
+
+Organic structural formulas also work with condensed notation:
+
+```latex
+\[
+\ce{H2C=CH2}
+\]
+```
+
+renders as:
+
+\[
+\ce{H2C=CH2}
+\]
 
 ---
 
@@ -315,588 +1076,458 @@ bool is_right_triangle(int a, int b, int c) {
 
 ### Mermaid
 
-The theme has [Mermaid support](https://gohugo.io/content-management/diagrams/#mermaid-diagrams).
+[Mermaid](https://mermaid.js.org/) renders diagrams from text definitions.
+Write a fenced code block with the `mermaid` language tag and *vedi* loads
+Mermaid from a CDN only on pages that contain a diagram.
 
-[Mermaid](https://mermaid.js.org/) is a *JavaScript based diagramming and charting tool that renders Markdown-inspired text definitions to create and modify diagrams dynamically.*
+A basic flowchart:
 
-Here is a Mermaid sequence diagram:
-
+````markdown
+```mermaid
+flowchart TD
+    A[Write Markdown] --> B{Build with Hugo}
+    B --> C[Static HTML]
+    B --> D[Feeds and search index]
 ```
+````
+
+renders as:
+
+```mermaid
+flowchart TD
+    A[Write Markdown] --> B{Build with Hugo}
+    B --> C[Static HTML]
+    B --> D[Feeds and search index]
+```
+
+A more advanced sequence diagram:
+
+````markdown
+```mermaid
 sequenceDiagram
-    participant Alice
-    participant Bob
-    Alice->>John: Hello John, how are you?
-    loop Healthcheck
-        John->>John: Fight against hypochondria
-    end
-    Note right of John: Rational thoughts <br/>prevail!
-    John-->>Alice: Great!
-    John->>Bob: How about you?
-    Bob-->>John: Jolly good!
+    participant Browser
+    participant Server
+    Browser->>Server: GET /documentation/
+    Server-->>Browser: HTML, CSS, and scripts
+    Browser->>Browser: Render page
 ```
+````
 
-Now, you the `mermaid` to the code snippet:
+renders as:
 
 ```mermaid
 sequenceDiagram
-    participant Alice
-    participant Bob
-    Alice->>John: Hello John, how are you?
-    loop Healthcheck
-        John->>John: Fight against hypochondria
-    end
-    Note right of John: Rational thoughts <br/>prevail!
-    John-->>Alice: Great!
-    John->>Bob: How about you?
-    Bob-->>John: Jolly good!
+    participant Browser
+    participant Server
+    Browser->>Server: GET /documentation/
+    Server-->>Browser: HTML, CSS, and scripts
+    Browser->>Browser: Render page
 ```
 
-### Goat ASCII diagrams
+Mermaid diagrams keep a light background in dark mode for readability. Other
+page content still follows the light or dark color scheme.
 
-[GoAT diagrams](https://gohugo.io/content-management/diagrams/#goat-diagrams-ascii) are supported by Hugo. The examples below are listed on [github.com/bep/goat](https://github.com/bep/goat). Just add `goat` to your code block and Hugo will automatically convert your text to a GoAT diagram.
+### GoAT ASCII diagrams
 
-##### Trees
+Hugo includes [GoAT](https://github.com/bep/goat) for rendering ASCII diagrams.
+Add `goat` to a fenced code block and Hugo converts the text into a diagram.
+
+Basic tree:
+
+````text
+        root
+       /    \
+    left    right
+    /  \      |
+  a     b     c
+````
+
+renders as:
 
 ```goat
-          .               .                .               .--- 1          .-- 1     / 1
-         / \              |                |           .---+            .-+         +
-        /   \         .---+---.         .--+--.        |   '--- 2      |   '-- 2   / \ 2
-       +     +        |       |        |       |    ---+            ---+          +
-      / \   / \     .-+-.   .-+-.     .+.     .+.      |   .--- 3      |   .-- 3   \ / 3
-     /   \ /   \    |   |   |   |    |   |   |   |     '---+            '-+         +
-     1   2 3   4    1   2   3   4    1   2   3   4         '--- 4          '-- 4     \ 4
+        root
+       /    \
+    left    right
+    /  \      |
+  a     b     c
 ```
 
-##### Overlaps
+A more advanced box diagram:
+
+````text
++---------+       +---------+       +---------+
+| Client  | ----> | Server  | ----> | Storage |
++---------+       +---------+       +---------+
+     ^                                     |
+     |                                     v
+     +------------- response -------------+
+````
+
+renders as:
 
 ```goat
-           .-.           .-.           .-.           .-.           .-.           .-.
-          |   |         |   |         |   |         |   |         |   |         |   |
-       .---------.   .--+---+--.   .--+---+--.   .--|   |--.   .--+   +--.   .------|--.
-      |           | |           | |   |   |   | |   |   |   | |           | |   |   |   |
-       '---------'   '--+---+--'   '--+---+--'   '--|   |--'   '--+   +--'   '--|------'
-          |   |         |   |         |   |         |   |         |   |         |   |
-           '-'           '-'           '-'           '-'           '-'           '-'
-```
-
-##### Line Decorations
-
-
-```goat
-                ________                            o        *          *   .--------------.
-   *---+--.    |        |     o   o      |         ^          \        /   |  .----------.  |
-       |   |    '--*   -+-    |   |      v        /            \      /    | |  <------.  | |
-       |    '----->       .---(---'  --->*<---   /      .+->*<--o----'     | |          | | |
-   <--'  ^  ^             |   |                 |      | |  ^    \         |  '--------'  | |
-          \/        *-----'   o     |<----->|   '-----'  |__|     v         '------------'  |
-          /\                                                               *---------------'
-```
-
-##### Line Ends
-
-
-```goat
-   o--o    *--o     /  /   *  o  o o o o   * * * *   o o o o   * * * *      o o o o   * * * *
-   o--*    *--*    v  v   ^  ^   | | | |   | | | |    \ \ \ \   \ \ \ \    / / / /   / / / /
-   o-->    *-->   *  o   /  /    o * v '   o * v '     o * v \   o * v \  o * v /   o * v /
-   o---    *---
-                                 ^ ^ ^ ^   . . . .   ^ ^ ^ ^   \ \ \ \      ^ ^ ^ ^   / / / /
-   |  |   *  o  \  \   *  o      | | | |   | | | |    \ \ \ \   \ \ \ \    / / / /   / / / /
-   v  v   ^  ^   v  v   ^  ^     o * v '   o * v '     o * v \   o * v \  o * v /   o * v /
-   *  o   |  |    *  o   \  \
-
-   <--o   <--*   <-->   <---      ---o   ---*   --->   ----      *<--   o<--   -->o   -->*
-```
-
-##### Dot Grids
-
-
-``` goat
-  o o o o o  * * * * *  * * o o *    o o o      * * *      o o o     · * · · ·     · · ·
-  o o o o o  * * * * *  o o o o *   o o o o    * * * *    * o * *    · * * · ·    · · · ·
-  o o o o o  * * * * *  o * o o o  o o o o o  * * * * *  o o o o o   · o · · o   · · * * ·
-  o o o o o  * * * * *  o * o o o   o o o o    * * * *    o * o o    · · · · o    · · * ·
-  o o o o o  * * * * *  * * * * o    o o o      * * *      o * o     · · · · ·     · · *
-```
-
-##### Large Nodes
-
-
-```goat
-   .---.       .-.        .-.       .-.                                       .-.
-   | A +----->| 1 +<---->| 2 |<----+ 4 +------------------.                  | 8 |
-   '---'       '-'        '+'       '-'                    |                  '-'
-                           |         ^                     |                   ^
-                           v         |                     v                   |
-                          .-.      .-+-.        .-.      .-+-.      .-.       .+.       .---.
-                         | 3 +---->| B |<----->| 5 +---->| C +---->| 6 +---->| 7 |<---->| D |
-                          '-'      '---'        '-'      '---'      '-'       '-'       '---'
-```
-
-##### Small Grids
-
-```goat
-       ___     ___      .---+---+---+---+---.     .---+---+---+---.  .---.   .---.
-   ___/   \___/   \     |   |   |   |   |   |    / \ / \ / \ / \ /   |   +---+   |
-  /   \___/   \___/     +---+---+---+---+---+   +---+---+---+---+    +---+   +---+
-  \___/ b \___/   \     |   |   | b |   |   |    \ / \a/ \b/ \ / \   |   +---+   |
-  / a \___/   \___/     +---+---+---+---+---+     +---+---+---+---+  +---+ b +---+
-  \___/   \___/   \     |   | a |   |   |   |    / \ / \ / \ / \ /   | a +---+   |
-      \___/   \___/     '---+---+---+---+---'   '---+---+---+---'    '---'   '---'
-```
-
-##### Big Grids
-
-```goat
-    .----.        .----.
-   /      \      /      \            .-----+-----+-----.
-  +        +----+        +----.      |     |     |     |          .-----+-----+-----+-----+
-   \      /      \      /      \     |     |     |     |         /     /     /     /     /
-    +----+   B    +----+        +    +-----+-----+-----+        +-----+-----+-----+-----+
-   /      \      /      \      /     |     |     |     |       /     /     /     /     /
-  +   A    +----+        +----+      |     |  B  |     |      +-----+-----+-----+-----+
-   \      /      \      /      \     +-----+-----+-----+     /     /  A  /  B  /     /
-    '----+        +----+        +    |     |     |     |    +-----+-----+-----+-----+
-          \      /      \      /     |  A  |     |     |   /     /     /     /     /
-           '----'        '----'      '-----+-----+-----'  '-----+-----+-----+-----+
-```
-
-##### Complicated
-
-```goat
-+-------------------+                           ^                      .---.
-|    A Box          |__.--.__    __.-->         |      .-.             |   |
-|                   |        '--'               v     | * |<---        |   |
-+-------------------+                                  '-'             |   |
-                       Round                                       *---(-. |
-  .-----------------.  .-------.    .----------.         .-------.     | | |
- |   Mixed Rounded  | |         |  / Diagonals  \        |   |   |     | | |
- | & Square Corners |  '--. .--'  /              \       |---+---|     '-)-'       .--------.
- '--+------------+-'  .--. |     '-------+--------'      |   |   |       |        / Search /
-    |            |   |    | '---.        |               '-------'       |       '-+------'
-    |<---------->|   |    |      |       v                Interior                 |     ^
-    '           <---'      '----'   .-----------.              ---.     .---       v     |
- .------------------.  Diag line    | .-------. +---.              \   /           .     |
- |   if (a > b)     +---.      .--->| |       | |    | Curved line  \ /           / \    |
- |   obj->fcn()     |    \    /     | '-------' |<--'                +           /   \   |
- '------------------'     '--'      '--+--------'      .--. .--.     |  .-.     +Done?+-'
-    .---+-----.                        |   ^           |\ | | /|  .--+ |   |     \   /
-    |   |     | Join        \|/        |   | Curved    | \| |/ | |    \    |      \ /
-    |   |     +---->  o    --o--        '-'  Vertical  '--' '--'  '--  '--'        +  .---.
- <--+---+-----'       |     /|\                                                    |  | 3 |
-                      v                             not:line    'quotes'        .-'   '---'
-  .-.             .---+--------.            /            A || B   *bold*       |        ^
- |   |           |   Not a dot  |      <---+---<--    A dash--is not a line    v        |
-  '-'             '---------+--'          /           Nor/is this.            ---
++---------+       +---------+       +---------+
+| Client  | ----> | Server  | ----> | Storage |
++---------+       +---------+       +---------+
+     ^                                     |
+     |                                     v
+     +------------- response -------------+
 ```
 
 ---
 
-## Markdown and CommonMark
+## Tables of contents
 
-vedi is a Hugo theme for software developers, forked from Ed, which was designed for scholars and amateur editors who want to produce either a clean reading edition or a scholarly annotated edition of a text. The main language we use to write in the Hugo environment is called Markdown. To learn more about the Markdown family, see Dennis Tenen and Grant Wythoff's "{{< link src="http://programminghistorian.org/en/lessons/sustainable-authorship-in-plain-text-using-pandoc-and-markdown" class="external" target="_blank" hreflang="en" rel="noopener noreferrer" >}}Sustainable Authorship in Plain Text using Pandoc and Markdown{{< /link >}}".
+*vedi* supports three table-of-contents patterns.
 
-By default, Hugo uses a special Markdown processor called Goldmark. The processor can be said to use it's own 'flavor' of Markdown called CommonMark, and sometimes the Markdown syntax will be different than other flavors of Markdown. CommonMark is a rationalized version of Markdown syntax with a spec whose goal is to remove the ambiguities and inconsistency surrounding the original Markdown specification. It offers a standardized specification that defines the common syntax of the language along with a suite of comprehensive tests to validate Markdown implementations against this specification. You can become familiar with the CommonMark syntax in the {{< link src="https://spec.commonmark.org/" class="external" target="_blank" hreflang="en" rel="noopener noreferrer" >}}CommonMark documentation{{< /link >}}. Another way to become familiar is to examine the sample text source files we provided.
+### Page table of contents
 
----
-
-## Configuring Author Selection
-
-vedi offers flexible author management that adapts to both simple and
-complex content needs. By leveraging Hugo’s templating capabilities and the
-theme’s configuration structure, you can control how authors are displayed
-without redundancy. This section explains how to set up author defaults,
-customize individual posts, and maintain clean frontmatter for your content.
-
-### Author Display in vedi
-
-vedi uses the author’s name for displaying attribution on individual post
-pages, right below the title. This ensures that readers can easily see who wrote
-the article. Additionally, the author’s name is included in the HTML metadata of
-each page, such as:
-
-```html
-<meta name="author" content="John Doe">
-```
-
-If you prefer not to show the author on your posts, you can disable this feature
-by adding the following setting to your configuration:
-
-```toml
-[params]
-  showAuthor = false
-```
-
-Furthermore, the author is also used in the built-in RSS templates and the feed
-templates provided by the vedi theme. If the author is defined in the site
-configuration, it will automatically be included in these feeds, allowing
-subscribers to see the post’s attribution directly within their feed readers.
-
-#### Setting a Global Default Author
-
-In many cases, a site has a primary author for the majority of posts. Instead of
-specifying the author in every single page’s frontmatter, vedi allows you to
-define a global default in your Hugo configuration. To set this up, add the
-following snippet to your `hugo.toml` file:
-
-```toml
-[params.author]
-  name = 'John Doe'
-  email = 'john@example.com'
-```
-
-This snippet registers `John Doe` as the default author for any post that doesn’t
-explicitly specify an author. Now, when your content files omit the author
-parameter, vedi will automatically use this global setting.
-
-#### Overriding the Author per Page
-
-For cases where an individual post has a different author or multiple contributors,
-simply include the `author` parameter in the frontmatter of that page. vedi
-supports both single-author and multi-author configurations:
-
-- **Single Author:** If a post has one unique author, specify it as a string:
-  ```markdown
-  ---
-  title: Exploring Hugo
-  date: 2024-09-19T14:08:00+02:00
-  author: Jane Smith
-  ---
-  ```
-- **Multiple Authors:** For posts with more than one author, use a list of strings:
-  ```markdown
-  ---
-  title: Exploring Hugo
-  date: 2024-09-19T14:08:00+02:00
-  author:
-    - Jane Doe
-    - John Smith
-  ---
-  ```
-
-vedi will format and display these authors appropriately, using commas to
-separate the names.
-
-#### Template Logic and Author Handling
-
-The logic behind this setup is handled in a partial template, ensuring that the
-theme intelligently selects the correct author value. The template performs the
-following checks:
-
-1. **Checks for a Page-Specific Author:** If the frontmatter includes the author
-   parameter, it takes precedence. The theme distinguishes between a single string
-   and a list of strings, applying appropriate formatting.
-2. **Falls Back to Global Default:** If no author is defined at the page level,
-   the template falls back to the global value defined in `[params.author]` in
-   your configuration file.
-
-This ensures consistent and clean display of author names throughout the site.
-
-#### Practical Usage Scenarios
-
-1. **Single Author Blogs:** If your site primarily has one author, define the
-   global default in `hugo.toml` and skip specifying the author in individual
-   posts. This reduces redundancy and simplifies the frontmatter structure.
-2. **Multi-Author or Guest Posts:** For collaborative projects, specify multiple
-   authors directly in the frontmatter. The theme will handle the formatting
-   automatically.
-3. **Guest Posts with Defaults:** You can use the global setting for regular
-   posts and specify authors explicitly only for guest contributions, maintaining
-   clarity and reducing manual repetition.
-
-#### Important Considerations
-
-- **Default Fallback:** When both the frontmatter and `params.author.name` are
-  empty, vedi will return an empty string, leading to no author being
-  displayed. Always ensure that either the frontmatter or the global
-  configuration is populated.
-- **Email and Other Metadata:** While `params.author.email` can be set globally,
-  the current template logic does not expose email addresses by default.
-  If you wish to include email metadata in your posts, additional adjustments
-  would be required.
-
----
-
-## Footnotes
-
-Footnotes are the bread and butter of scholarship. Hugo makes footnotes a fairly simple affair:
-
-```markdown
-- O Captain! my Captain! rise up and hear the bells;
-- Rise up—for you the flag is flung—for you the bugle[^1] trills,
-
-...
-
-[^1]: The bugle is a small trumpet implicated in the military industrial complex.
-```
-
-These footnotes can be placed anywhere, but they will always be generated at the bottom of the document. To have a multi-paragraph footnote you need to start the footnote text on the next line after the footnote anchor and indent it:
-
-```markdown
-[^1]: Ugh pinterest fixie cronut pitchfork beard. Literally deep
-      cold-pressed distillery pabst austin.
-
-      Typewriter 90's roof party poutine, kickstarter raw
-      denim pabst readymade biodiesel umami chicharrones XOXO.
-```
-
-Please note, you need to indent all lines at the same level to make them stay inside the footnote.
-
-At the moment (May 2022) time the footnotes system provided by Hugo does have one limitation: It does not support non-numbered footnotes, and it only allows you to have one set of footnotes for a text. In some cases we have to separate the author's footnotes from our own, in others we want to represent the author's own footnote style. In these cases we have to use the theme's custom footnotes shortcodes. Here's an example:
-
-```markdown
-... At this time, Anna,{{</* footnote "fn2" */>}} my intended wife, came on;
-
-...
-
-{{</* footnotesList */>}}
-...
-{{</* citation "fn2" "She was free." */>}}
-...
-{{</* /footnotesList */>}}
-```
-
----
-
-## Blockquote
-
-Blockquotes are simple in Markdown:
-
-```
-> This is an example blockquote.
->
-> It can span multiple paragraphs.
-> Just keep using the > prefix.
-```
-
-To use a line break in block elements add two spaces after the end of the line where you want the break.
-
-
-## Pages
-
-Your editions are treated as {{< link src="https://gohugo.io/content-management/sections/" class="external" target="_blank" hreflang="en" rel="noopener noreferrer" >}}sections{{< /link >}} or {{< link src="https://gohugo.io/content-management/page-bundles/" class="external" target="_blank" hreflang="en" rel="noopener noreferrer" >}}page bundles{{< /link >}} in vedi. Other web pages in your site exist outside the `content` folder. Default homepage, for example, is constructed from the `index.html` file found on the `layouts` folder of vedi theme.
-
-You will notice that the homepage in particular has a `.html` file ending instead of a `.md` ending. All template files in Hugo are HTML, and the index behaves as a template file. Although these files are mostly written in HTML, notice that they may contain {{< link src="https://gohugo.io/templates/introduction/" class="external" target="_blank" hreflang="en" rel="noopener noreferrer" >}}template tags{{< /link >}}. To create your own homepage create `index.html` file in project `layouts` folder, making sure that your changes to `index.html` are written in valid HTML. The same goes for all vedi's template files in the `layouts` folder.
-
----
-
-## Tables of Content
-
-You will find three kinds of Tables of Content in vedi. The first example is in the list of Latest Publications in the Homepage. This list is generated using the {{< link src="https://gohugo.io/templates/introduction/" class="external" target="_blank" hreflang="en" rel="noopener noreferrer" >}}templating language{{< /link >}}. This is one of the major components of Hugo, and I recommend you deepen your knowledge of it if you want to modify the logic that automates much of vedi. Here is the code that generates the Latest Publications list on the homepage:
-
-```html
-<div class="toc">
-  <h2>Latest Publications</h2>
-  <ul class="texts">
-      {{ range first 10 (where site.RegularPages.ByDate.Reverse "Type" "in" site.Params.mainSections) }}
-          <li class="text-title">
-              <a href="{{ .Permalink }}">{{ .Title }}</a>
-          </li>
-      {{ end }}
-  </ul>
-</div>
-```
-
-To override this list, create file `mini-toc.html` inside `layouts/partials` folder.
-
-As you can see, the templating tags `{{ }}` are embedded into the HTML. These tags often use programmatic logic, as is the case here. However, another use of these tags is pull data from your project. In the example above it pulls the `Title` from each allowed post type.
-
-As you may have noticed already, we are basically adapting the blogging features of Hugo to our own ends, what Cuban designer and theorist Ernesto Oroza would call "{{< link src="https://www.ernestooroza.com/" class="external" target="_blank" hreflang="en" rel="noopener noreferrer" >}}technological disobedience{{< /link >}}".
-
-The second kind of table of content is exemplified in this documentation. If you open the source file for the documentation, you will notice at the top this snippet:
+Place the `toc` shortcode near the top of a long page:
 
 ```markdown
 {{</* toc */>}}
 ```
 
-This is the Hugo way. The shortcode, `{{</* toc */>}}` tells the processor to create a table of contents based on headers in the document. You can use this syntax in any page on the site that uses headers.
+It inserts a Contents heading followed by Hugo's table of contents for that page.
+This documentation page uses it at the top.
 
-The third way is simple as the previous one, but very useful for long texts. If we enable the table of contents in the front matter of a page:
+### Sidebar table of contents
+
+Set `toc: true` in a page's front matter:
 
 ```yaml
-toc: true
-```
-
-vedi will activate the optional table of content sidebar (`layouts/partials/sidebar-toc.html` in vedi) and move the table of contents to a special sidebar for that page.
-
-The internal links pointing to the right sections in your document are generated from the title names automatically. If you can figure out how vedi accomplishes this trick, you have graduated from the Ed school of minimal editions.
-
 ---
-
-## Styling Theme
-
-To change the main color accents of the theme, such as the headers, links, and text logo, you can use the `colorScheme` configuration parameter, as shown below:
-
-```toml
-[params]
-  colorScheme = 'magenta'
+title: Long Reference Page
+toc: true
+---
 ```
 
-The currently supported colors are: red, orange, magenta, cyan, blue, and brown.
+When `toc` is enabled, the normal sidebar is replaced by a sidebar containing the
+page's headings and a Home link. This is useful for long reference documents.
 
-If no value is provided, or if you remove the `colorScheme` parameter altogether, the theme defaults to red.
+### Latest Publications on the home page
 
-At the moment, the theme does not support arbitrary changes to fonts, custom colors, or other visual elements beyond those predefined by the theme. However, the theme provides a way for you to add your own custom styles to your project.
-
-To do this, create a `layouts/partials` directory in your project, and inside it, add a file named `custom-head.html`. You can now define any custom styles within this file. For example:
+When `content/_index.md` has no body content, the home page lists the main
+section pages with pagination. When `content/_index.md` does have body content,
+The actual template lives in `layouts/partials/mini-toc.html` and sorts pages
+by date:
 
 ```html
-<style>
-    html {
-        font-family: "PT Sans", Helvetica, Arial, sans-serif;
-    }
-</style>
+{{ $mainSections := site.Params.mainSections | default (slice "posts") }}
+{{ $section := where site.RegularPages.ByDate.Reverse "Section" "in" $mainSections }}
+{{ $maxPosts := site.Params.recentPostsSize | default 5 }}
+
+{{ range (first $maxPosts $section) }}
+  {{ partial "post-toc-summary" . }}
+{{ end }}
 ```
 
-This allows you to override or extend the theme’s default styles with your own customizations.
+Configure the number of entries with `recentPostsSize` in `hugo.toml`. You can
+reuse the list on another page with the `mini-toc` shortcode:
 
-## Comments
+```markdown
+{{</* mini-toc */>}}
+```
 
-vedi theme now supports adding a comments system to your site, enhancing interactive engagement. Currently, the theme supports integration with {{< link src="https://giscus.app/" class="external" target="_blank" hreflang="en" rel="noopener noreferrer" >}}giscus{{< /link >}}.
+To customize the home page list, override
+`layouts/partials/mini-toc.html` in your project.
 
-{{< link src="https://giscus.app/" class="external" target="_blank" hreflang="en" rel="noopener noreferrer" >}}giscus{{< /link >}} is a comments system powered by {{< link src="https://docs.github.com/en/discussions/" class="external" target="_blank" hreflang="en" rel="noopener noreferrer" >}}GitHub Discussions{{< /link >}}. It leverages GitHub's infrastructure to provide a free, open source platform for comments.
+### Heading anchors
 
-giscus operates by linking your website's comment section directly to GitHub Discussions. Here’s an overview of the process:
-- When a page with giscus integration loads, it uses the {{< link src="https://docs.github.com/en/graphql/guides/using-the-graphql-api-for-discussions#search" class="external" target="_blank" hreflang="en" rel="noopener noreferrer" >}}GitHub Discussions search API{{< /link >}} to locate a discussion that matches the page. The association is determined based on a chosen mapping strategy such as URL, pathname, or the page's `<title>`.
-- If no existing discussion matches the page, giscus is configured to automatically create a new discussion when a visitor posts the first comment or reaction. This ensures that each page can have its own dedicated discussion thread, even if one was not previously set up manually.
-- To post a comment, visitors must authorize the giscus application via the GitHub OAuth flow, which grants the app permission to {{< link src="https://docs.github.com/en/apps/creating-github-apps/authenticating-with-a-github-app/authenticating-with-a-github-app-on-behalf-of-a-user" class="external" target="_blank" hreflang="en" rel="noopener noreferrer" >}}post comments on their behalf{{< /link >}}. This authorization is a straightforward process, typically requiring just a few clicks to connect a GitHub account.
-- Alternatively, visitors can choose to comment directly within the GitHub Discussions platform. This flexibility allows users familiar with GitHub to engage in the discussion using an interface they are comfortable with.
-- All comments posted through giscus are hosted and moderated on GitHub, leveraging GitHub's native tools for managing discussions. This integration allows site owners to manage comments using the same workflows they use for other GitHub activities, providing a seamless moderation experience.
+Headings rendered by *vedi* include a visible `#` anchor link on hover or focus.
+The link points to the heading ID, so you can share direct links to sections.
+Headings inside the `toc` shortcode and sidebar TOC are generated from the same
+heading structure.
 
-Integrating giscus not only activates the dynamic interaction capabilities of GitHub Discussions on your Hugo site but also simplifies the management of user comments and engagements.
+---
 
-To enable giscus in your Hugo site, you must first add configuration settings in the site's configuration file. Below is a template for setting up giscus, which includes enabling the system and specifying necessary identifiers that link your site with the giscus service:
+## Search
 
-To enable giscus, you need to add the following to the site configuration file:
+*vedi* includes client-side search powered by
+[Lunr.js](https://lunrjs.com/). Search runs entirely in the browser, and the
+search index is generated at `/index.json`.
+
+### Add a search page
+
+Create `content/search.md`:
+
+```markdown
+---
+title: Search
+---
+
+{{</* form-search */>}}
+```
+
+Then add the page to `[menus.main]`:
 
 ```toml
-[params]
-  [params.comments]
-    enable = false  # Set to true to enable comments globally
-    type = 'giscus'
-  
-    [params.comments.giscus]
-      # Required parameters:
-      # Replace with your repository
-      repo = 'your-github-username/repository-name'
-      # Repository ID from giscus setup
-      repoId = 'repository-ID'
-      # Discussion category
-      category = 'Announcements'
-      # Category ID from giscus setup
-      categoryId = 'category-ID'
-
-    # Optional parameters:
-    #
-    # ...
+[[menus.main]]
+  identifier = 'search'
+  name = 'Search'
+  pageRef = '/search'
+  weight = 7
 ```
 
-You can obtain the `repoId` and `categoryId` by configuring your repository on the {{< link src="https://giscus.app/" class="external" target="_blank" hreflang="en" rel="noopener noreferrer" >}}giscus setup page{{< /link >}}. More details can also be found there.
+The shortcode renders the search form, loads Lunr and the search script, and
+renders results as you type.
 
-### Comment Configuration for Content Types
-
-In the vedi theme, comments are disabled by default for all content types to maintain simplicity and focus for users. This includes all posts and pages. This setting helps ensure that comments are only enabled where they are explicitly needed, allowing for more granular control over site interactions.
+### Configure search
 
 ```toml
-# Default site configuration to disable comments globally
-[params]
-  [params.comments]
-    enable = false
-    # ...
+[params.search]
+  maxSummaryLength = 100
+  languages = ['en', 'es']
 ```
 
-If you wish to enable comments on specific posts to encourage community interaction, you can override the default setting in the front matter of each post:
+- `maxSummaryLength` controls how much of each result snippet is shown.
+- `languages` lists language stems to include. English is built in; other
+  languages use the matching `lunr.<language>.js` file mounted by the theme
+  module. Most sites only need `['en']`.
+
+Pages in `mainSections` are indexed when they have content and are not drafts.
+To exclude a page from search, set `searchable: false` or `private: true` in its
+front matter.
+
+### Search limitations
+
+Search requires JavaScript. The search index includes page titles, tags, and
+plain text content for pages in `mainSections`; it does not index drafts or
+private pages.
+
+---
+
+## Tags and categories
+
+### Tags
+
+Add tags to a post:
 
 ```yaml
-# Example of enabling comments in the front matter of a post
 ---
-title: Exploring Narratives
-comments: true
+title: "A Post About HTTP"
+tags:
+  - http
+  - networking
+  - caching
 ---
 ```
 
-This allows you to selectively activate comments on content that benefits from user engagement, such as articles, stories, and discussions.
+*vedi* renders tag pills on each post and links them to `/tags/<tag>/`. The
+`/tags/` page lists all tags with post counts. Tag pages paginate posts that
+share the tag. The theme's example content also includes a `tags/_index.md`
+page so the tag cloud has a title.
 
-For sites where community feedback is integral across all posts, comments can be enabled globally through the site's configuration file:
+### Categories
 
-```toml
-# Enable comments globally in site configuration
-[params]
-  [params.comments]
-    enable = true
-    # ...
-```
-
-This setting will activate comments for all posts but will not affect pages, as comments on pages are not supported. This approach is consistent with the theme’s design to keep static pages like "About" and "Contact" free from comments, ensuring these pages remain streamlined and professional.
-
-### Styling Comments
-
-By default, giscus will inherit the styling from your GitHub discussion forum. However, you can customize the appearance to better fit your site's design by specifying a `theme` parameter in the giscus configuration block:
+Categories use the same taxonomy system when configured in `hugo.toml`:
 
 ```toml
-[params]
-  [params.comments]
-    # ...
-
-  [params.comments.giscus]
-    # Required parameters:
-    #
-    # ...
-
-    # Optional parameters:
-    # Available themes: cobalt, dark, light, dark, purge, etc.
-    theme = 'dark_dimmed'
+[taxonomies]
+  tag = 'tags'
+  category = 'categories'
 ```
 
-Refer to the {{< link src="https://github.com/giscus/giscus/blob/main/ADVANCED-USAGE.md#data-theme" class="external" target="_blank" hreflang="en" rel="noopener noreferrer" >}}giscus theme documentation{{< /link >}} for more details on available themes.
+Add categories to a post:
 
-### Localization
+```yaml
+---
+title: "A Tutorial"
+categories:
+  - Tutorials
+---
+```
 
-giscus supports multiple languages, and you can set the desired language for your comments section through the `lang` parameter:
+Categories are shown above the tags on single post pages and link to
+`/categories/<category>/`. Set the taxonomy only if you plan to use it; the
+showcase primarily uses tags.
+
+### Pagination
+
+Section lists, tag pages, category pages, and term pages use Hugo pagination.
+Set the page size in `hugo.toml`:
+
+```toml
+[pagination]
+  pagerSize = 10
+```
+
+Pagination controls appear only when there is more than one page.
+
+---
+
+## Feeds
+
+*vedi* outputs RSS 2.0, Atom, and JSON Feed for the home page, and RSS, Atom,
+and JSON feeds for sections when enabled in `[outputs]`.
+
+### Feed URLs
+
+The showcase generates:
+
+- `/rss.xml` for RSS 2.0
+- `/atom.xml` for Atom
+- `/feed.json` for JSON Feed
+- Section feeds such as `/posts/rss.xml`, `/posts/atom.xml`, and `/posts/feed.json`
+
+The exact feed links in the sidebar footer come from `[menus.feeds]`:
+
+```toml
+[[menus.feeds]]
+  identifier = 'rss'
+  name = 'RSS 2.0'
+  url = '/rss.xml'
+  weight = 1
+
+[[menus.feeds]]
+  identifier = 'atom'
+  name = 'Atom'
+  url = '/atom.xml'
+  weight = 2
+
+[[menus.feeds]]
+  identifier = 'json'
+  name = 'JSON Feed'
+  url = '/feed.json'
+  weight = 3
+```
+
+Feed discovery links are also added to the `<head>` automatically through
+Hugo's alternative output formats.
+
+### Feed configuration
 
 ```toml
 [params]
-  [params.comments]
-    # ...
+  feedSize = 25
 
-  [params.comments.giscus]
-    # Required parameters:
-    #
-    # ...
-
-    # Optional parameters:
-    # Use language codes like 'en' for English, 'es' for Spanish, etc.
-    lang = 'fr'
+[outputs]
+  home = ['html', 'rss', 'manifest', 'atom', 'jsonfeed', 'json', 'humanstxt']
+  section = ['html', 'rss', 'atom', 'jsonfeed']
 ```
 
-### Code snippet example
+- `feedSize` limits the number of items in each feed.
+- `copyright` and the site author populate feed metadata.
+- `mainSections` controls which posts appear in the home feed.
+- Each post's `description` or summary is used for feed summaries.
 
-```rust
-pub fn are_anagrams(a: &str, b: &str) -> bool {
-    fn char_counts(s: &str) -> HashMap<char, usize> {
-        let mut counts = HashMap::new();
-        for c in s.chars().filter(|c| c.is_alphanumeric()).map(|c| c.to_ascii_lowercase()) {
-            *counts.entry(c).or_insert(0) += 1;
-        }
-        counts
-    }
+### Disable feeds
 
-    char_counts(a) == char_counts(b)
+To disable one feed, remove its output format from `[outputs]` and remove or
+comment out the matching entry in `[menus.feeds]`. The feed file is no longer
+built and the footer link disappears.
+
+To disable all three feeds, remove `rss`, `atom`, and `jsonfeed` from the
+relevant `[outputs]` lists and remove all `[[menus.feeds]]` entries. When no feed
+menu entries remain, the theme omits the footer feed row.
+
+The theme also renders a web app manifest when `manifest` is included in the
+home outputs. Its template lives at `layouts/_default/home.manifest.webmanifest`.
+
+---
+
+## Theming and customization
+
+### CSS variables
+
+Colors, typography, and layout dimensions are defined as CSS variables in
+`assets/css/style.css`. Core variables include:
+
+```css
+:root {
+  --font-body: "Palatino Linotype", "Book Antiqua", Palatino, serif;
+  --font-heading: sans-serif;
+  --font-size-base: 1.25em;
+  --color-bg: #fff;
+  --color-bg-secondary: #f9f9f9;
+  --color-text: #454545;
+  --color-text-muted: #676767;
+  --color-text-heading: #404040;
+  --color-link: #841212;
+  --color-link-sidebar: #841212;
+  --color-border: #eee;
+  --color-accent: #ac4142;
 }
 ```
 
+Dark mode overrides these values under `@media (prefers-color-scheme: dark)`.
+Some component-specific colors remain hardcoded in the stylesheet.
+
+### Add custom styles
+
+Create `layouts/partials/custom-head.html` in your project and add a style
+block. This is the recommended way to try a custom palette without editing the
+theme:
+
+```html
+<style>
+  :root {
+    --color-link: #1d4ed8;
+    --color-link-sidebar: #1d4ed8;
+    --color-accent: #1d4ed8;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --color-link: #93c5fd;
+      --color-link-sidebar: #93c5fd;
+      --color-accent: #93c5fd;
+    }
+  }
+</style>
+```
+
+You can also change `--font-body` and `--font-heading`. For deeper changes,
+override `assets/css/style.css` in your project or adjust the Chroma colors in
+`assets/css/syntax.css`.
+
+### Syntax highlighting colors
+
+`assets/css/syntax.css` combines a light GitHub theme with a dark GitHub theme
+inside a `prefers-color-scheme` query. Legacy `colorScheme` configuration from
+Ed is not used by *vedi*; theme colors are controlled by CSS variables and
+stylesheets.
+
+To use different Chroma colors, generate a light and a dark stylesheet with
+`hugo gen chromastyles --style=<theme-name>` and combine them under a
+`prefers-color-scheme: dark` media query in `assets/css/syntax.css`. For
+example, generate the light half with:
+
+```bash
+hugo gen chromastyles --style=github > /tmp/syntax-light.css
+```
+
+### Override templates and assets
+
+Any file in the theme's `layouts/` directory can be overridden by creating a file
+with the same path in your project's `layouts/` directory. For example, copy
+`layouts/partials/footer.html` from the theme into your project to change the
+sidebar footer without forking the whole theme.
+
+The empty `custom-head.html` and `custom-scripts.html` partials are intended for
+small additions. For larger changes, override templates directly.
+
+### Sidebar behavior
+
+The sidebar is a CSS-only drawer controlled by a hidden checkbox. JavaScript
+adds keyboard support, closes the sidebar when clicking outside it or pressing
+Escape, and enables touch swipe gestures from the left edge. For print styles,
+the sidebar toggle is hidden.
+
 ---
-
-This enhancement to the vedi theme allows you to leverage the power of community discussions directly on your site, making it more dynamic and engaging for visitors.
-
-For more information on giscus, visit the {{< link src="https://giscus.app/" class="external" target="_blank" hreflang="en" rel="noopener noreferrer" >}}giscus website{{< /link >}}.
 
 ## Getting help
 
-That should do it. If you have suggestions on how to improve vedi, make sure to leave us a line on {{< link src="https://github.com/vincevargadev/gohugo-theme-vedi/issues" class="external" target="_blank" hreflang="en" rel="noopener noreferrer" >}}our issues page{{< /link >}}, or send us a pull request. If you run into an issue that isn't answered by this documentation or the `{{< link src="https://github.com/vincevargadev/gohugo-theme-vedi/tree/main/exampleSite" class="external" target="_blank" hreflang="en" rel="noopener noreferrer" >}}exampleSite{{< /link >}}`, then visit the {{< link src="https://discourse.gohugo.io/" class="external" target="_blank" hreflang="en" rel="noopener noreferrer" >}}Hugo forum{{< /link >}}. The folks there are helpful and friendly. **Before** asking your question, be sure to read the {{< link src="https://discourse.gohugo.io/t/requesting-help/9132" class="external" target="_blank" hreflang="en" rel="noopener noreferrer" >}}requesting help guidelines{{< /link >}}.
+If something in this documentation is unclear or out of date, open an issue on
+the [theme repository](https://github.com/vincevargadev/gohugo-theme-vedi/issues).
+For theme-specific questions, include your Hugo version, your configuration,
+and the page or template involved. Check the
+[Known Issues]({{< relref "/known-issues" >}}) page for current limitations and
+unfinished work.
 
+For general Hugo questions, use the [Hugo forum](https://discourse.gohugo.io/)
+and read the [Hugo documentation](https://gohugo.io/documentation/). The
+[Credits]({{< relref "/credits" >}}) page lists the people and projects behind
+*vedi* and its upstream themes.
 
-Happy editing!
-
-The vedi contributors\
-December 2026
+Happy writing.
