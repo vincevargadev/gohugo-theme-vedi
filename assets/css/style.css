@@ -5,7 +5,7 @@
   --font-size-base: 1.25em; /* 20px / 16px = 1.25em */
   /* Layout - Masthead dimensions */
   --masthead-padding-y: 12px;
-  --masthead-content-height: 40px; /* Based on masthead-title img height */
+  --masthead-content-height: 1.8rem; /* Matches the masthead title line height */
   --masthead-height: calc(var(--masthead-padding-y) * 2 + var(--masthead-content-height) + env(safe-area-inset-top));
   /* Colors - Light theme */
   --color-bg: #fff;
@@ -233,16 +233,6 @@ main#main {
   align-items: center;
   justify-content: center;
 }
-
-.masthead-title img {
-  display: inline-block;
-  height: 40px;
-  margin-bottom: 0;
-  border-radius: 50%;
-  margin-right: 14px;
-  opacity: 1;
-  transition: opacity 0.15s ease-in-out;
-}
 /*
   Sidebar
 
@@ -452,7 +442,7 @@ u {
 }
 
 .masthead-title a {
-  font-family: sans-serif;
+  font-style: italic;
   letter-spacing: -3px;
   font-weight: 900;
   color: black;

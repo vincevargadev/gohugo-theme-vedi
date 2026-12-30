@@ -29,9 +29,8 @@ refLinksErrorLevel = 'WARNING'
   # Used in site header
   tagline = 'a Hugo theme for software developers'
 
-  # Profile image used in the sidebar and site header
+  # Profile image used in the sidebar
   sidebarImage = '/profile.webp'
-  mastheadTitleImage = '/profile.webp'
   mastheadTitle = 'vedi'
   sidebarIntro = 'veni, <em>vedi</em>, vici'
   sidebarTagline = '<em>vedi</em> is a lightweight, beautiful Hugo theme for software developers and other technical content writers. Batteries included.'

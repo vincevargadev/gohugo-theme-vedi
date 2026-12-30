@@ -19,14 +19,7 @@
             <span class="sidebar-toggle-icon"></span>
         </label>
         <div class="wrap">
-            <header class="masthead">
-                <div class="container">
-                    <h3 class="masthead-title">
-                        <img src="{{ site.Params.MastheadTitleImage }}" alt="{{ site.Title }}">
-                        <a href="{{ site.Home.RelPermalink }}" title="{{ site.Params.mastheadTitle }}">{{ site.Params.mastheadTitle }}</a>
-                    </h3>
-                </div>
-            </header>
+            {{ partial "masthead.html" . }}
 
             <main class="container content" id="main">
                 {{ block "main" . }}{{ end }}

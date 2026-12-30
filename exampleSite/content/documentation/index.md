@@ -216,7 +216,6 @@ enableRobotsTXT = true
   keywords = ['hugo', 'software', 'writing']
   tagline = 'Notes on software and other things'
   sidebarImage = '/profile.webp'
-  mastheadTitleImage = '/profile.webp'
   mastheadTitle = 'My Site'
   sidebarIntro = 'Hello, <em>reader</em>'
   sidebarTagline = 'A short introduction in the sidebar.'
@@ -231,7 +230,6 @@ enableRobotsTXT = true
 | `keywords` | List of strings | Fallback meta keywords when a page has no `keywords` or `tags`. |
 | `tagline` | Short tagline | Used as the manifest `short_name`. |
 | `sidebarImage` | `/profile.webp` | Image at the top of the sidebar. |
-| `mastheadTitleImage` | `/profile.webp` | Small image beside the masthead title. |
 | `mastheadTitle` | Site name | Link text in the fixed masthead. |
 | `sidebarIntro` | HTML string | Intro line in the sidebar. HTML is allowed. |
 | `sidebarTagline` | HTML string | Description below the sidebar intro. HTML is allowed. |
