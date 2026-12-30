@@ -536,15 +536,24 @@ when possible.
 
 ### Footnotes and citations
 
-Hugo's built-in footnotes use standard Markdown syntax:
+Hugo's built-in footnotes use standard Markdown syntax. Put several references in
+one paragraph when you want the footnotes close together:
 
 ```markdown
-Footnotes are rendered at the bottom of the page.[^note]
+Footnotes are rendered at the bottom of the page.[^note] A second footnote can be
+short and sweet.[^short] A third includes `inline code`, **bold text**, *italic
+text*, and inline LaTeX math \(a^2 + b^2 = c^2\).[^rich]
 
-[^note]: This is the footnote text.
+[^note]: This is the footnote text. Footnotes can span multiple lines by
+    indenting continuation lines.
+[^short]: Short and sweet.
+[^rich]: A footnote with `inline code`, **bold text**, *italic text*, and
+    inline math \(a^2 + b^2 = c^2\).
 ```
 
-Footnotes are rendered at the bottom of the page.[^note]
+Footnotes are rendered at the bottom of the page.[^note] A second footnote can
+be short and sweet.[^short] A third includes `inline code`, **bold text**,
+*italic text*, and inline LaTeX math \(a^2 + b^2 = c^2\).[^rich]
 
 [^note]: This is the footnote text. Footnotes can span multiple lines by
     indenting continuation lines.
@@ -553,11 +562,6 @@ Footnotes are rendered at the bottom of the page.[^note]
 
 [^rich]: A footnote with `inline code`, **bold text**, *italic text*, and
     inline math \(a^2 + b^2 = c^2\).
-
-One more example footnote is very short.[^short]
-
-A richer footnote can include `inline code`, **bold text**, *italic text*, and
-inline LaTeX math \(a^2 + b^2 = c^2\).[^rich]
 
 *vedi* also provides shortcodes for custom, author-separated footnotes when you
 need more than one footnote series:
@@ -669,12 +673,23 @@ built into Hugo, so Chroma determines which languages are supported. Many more
 languages work by using their fence identifier, including Lua, PHP, Ruby,
 Scala, SQL, Haskell, and Elixir.
 
+Where a language has a documentation comment convention, the examples use it
+because API documentation tools consume these comments: `///` in Dart, Rust,
+and Swift; `/** ... */` in Java, Kotlin, JavaScript, TypeScript, and
+Objective-C; and Doxygen comments in C and C++. Go uses plain `//` doc comments
+for `go doc`, and Bash uses `#`. Tools such as dartdoc, rustdoc, DocC, Javadoc,
+KDoc, JSDoc, Doxygen, and `go doc` treat these comments as documentation rather
+than ordinary code comments. Java 23 and newer also accept `///` Markdown doc
+comments, but the example keeps the traditional Javadoc form for compatibility.
+
 #### C
 
 ```c
 #include <stdbool.h>
 
-/* A right triangle satisfies a^2 + b^2 = c^2. */
+/**
+ * Return true when the three sides form a right triangle.
+ */
 bool is_right_triangle(int a, int b, int c) {
     int x = a, y = b, z = c;
     /* Sort the sides so z is the hypotenuse. */
@@ -691,7 +706,7 @@ bool is_right_triangle(int a, int b, int c) {
 #include <algorithm>
 #include <vector>
 
-// Return the second-largest value, or a default value for short inputs.
+/// Return the second-largest value, or a default value for short inputs.
 template <typename T>
 T second_largest(std::vector<T> values) {
     if (values.size() < 2) return T{};
@@ -703,7 +718,7 @@ T second_largest(std::vector<T> values) {
 #### Rust
 
 ```rust
-// Check whether two words contain the same letters.
+/// Check whether two words contain the same letters.
 fn is_anagram(a: &str, b: &str) -> bool {
     // Sort the characters of both words before comparing them.
     let mut left: Vec<char> = a.chars().collect();
@@ -742,7 +757,9 @@ func main() {
 #### Java
 
 ```java
-// A factory that creates factories, because enterprise.
+/**
+ * A factory that creates factories, because enterprise.
+ */
 public class AbstractFactoryFactory {
     public static void main(String[] args) {
         // TODO: delegate this to AbstractFactoryFactoryFactory.
@@ -760,7 +777,9 @@ import android.os.Bundle
 import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
 
-// A minimal Android activity that shows a greeting.
+/**
+ * A minimal Android activity that shows a greeting.
+ */
 class MainActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -773,7 +792,11 @@ class MainActivity : AppCompatActivity() {
 #### JavaScript
 
 ```javascript
-// Fetch a list of posts and parse the response as JSON.
+/**
+ * Fetch a list of posts and parse the response as JSON.
+ * @param {string} url - Feed or API endpoint to request.
+ * @returns {Promise<unknown>} Parsed JSON response.
+ */
 async function loadPosts(url) {
   const response = await fetch(url);
   if (!response.ok) {
@@ -787,14 +810,16 @@ async function loadPosts(url) {
 #### TypeScript
 
 ```typescript
-// Shape of a post returned by the API.
+/** Shape of a post returned by the API. */
 type Post = {
   title: string;
   tags: string[];
   published: boolean;
 };
 
-// Return the titles of published posts, preserving their order.
+/**
+ * Return the titles of published posts, preserving their order.
+ */
 function publishedTitles(posts: Post[]): string[] {
   return posts.filter((post) => post.published).map((post) => post.title);
 }
@@ -805,7 +830,7 @@ function publishedTitles(posts: Post[]): string[] {
 ```dart
 import 'package:flutter/material.dart';
 
-// A simple Flutter widget that displays a greeting.
+/// A simple Flutter widget that displays a greeting.
 class Greeting extends StatelessWidget {
   const Greeting({super.key, required this.name});
 
@@ -829,7 +854,7 @@ class Greeting extends StatelessWidget {
 ```swift
 import SwiftUI
 
-// A simple SwiftUI screen with a greeting and a counter.
+/// A simple SwiftUI screen with a greeting and a counter.
 struct GreetingView: View {
     @State private var count = 0
 
@@ -851,7 +876,9 @@ struct GreetingView: View {
 ```objc
 #import <Foundation/Foundation.h>
 
-// A simple greeter class that wraps a Foundation string.
+/**
+ * A simple greeter class that wraps a Foundation string.
+ */
 @interface Greeter : NSObject
 - (NSString *)greet:(NSString *)name;
 @end
