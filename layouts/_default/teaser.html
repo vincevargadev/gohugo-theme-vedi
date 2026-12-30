@@ -13,7 +13,7 @@
     {{ if site.Params.readmore }}
         {{ if .Truncated }}
             <footer>
-                <a href="{{ .RelPermalink }}" class="read-more">{{ i18n "more" }}</a>
+                <a href="{{ .RelPermalink }}" class="read-more">{{ i18n "more" }} <span aria-hidden="true">&rarr;</span></a>
             </footer>
         {{ end }}
     {{ end }}
