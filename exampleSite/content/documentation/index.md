@@ -4,6 +4,7 @@ description: Install, configure, and use the vedi Hugo theme for technical writi
 author: Vince Varga
 featuredImage: screenshot-home.png
 math: true
+mermaid: true
 ---
 
 {{< toc >}}
@@ -31,7 +32,8 @@ it possible.
   There is no Sass build step, Node.js dependency, or bundled JavaScript
   framework.
 - **Minimal JavaScript.** Vanilla JavaScript adds sidebar behavior, search, and
-  the back-to-top button. MathJax and Mermaid load only on pages that use them.
+  the back-to-top button. MathJax and Mermaid load only when enabled on pages
+  that use them.
 - **Light and dark by default.** Colors follow the operating system with
   `prefers-color-scheme`. There is no manual theme toggle.
 - **Developer content first.** Fenced code blocks, LaTeX math, Mermaid
@@ -357,6 +359,7 @@ categories:
   - Tutorials
 author: Your Name
 math: false
+mermaid: false
 toc: false
 featuredImage: cover.webp
 ---
@@ -384,6 +387,7 @@ The rest of the article starts here.
 | `pageTitle` | Heading override that leaves `title` unchanged for browser titles and metadata. |
 | `toc` | Set to `true` to render the table of contents in the sidebar instead of the normal sidebar. |
 | `math` | Set to `true` to load MathJax on the page. |
+| `mermaid` | Set to `true` to load Mermaid on pages with Mermaid diagrams. |
 | `featuredImage` | Page bundle resource used for social preview images and Schema.org data. |
 | `private` | Omits the page from the search index and Schema.org output. |
 | `searchable` | Set to `false` to keep a page out of the search index. |
@@ -1147,8 +1151,28 @@ renders as:
 ### Mermaid
 
 [Mermaid](https://mermaid.js.org/) renders diagrams from text definitions.
-Write a fenced code block with the `mermaid` language tag and *vedi* loads
-Mermaid from a CDN only on pages that contain a diagram.
+Add `mermaid: true` to a page's front matter and use a fenced code block with
+the `mermaid` language tag. *vedi* loads Mermaid from a CDN only when the page
+opts in and contains a diagram:
+
+```yaml
+---
+title: My Page with Diagrams
+mermaid: true
+---
+```
+
+To load Mermaid on every page that contains a diagram instead, set the parameter
+in `hugo.toml`:
+
+```toml
+[params]
+  mermaid = true
+```
+
+Enabling it globally is only recommended if most pages use diagrams, because
+Mermaid adds a network request and JavaScript work to each page with a diagram.
+Without `mermaid: true`, the code block renders as plain text.
 
 A basic flowchart:
 

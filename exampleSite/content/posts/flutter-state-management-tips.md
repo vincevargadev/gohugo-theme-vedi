@@ -9,6 +9,7 @@ tags:
   - mermaid
 categories:
   - Tutorials
+mermaid: true
 ---
 
 This page is AI-generated fake content for theme demonstration purposes.

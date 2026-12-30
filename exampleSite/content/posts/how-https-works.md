@@ -8,6 +8,7 @@ tags:
   - networking
   - mermaid
   - diagrams
+mermaid: true
 ---
 
 This page is AI-generated fake content for theme demonstration purposes.
