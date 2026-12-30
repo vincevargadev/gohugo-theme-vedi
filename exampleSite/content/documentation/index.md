@@ -139,29 +139,6 @@ For more information about all available standard front matter variables, please
 
 ---
 
-## Must-resolve issues
-
-* hamburger menu is not positioned perfectly
-* sidebar can't be closed by swipe
-* sidebar can't be dismissed by tapping outside it, e.g. on the main content
-* there is a strange bug with `[id]::before` CSS rule on the RSS feed button, it becomes very big?
-* when sidebar is open, content should fade, maybe with blurring dark overlay?
-* top bar image has unnecessary right padding
-* warning, error, note, alert, etc within the content
-* "universal sign off" at the bottom of the content, e.g. "I'm John Doe, and I am a software developer focusing on embedded C"
-* where are the "articles" page that list all posts?
-* how to properly create new pages? With modified, created data, author, etc?
-* social links with icons, e.g. GitHub, LinkedIn, X, Farcaster?
-* can we create "series"? e.g. multiple posts that talk about the same stuff?
-* webmanifest, favicon, app icons?
-* ask visitor to add website to their homescreen?
-* offline mode?
-* theming?
-* move colors into CSS variables
-* clean up CSS, it's very messy
-
----
-
 ## Mathematics in Vedi
 
 ### Display math
