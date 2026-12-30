@@ -694,18 +694,11 @@ a.external:after {
   visibility: visible;
 }
 
-/* Anchor links scroll behind the fixed header. This adds an invisible
-   offset so the target appears below the header, not hidden under it.
-   Needed when a page is opened with a hash (ID) in the URL.
+/* Anchor links would scroll behind the fixed masthead. This keeps the
+   target visible below it when a page is opened with a hash (ID) in the URL.
    https://stackoverflow.com/questions/10732690/offsetting-an-html-anchor-to-adjust-for-fixed-header */
-main [id]::before,
-.content [id]::before,
-#top-of-site-anchor::before {
-  content: "";
-  display: block;
-  height: var(--masthead-height);
-  margin-top: calc(-1 * var(--masthead-height));
-  visibility: hidden;
+main [id] {
+  scroll-margin-top: var(--masthead-height);
 }
 
 code,
