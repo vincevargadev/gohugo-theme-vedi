@@ -33,6 +33,7 @@ Installation and configuration instructions are in the
 
 ## Features
 
+- Lightweight: approx. 5 KiB gzipped (4 KiB CSS, 1 KiB JS; search, MathJax, and Mermaid pages load more)
 - Responsive layout and automatic light and dark appearance that follows the operating system
 - Inline and display LaTeX math through MathJax, including `mhchem` chemistry
 - Mermaid diagrams and GoAT ASCII diagrams
@@ -40,7 +41,6 @@ Installation and configuration instructions are in the
 - Built-in client-side search powered by Lunr
 - RSS 2.0, Atom, and JSON Feed output
 - Open Graph, Twitter Card, and Schema.org metadata
-- Lightweight: approx. 5 KiB gzipped (4 KiB CSS, 1 KiB JS; search, MathJax, and Mermaid pages load more)
 - Tags, categories, tag pages, and pagination
 - Automatic table of contents in the sidebar or as a shortcode
 - Heading anchor links for sharing sections
