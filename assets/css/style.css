@@ -45,7 +45,10 @@
   --color-masthead-title: #000;
   --color-masthead-title-stroke: #fff;
   --color-mermaid-bg: transparent;
-  --color-social-github-hover: #000;
+  --color-social-neutral-hover: #000;
+  --color-social-linkedin-hover: #2366c2;
+  --color-social-farcaster-hover: #7959ff;
+  --color-social-email-hover: #b8860b;
   --font-weight-sidebar-link: 600;
   --sidebar-toggle-icon-bg: linear-gradient(to bottom, #555, #555 20%, #fff 20%, #fff 40%, #555 40%, #555 60%, #fff 60%, #fff 80%, #555 80%, #555 100%);
 }
@@ -86,7 +89,10 @@
     --color-masthead-title: #fff;
     --color-masthead-title-stroke: #060606;
     --color-mermaid-bg: #f9f9f9;
-    --color-social-github-hover: #fff;
+    --color-social-neutral-hover: #fff;
+    --color-social-linkedin-hover: #4a8cff;
+    --color-social-farcaster-hover: #9a8cff;
+    --color-social-email-hover: #ffd700;
     --font-weight-sidebar-link: 400;
     --sidebar-toggle-icon-bg: linear-gradient(to bottom, #fff, #fff 20%, #555 20%, #555 40%, #fff 40%, #fff 60%, #555 60%, #555 80%, #fff 80%, #fff 100%);
   }
@@ -127,7 +133,10 @@
   --color-masthead-title: #fff;
   --color-masthead-title-stroke: #060606;
   --color-mermaid-bg: #f9f9f9;
-  --color-social-github-hover: #fff;
+  --color-social-neutral-hover: #fff;
+  --color-social-linkedin-hover: #4a8cff;
+  --color-social-farcaster-hover: #9a8cff;
+  --color-social-email-hover: #ffd700;
   --font-weight-sidebar-link: 400;
   --sidebar-toggle-icon-bg: linear-gradient(to bottom, #fff, #fff 20%, #555 20%, #555 40%, #fff 40%, #fff 60%, #555 60%, #555 80%, #fff 80%, #fff 100%);
 }
@@ -1034,25 +1043,25 @@ html[data-color-scheme-js] .color-scheme-toggle {
 }
 
 .sidebar p.social a.github:hover,
-.sidebar p.social a.github:focus {
-  color: var(--color-social-github-hover);
+.sidebar p.social a.github:focus,
+.sidebar p.social a.x:hover,
+.sidebar p.social a.x:focus {
+  color: var(--color-social-neutral-hover);
 }
 
 .sidebar p.social a.linkedin:hover,
 .sidebar p.social a.linkedin:focus {
-  color: #2366c2;
+  color: var(--color-social-linkedin-hover);
 }
 
 .sidebar p.social a.farcaster:hover,
 .sidebar p.social a.farcaster:focus {
-  color: #7959ff;
+  color: var(--color-social-farcaster-hover);
 }
 
-.sidebar p.social a.x:hover,
-.sidebar p.social a.x:focus,
 .sidebar p.social a.email:hover,
 .sidebar p.social a.email:focus {
-  color: var(--color-text);
+  color: var(--color-social-email-hover);
 }
 
 .sidebar p.feeds {

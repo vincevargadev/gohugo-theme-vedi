@@ -14,6 +14,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- Make sidebar social icon hover colors consistent in light and dark mode, with a yellow email hover
 - Ensure sidebar toggle can be toggled with keyboard only.
 
 ### Removed
