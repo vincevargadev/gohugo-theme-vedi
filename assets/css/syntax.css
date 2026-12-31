@@ -4,8 +4,9 @@ at https://xyproto.github.io/splash/docs/ and generate styles with:
 hugo gen chromastyles --style=<theme-name>
 
 This file combines two themes for light/dark mode support. The "github" theme
-is used as the default, and "github-dark" is wrapped in a prefers-color-scheme
-media query. If you change themes, also update the pre background in style.css.
+is used as the default, and "github-dark" is applied for a dark operating system
+preference or an explicit dark theme override. If you change themes, also
+update the code colors in style.css.
 */
 
 /* GitHub Light (default) */
@@ -101,81 +102,160 @@ media query. If you change themes, also update the pre background in style.css.
 /* GitHub Dark (dark mode) */
 /* Generated using: hugo gen chromastyles --style=github-dark */
 @media (prefers-color-scheme: dark) {
-  /* Background */ .bg { color:#e6edf3;background-color:#0d1117; }
-  /* PreWrapper */ .chroma { color:#e6edf3;background-color:#0d1117; }
-  /* Error */ .chroma .err { color:#f85149 }
-  /* LineHighlight */ .chroma .hl { background-color:#6e7681 }
-  /* LineNumbersTable */ .chroma .lnt { color:#737679 }
-  /* LineNumbers */ .chroma .ln { color:#6e7681 }
-  /* Keyword */ .chroma .k { color:#ff7b72 }
-  /* KeywordConstant */ .chroma .kc { color:#79c0ff }
-  /* KeywordDeclaration */ .chroma .kd { color:#ff7b72 }
-  /* KeywordNamespace */ .chroma .kn { color:#ff7b72 }
-  /* KeywordPseudo */ .chroma .kp { color:#79c0ff }
-  /* KeywordReserved */ .chroma .kr { color:#ff7b72 }
-  /* KeywordType */ .chroma .kt { color:#ff7b72 }
-  /* NameAttribute */ .chroma .na { color:#e6edf3 }
-  /* NameClass */ .chroma .nc { color:#f0883e;font-weight:bold }
-  /* NameConstant */ .chroma .no { color:#79c0ff;font-weight:bold }
-  /* NameDecorator */ .chroma .nd { color:#d2a8ff;font-weight:bold }
-  /* NameEntity */ .chroma .ni { color:#ffa657 }
-  /* NameException */ .chroma .ne { color:#f0883e;font-weight:bold }
-  /* NameLabel */ .chroma .nl { color:#79c0ff;font-weight:bold }
-  /* NameNamespace */ .chroma .nn { color:#ff7b72 }
-  /* NameOther */ .chroma .nx { color:#e6edf3 }
-  /* NameProperty */ .chroma .py { color:#79c0ff }
-  /* NameTag */ .chroma .nt { color:#7ee787 }
-  /* NameBuiltin */ .chroma .nb { color:#e6edf3 }
-  /* NameBuiltinPseudo */ .chroma .bp { color:#e6edf3 }
-  /* NameVariable */ .chroma .nv { color:#79c0ff }
-  /* NameVariableClass */ .chroma .vc { color:#79c0ff }
-  /* NameVariableGlobal */ .chroma .vg { color:#79c0ff }
-  /* NameVariableInstance */ .chroma .vi { color:#79c0ff }
-  /* NameVariableMagic */ .chroma .vm { color:#79c0ff }
-  /* NameFunction */ .chroma .nf { color:#d2a8ff;font-weight:bold }
-  /* NameFunctionMagic */ .chroma .fm { color:#d2a8ff;font-weight:bold }
-  /* Literal */ .chroma .l { color:#a5d6ff }
-  /* LiteralDate */ .chroma .ld { color:#79c0ff }
-  /* LiteralString */ .chroma .s { color:#a5d6ff }
-  /* LiteralStringAffix */ .chroma .sa { color:#79c0ff }
-  /* LiteralStringBacktick */ .chroma .sb { color:#a5d6ff }
-  /* LiteralStringChar */ .chroma .sc { color:#a5d6ff }
-  /* LiteralStringDelimiter */ .chroma .dl { color:#79c0ff }
-  /* LiteralStringDoc */ .chroma .sd { color:#a5d6ff }
-  /* LiteralStringDouble */ .chroma .s2 { color:#a5d6ff }
-  /* LiteralStringEscape */ .chroma .se { color:#79c0ff }
-  /* LiteralStringHeredoc */ .chroma .sh { color:#79c0ff }
-  /* LiteralStringInterpol */ .chroma .si { color:#a5d6ff }
-  /* LiteralStringOther */ .chroma .sx { color:#a5d6ff }
-  /* LiteralStringRegex */ .chroma .sr { color:#79c0ff }
-  /* LiteralStringSingle */ .chroma .s1 { color:#a5d6ff }
-  /* LiteralStringSymbol */ .chroma .ss { color:#a5d6ff }
-  /* LiteralNumber */ .chroma .m { color:#a5d6ff }
-  /* LiteralNumberBin */ .chroma .mb { color:#a5d6ff }
-  /* LiteralNumberFloat */ .chroma .mf { color:#a5d6ff }
-  /* LiteralNumberHex */ .chroma .mh { color:#a5d6ff }
-  /* LiteralNumberInteger */ .chroma .mi { color:#a5d6ff }
-  /* LiteralNumberIntegerLong */ .chroma .il { color:#a5d6ff }
-  /* LiteralNumberOct */ .chroma .mo { color:#a5d6ff }
-  /* Operator */ .chroma .o { color:#ff7b72;font-weight:bold }
-  /* OperatorWord */ .chroma .ow { color:#ff7b72;font-weight:bold }
-  /* Punctuation */ .chroma .p { color:#e6edf3 }
-  /* Comment */ .chroma .c { color:#8b949e;font-style:italic }
-  /* CommentHashbang */ .chroma .ch { color:#8b949e;font-style:italic }
-  /* CommentMultiline */ .chroma .cm { color:#8b949e;font-style:italic }
-  /* CommentSingle */ .chroma .c1 { color:#8b949e;font-style:italic }
-  /* CommentSpecial */ .chroma .cs { color:#8b949e;font-weight:bold;font-style:italic }
-  /* CommentPreproc */ .chroma .cp { color:#8b949e;font-weight:bold;font-style:italic }
-  /* CommentPreprocFile */ .chroma .cpf { color:#8b949e;font-weight:bold;font-style:italic }
-  /* GenericDeleted */ .chroma .gd { color:#ffa198;background-color:#490202 }
-  /* GenericEmph */ .chroma .ge { font-style:italic }
-  /* GenericError */ .chroma .gr { color:#ffa198 }
-  /* GenericHeading */ .chroma .gh { color:#79c0ff;font-weight:bold }
-  /* GenericInserted */ .chroma .gi { color:#56d364;background-color:#0f5323 }
-  /* GenericOutput */ .chroma .go { color:#8b949e }
-  /* GenericPrompt */ .chroma .gp { color:#8b949e }
-  /* GenericStrong */ .chroma .gs { font-weight:bold }
-  /* GenericSubheading */ .chroma .gu { color:#79c0ff }
-  /* GenericTraceback */ .chroma .gt { color:#ff7b72 }
-  /* TextWhitespace */ .chroma .w { color:#6e7681 }
+  /* Background */ :where(:root:not([data-theme="light"])) .bg { color:#e6edf3;background-color:#0d1117; }
+  /* PreWrapper */ :where(:root:not([data-theme="light"])) .chroma { color:#e6edf3;background-color:#0d1117; }
+  /* Error */ :where(:root:not([data-theme="light"])) .chroma .err { color:#f85149 }
+  /* LineHighlight */ :where(:root:not([data-theme="light"])) .chroma .hl { background-color:#6e7681 }
+  /* LineNumbersTable */ :where(:root:not([data-theme="light"])) .chroma .lnt { color:#737679 }
+  /* LineNumbers */ :where(:root:not([data-theme="light"])) .chroma .ln { color:#6e7681 }
+  /* Keyword */ :where(:root:not([data-theme="light"])) .chroma .k { color:#ff7b72 }
+  /* KeywordConstant */ :where(:root:not([data-theme="light"])) .chroma .kc { color:#79c0ff }
+  /* KeywordDeclaration */ :where(:root:not([data-theme="light"])) .chroma .kd { color:#ff7b72 }
+  /* KeywordNamespace */ :where(:root:not([data-theme="light"])) .chroma .kn { color:#ff7b72 }
+  /* KeywordPseudo */ :where(:root:not([data-theme="light"])) .chroma .kp { color:#79c0ff }
+  /* KeywordReserved */ :where(:root:not([data-theme="light"])) .chroma .kr { color:#ff7b72 }
+  /* KeywordType */ :where(:root:not([data-theme="light"])) .chroma .kt { color:#ff7b72 }
+  /* NameAttribute */ :where(:root:not([data-theme="light"])) .chroma .na { color:#e6edf3 }
+  /* NameClass */ :where(:root:not([data-theme="light"])) .chroma .nc { color:#f0883e;font-weight:bold }
+  /* NameConstant */ :where(:root:not([data-theme="light"])) .chroma .no { color:#79c0ff;font-weight:bold }
+  /* NameDecorator */ :where(:root:not([data-theme="light"])) .chroma .nd { color:#d2a8ff;font-weight:bold }
+  /* NameEntity */ :where(:root:not([data-theme="light"])) .chroma .ni { color:#ffa657 }
+  /* NameException */ :where(:root:not([data-theme="light"])) .chroma .ne { color:#f0883e;font-weight:bold }
+  /* NameLabel */ :where(:root:not([data-theme="light"])) .chroma .nl { color:#79c0ff;font-weight:bold }
+  /* NameNamespace */ :where(:root:not([data-theme="light"])) .chroma .nn { color:#ff7b72 }
+  /* NameOther */ :where(:root:not([data-theme="light"])) .chroma .nx { color:#e6edf3 }
+  /* NameProperty */ :where(:root:not([data-theme="light"])) .chroma .py { color:#79c0ff }
+  /* NameTag */ :where(:root:not([data-theme="light"])) .chroma .nt { color:#7ee787 }
+  /* NameBuiltin */ :where(:root:not([data-theme="light"])) .chroma .nb { color:#e6edf3 }
+  /* NameBuiltinPseudo */ :where(:root:not([data-theme="light"])) .chroma .bp { color:#e6edf3 }
+  /* NameVariable */ :where(:root:not([data-theme="light"])) .chroma .nv { color:#79c0ff }
+  /* NameVariableClass */ :where(:root:not([data-theme="light"])) .chroma .vc { color:#79c0ff }
+  /* NameVariableGlobal */ :where(:root:not([data-theme="light"])) .chroma .vg { color:#79c0ff }
+  /* NameVariableInstance */ :where(:root:not([data-theme="light"])) .chroma .vi { color:#79c0ff }
+  /* NameVariableMagic */ :where(:root:not([data-theme="light"])) .chroma .vm { color:#79c0ff }
+  /* NameFunction */ :where(:root:not([data-theme="light"])) .chroma .nf { color:#d2a8ff;font-weight:bold }
+  /* NameFunctionMagic */ :where(:root:not([data-theme="light"])) .chroma .fm { color:#d2a8ff;font-weight:bold }
+  /* Literal */ :where(:root:not([data-theme="light"])) .chroma .l { color:#a5d6ff }
+  /* LiteralDate */ :where(:root:not([data-theme="light"])) .chroma .ld { color:#79c0ff }
+  /* LiteralString */ :where(:root:not([data-theme="light"])) .chroma .s { color:#a5d6ff }
+  /* LiteralStringAffix */ :where(:root:not([data-theme="light"])) .chroma .sa { color:#79c0ff }
+  /* LiteralStringBacktick */ :where(:root:not([data-theme="light"])) .chroma .sb { color:#a5d6ff }
+  /* LiteralStringChar */ :where(:root:not([data-theme="light"])) .chroma .sc { color:#a5d6ff }
+  /* LiteralStringDelimiter */ :where(:root:not([data-theme="light"])) .chroma .dl { color:#79c0ff }
+  /* LiteralStringDoc */ :where(:root:not([data-theme="light"])) .chroma .sd { color:#a5d6ff }
+  /* LiteralStringDouble */ :where(:root:not([data-theme="light"])) .chroma .s2 { color:#a5d6ff }
+  /* LiteralStringEscape */ :where(:root:not([data-theme="light"])) .chroma .se { color:#79c0ff }
+  /* LiteralStringHeredoc */ :where(:root:not([data-theme="light"])) .chroma .sh { color:#79c0ff }
+  /* LiteralStringInterpol */ :where(:root:not([data-theme="light"])) .chroma .si { color:#a5d6ff }
+  /* LiteralStringOther */ :where(:root:not([data-theme="light"])) .chroma .sx { color:#a5d6ff }
+  /* LiteralStringRegex */ :where(:root:not([data-theme="light"])) .chroma .sr { color:#79c0ff }
+  /* LiteralStringSingle */ :where(:root:not([data-theme="light"])) .chroma .s1 { color:#a5d6ff }
+  /* LiteralStringSymbol */ :where(:root:not([data-theme="light"])) .chroma .ss { color:#a5d6ff }
+  /* LiteralNumber */ :where(:root:not([data-theme="light"])) .chroma .m { color:#a5d6ff }
+  /* LiteralNumberBin */ :where(:root:not([data-theme="light"])) .chroma .mb { color:#a5d6ff }
+  /* LiteralNumberFloat */ :where(:root:not([data-theme="light"])) .chroma .mf { color:#a5d6ff }
+  /* LiteralNumberHex */ :where(:root:not([data-theme="light"])) .chroma .mh { color:#a5d6ff }
+  /* LiteralNumberInteger */ :where(:root:not([data-theme="light"])) .chroma .mi { color:#a5d6ff }
+  /* LiteralNumberIntegerLong */ :where(:root:not([data-theme="light"])) .chroma .il { color:#a5d6ff }
+  /* LiteralNumberOct */ :where(:root:not([data-theme="light"])) .chroma .mo { color:#a5d6ff }
+  /* Operator */ :where(:root:not([data-theme="light"])) .chroma .o { color:#ff7b72;font-weight:bold }
+  /* OperatorWord */ :where(:root:not([data-theme="light"])) .chroma .ow { color:#ff7b72;font-weight:bold }
+  /* Punctuation */ :where(:root:not([data-theme="light"])) .chroma .p { color:#e6edf3 }
+  /* Comment */ :where(:root:not([data-theme="light"])) .chroma .c { color:#8b949e;font-style:italic }
+  /* CommentHashbang */ :where(:root:not([data-theme="light"])) .chroma .ch { color:#8b949e;font-style:italic }
+  /* CommentMultiline */ :where(:root:not([data-theme="light"])) .chroma .cm { color:#8b949e;font-style:italic }
+  /* CommentSingle */ :where(:root:not([data-theme="light"])) .chroma .c1 { color:#8b949e;font-style:italic }
+  /* CommentSpecial */ :where(:root:not([data-theme="light"])) .chroma .cs { color:#8b949e;font-weight:bold;font-style:italic }
+  /* CommentPreproc */ :where(:root:not([data-theme="light"])) .chroma .cp { color:#8b949e;font-weight:bold;font-style:italic }
+  /* CommentPreprocFile */ :where(:root:not([data-theme="light"])) .chroma .cpf { color:#8b949e;font-weight:bold;font-style:italic }
+  /* GenericDeleted */ :where(:root:not([data-theme="light"])) .chroma .gd { color:#ffa198;background-color:#490202 }
+  /* GenericEmph */ :where(:root:not([data-theme="light"])) .chroma .ge { font-style:italic }
+  /* GenericError */ :where(:root:not([data-theme="light"])) .chroma .gr { color:#ffa198 }
+  /* GenericHeading */ :where(:root:not([data-theme="light"])) .chroma .gh { color:#79c0ff;font-weight:bold }
+  /* GenericInserted */ :where(:root:not([data-theme="light"])) .chroma .gi { color:#56d364;background-color:#0f5323 }
+  /* GenericOutput */ :where(:root:not([data-theme="light"])) .chroma .go { color:#8b949e }
+  /* GenericPrompt */ :where(:root:not([data-theme="light"])) .chroma .gp { color:#8b949e }
+  /* GenericStrong */ :where(:root:not([data-theme="light"])) .chroma .gs { font-weight:bold }
+  /* GenericSubheading */ :where(:root:not([data-theme="light"])) .chroma .gu { color:#79c0ff }
+  /* GenericTraceback */ :where(:root:not([data-theme="light"])) .chroma .gt { color:#ff7b72 }
+  /* TextWhitespace */ :where(:root:not([data-theme="light"])) .chroma .w { color:#6e7681 }
 }
+
+/* Explicit dark theme override */
+  /* Background */ :where(:root[data-theme="dark"]) .bg { color:#e6edf3;background-color:#0d1117; }
+  /* PreWrapper */ :where(:root[data-theme="dark"]) .chroma { color:#e6edf3;background-color:#0d1117; }
+  /* Error */ :where(:root[data-theme="dark"]) .chroma .err { color:#f85149 }
+  /* LineHighlight */ :where(:root[data-theme="dark"]) .chroma .hl { background-color:#6e7681 }
+  /* LineNumbersTable */ :where(:root[data-theme="dark"]) .chroma .lnt { color:#737679 }
+  /* LineNumbers */ :where(:root[data-theme="dark"]) .chroma .ln { color:#6e7681 }
+  /* Keyword */ :where(:root[data-theme="dark"]) .chroma .k { color:#ff7b72 }
+  /* KeywordConstant */ :where(:root[data-theme="dark"]) .chroma .kc { color:#79c0ff }
+  /* KeywordDeclaration */ :where(:root[data-theme="dark"]) .chroma .kd { color:#ff7b72 }
+  /* KeywordNamespace */ :where(:root[data-theme="dark"]) .chroma .kn { color:#ff7b72 }
+  /* KeywordPseudo */ :where(:root[data-theme="dark"]) .chroma .kp { color:#79c0ff }
+  /* KeywordReserved */ :where(:root[data-theme="dark"]) .chroma .kr { color:#ff7b72 }
+  /* KeywordType */ :where(:root[data-theme="dark"]) .chroma .kt { color:#ff7b72 }
+  /* NameAttribute */ :where(:root[data-theme="dark"]) .chroma .na { color:#e6edf3 }
+  /* NameClass */ :where(:root[data-theme="dark"]) .chroma .nc { color:#f0883e;font-weight:bold }
+  /* NameConstant */ :where(:root[data-theme="dark"]) .chroma .no { color:#79c0ff;font-weight:bold }
+  /* NameDecorator */ :where(:root[data-theme="dark"]) .chroma .nd { color:#d2a8ff;font-weight:bold }
+  /* NameEntity */ :where(:root[data-theme="dark"]) .chroma .ni { color:#ffa657 }
+  /* NameException */ :where(:root[data-theme="dark"]) .chroma .ne { color:#f0883e;font-weight:bold }
+  /* NameLabel */ :where(:root[data-theme="dark"]) .chroma .nl { color:#79c0ff;font-weight:bold }
+  /* NameNamespace */ :where(:root[data-theme="dark"]) .chroma .nn { color:#ff7b72 }
+  /* NameOther */ :where(:root[data-theme="dark"]) .chroma .nx { color:#e6edf3 }
+  /* NameProperty */ :where(:root[data-theme="dark"]) .chroma .py { color:#79c0ff }
+  /* NameTag */ :where(:root[data-theme="dark"]) .chroma .nt { color:#7ee787 }
+  /* NameBuiltin */ :where(:root[data-theme="dark"]) .chroma .nb { color:#e6edf3 }
+  /* NameBuiltinPseudo */ :where(:root[data-theme="dark"]) .chroma .bp { color:#e6edf3 }
+  /* NameVariable */ :where(:root[data-theme="dark"]) .chroma .nv { color:#79c0ff }
+  /* NameVariableClass */ :where(:root[data-theme="dark"]) .chroma .vc { color:#79c0ff }
+  /* NameVariableGlobal */ :where(:root[data-theme="dark"]) .chroma .vg { color:#79c0ff }
+  /* NameVariableInstance */ :where(:root[data-theme="dark"]) .chroma .vi { color:#79c0ff }
+  /* NameVariableMagic */ :where(:root[data-theme="dark"]) .chroma .vm { color:#79c0ff }
+  /* NameFunction */ :where(:root[data-theme="dark"]) .chroma .nf { color:#d2a8ff;font-weight:bold }
+  /* NameFunctionMagic */ :where(:root[data-theme="dark"]) .chroma .fm { color:#d2a8ff;font-weight:bold }
+  /* Literal */ :where(:root[data-theme="dark"]) .chroma .l { color:#a5d6ff }
+  /* LiteralDate */ :where(:root[data-theme="dark"]) .chroma .ld { color:#79c0ff }
+  /* LiteralString */ :where(:root[data-theme="dark"]) .chroma .s { color:#a5d6ff }
+  /* LiteralStringAffix */ :where(:root[data-theme="dark"]) .chroma .sa { color:#79c0ff }
+  /* LiteralStringBacktick */ :where(:root[data-theme="dark"]) .chroma .sb { color:#a5d6ff }
+  /* LiteralStringChar */ :where(:root[data-theme="dark"]) .chroma .sc { color:#a5d6ff }
+  /* LiteralStringDelimiter */ :where(:root[data-theme="dark"]) .chroma .dl { color:#79c0ff }
+  /* LiteralStringDoc */ :where(:root[data-theme="dark"]) .chroma .sd { color:#a5d6ff }
+  /* LiteralStringDouble */ :where(:root[data-theme="dark"]) .chroma .s2 { color:#a5d6ff }
+  /* LiteralStringEscape */ :where(:root[data-theme="dark"]) .chroma .se { color:#79c0ff }
+  /* LiteralStringHeredoc */ :where(:root[data-theme="dark"]) .chroma .sh { color:#79c0ff }
+  /* LiteralStringInterpol */ :where(:root[data-theme="dark"]) .chroma .si { color:#a5d6ff }
+  /* LiteralStringOther */ :where(:root[data-theme="dark"]) .chroma .sx { color:#a5d6ff }
+  /* LiteralStringRegex */ :where(:root[data-theme="dark"]) .chroma .sr { color:#79c0ff }
+  /* LiteralStringSingle */ :where(:root[data-theme="dark"]) .chroma .s1 { color:#a5d6ff }
+  /* LiteralStringSymbol */ :where(:root[data-theme="dark"]) .chroma .ss { color:#a5d6ff }
+  /* LiteralNumber */ :where(:root[data-theme="dark"]) .chroma .m { color:#a5d6ff }
+  /* LiteralNumberBin */ :where(:root[data-theme="dark"]) .chroma .mb { color:#a5d6ff }
+  /* LiteralNumberFloat */ :where(:root[data-theme="dark"]) .chroma .mf { color:#a5d6ff }
+  /* LiteralNumberHex */ :where(:root[data-theme="dark"]) .chroma .mh { color:#a5d6ff }
+  /* LiteralNumberInteger */ :where(:root[data-theme="dark"]) .chroma .mi { color:#a5d6ff }
+  /* LiteralNumberIntegerLong */ :where(:root[data-theme="dark"]) .chroma .il { color:#a5d6ff }
+  /* LiteralNumberOct */ :where(:root[data-theme="dark"]) .chroma .mo { color:#a5d6ff }
+  /* Operator */ :where(:root[data-theme="dark"]) .chroma .o { color:#ff7b72;font-weight:bold }
+  /* OperatorWord */ :where(:root[data-theme="dark"]) .chroma .ow { color:#ff7b72;font-weight:bold }
+  /* Punctuation */ :where(:root[data-theme="dark"]) .chroma .p { color:#e6edf3 }
+  /* Comment */ :where(:root[data-theme="dark"]) .chroma .c { color:#8b949e;font-style:italic }
+  /* CommentHashbang */ :where(:root[data-theme="dark"]) .chroma .ch { color:#8b949e;font-style:italic }
+  /* CommentMultiline */ :where(:root[data-theme="dark"]) .chroma .cm { color:#8b949e;font-style:italic }
+  /* CommentSingle */ :where(:root[data-theme="dark"]) .chroma .c1 { color:#8b949e;font-style:italic }
+  /* CommentSpecial */ :where(:root[data-theme="dark"]) .chroma .cs { color:#8b949e;font-weight:bold;font-style:italic }
+  /* CommentPreproc */ :where(:root[data-theme="dark"]) .chroma .cp { color:#8b949e;font-weight:bold;font-style:italic }
+  /* CommentPreprocFile */ :where(:root[data-theme="dark"]) .chroma .cpf { color:#8b949e;font-weight:bold;font-style:italic }
+  /* GenericDeleted */ :where(:root[data-theme="dark"]) .chroma .gd { color:#ffa198;background-color:#490202 }
+  /* GenericEmph */ :where(:root[data-theme="dark"]) .chroma .ge { font-style:italic }
+  /* GenericError */ :where(:root[data-theme="dark"]) .chroma .gr { color:#ffa198 }
+  /* GenericHeading */ :where(:root[data-theme="dark"]) .chroma .gh { color:#79c0ff;font-weight:bold }
+  /* GenericInserted */ :where(:root[data-theme="dark"]) .chroma .gi { color:#56d364;background-color:#0f5323 }
+  /* GenericOutput */ :where(:root[data-theme="dark"]) .chroma .go { color:#8b949e }
+  /* GenericPrompt */ :where(:root[data-theme="dark"]) .chroma .gp { color:#8b949e }
+  /* GenericStrong */ :where(:root[data-theme="dark"]) .chroma .gs { font-weight:bold }
+  /* GenericSubheading */ :where(:root[data-theme="dark"]) .chroma .gu { color:#79c0ff }
+  /* GenericTraceback */ :where(:root[data-theme="dark"]) .chroma .gt { color:#ff7b72 }
+  /* TextWhitespace */ :where(:root[data-theme="dark"]) .chroma .w { color:#6e7681 }

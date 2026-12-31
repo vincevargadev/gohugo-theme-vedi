@@ -35,7 +35,10 @@ it possible.
   the back-to-top button. MathJax and Mermaid load only when enabled on pages
   that use them.
 - **Light and dark by default.** Colors follow the operating system with
-  `prefers-color-scheme`. There is no manual theme toggle.
+  `prefers-color-scheme`. An optional three-way System / Light / Dark selector
+  in the sidebar footer lets visitors override the OS preference, and
+  `showColorSchemeToggle = false` hides it for sites that only want the
+  operating-system setting.
 - **Developer content first.** Fenced code blocks, LaTeX math, Mermaid
   diagrams, GoAT ASCII diagrams, tags, feeds, and page metadata are built in.
 - **Hugo native.** Content is Markdown, templates are Hugo templates, and the
@@ -44,7 +47,7 @@ it possible.
 ### Included features
 
 - Responsive layout with a sidebar and a fixed masthead
-- Automatic light and dark appearance
+- Automatic light and dark appearance with an optional three-way theme selector
 - Syntax highlighting with separate light and dark Chroma colors
 - Inline and display LaTeX math through MathJax, including `mhchem` chemistry
 - Mermaid diagrams and GoAT ASCII diagrams
@@ -238,6 +241,7 @@ enableRobotsTXT = true
 | `sidebarTagline` | HTML string | Description below the sidebar intro. HTML is allowed. |
 | `footer` | HTML string | Footer text in the sidebar. |
 | `showSidebarFooter` | `true` | Set to `false` to hide the sidebar footer text. |
+| `showColorSchemeToggle` | `true` | Set to `false` to hide the sidebar System / Light / Dark selector and omit its before-paint script. |
 | `mainSections` | `['posts']` | Sections included in the home page, feeds, and search index. |
 | `dateFormat` | `'January 02, 2006'` | Date format on pages and post listings. Hugo time layout syntax applies. |
 | `dateFormatToc` | `'2006.01.02'` | Date format in the Latest posts list and term lists. |
@@ -1676,8 +1680,34 @@ Colors, typography, and layout dimensions are defined as CSS variables in
 }
 ```
 
-Dark mode overrides these values under `@media (prefers-color-scheme: dark)`.
-Some component-specific colors remain hardcoded in the stylesheet.
+Dark mode overrides these values for `@media (prefers-color-scheme: dark)` and
+for an explicit `data-theme="dark"` selection. Token selectors use `:where()`
+with zero specificity, so custom `:root` declarations in `custom-head.html`
+continue to win in every theme. Some component-specific colors remain
+hardcoded in the stylesheet.
+
+### Theme selector
+
+The sidebar footer includes a three-way System / Light / Dark selector by
+default. System follows the operating system and clears any saved choice.
+Light and Dark store `vedi-color-scheme` in the browser's `localStorage` and
+override `prefers-color-scheme`. A small inline script in the head applies the
+saved choice before the stylesheet loads, so a manual theme does not flash the
+wrong colors on page load.
+
+The selector stays hidden until JavaScript initializes it. Without JavaScript,
+pages keep following the operating system and no dead control appears. The
+script also updates `theme-color` metadata for the active theme.
+
+To hide the selector, set `showColorSchemeToggle = false` under `[params]`:
+
+```toml
+[params]
+  showColorSchemeToggle = false
+```
+
+With the selector disabled, the theme renders no selector and no early theme
+script, and appearance follows the operating system as before.
 
 ### Add custom styles
 
@@ -1709,14 +1739,18 @@ override `assets/css/style.css` in your project or adjust the Chroma colors in
 
 ### Syntax highlighting colors
 
-`assets/css/syntax.css` combines a light GitHub theme with a dark GitHub theme
-inside a `prefers-color-scheme` query. Legacy `colorScheme` configuration from
-Ed is not used by *vedi*; theme colors are controlled by CSS variables and
-stylesheets.
+`assets/css/syntax.css` combines a light GitHub theme with a dark GitHub theme.
+The dark rules apply under `@media (prefers-color-scheme: dark)` when Light has
+not been selected, and under an explicit `data-theme="dark"` override. Legacy
+`colorScheme` configuration from Ed is not used by *vedi*; theme colors are
+controlled by CSS variables and stylesheets.
 
 To use different Chroma colors, generate a light and a dark stylesheet with
-`hugo gen chromastyles --style=<theme-name>` and combine them under a
-`prefers-color-scheme: dark` media query in `assets/css/syntax.css`. For
+`hugo gen chromastyles --style=<theme-name>` and replace the rules in
+`assets/css/syntax.css`. Keep the light rules as generated. Scope the dark
+rules with `:where(:root:not([data-theme="light"]))` inside the
+`prefers-color-scheme` query, and repeat them with
+`:where(:root[data-theme="dark"])` for an explicit Dark selection. For
 example, generate the light half with:
 
 ```bash
@@ -1748,6 +1782,11 @@ The site is intended to remain fully functional without JavaScript. Pages,
 links, styles, code highlighting, and feeds work with scripts disabled. Features
 that are JavaScript by nature, such as client-side search, MathJax rendering,
 and Mermaid diagrams, are optional enhancements on top of the readable HTML.
+
+The theme selector is a progressive enhancement. Its segmented control and
+saved preference rely on JavaScript, so the control is hidden when scripts are
+disabled. Without JavaScript, pages always follow the operating system color
+scheme through CSS.
 
 The sidebar is the one current exception: its keyboard and touch behavior relies
 on JavaScript, and a no-JavaScript-compatible sidebar will be fixed soon.

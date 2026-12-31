@@ -13,8 +13,8 @@ The theme is built around developer content. It renders code
 with syntax highlighting, supports LaTeX math through
 MathJax, and works with both Mermaid diagrams and GoAT ASCII diagrams.
 
-You also get built-in client-side search, automatic light and dark appearance, tags, and
-RSS, Atom, and JSON feeds.
+You also get built-in client-side search, automatic light and dark appearance
+with an optional three-way theme selector, tags, and RSS, Atom, and JSON feeds.
 
 Under the hood it stays intentionally small: plain CSS, a little vanilla
 JavaScript, no frontend framework, and small asset bundles that load quickly.
@@ -33,8 +33,8 @@ Installation and configuration instructions are in the
 
 ## Features
 
-- Lightweight: approx. 6 KiB gzipped (5 KiB CSS, 1 KiB JS; search, MathJax, and Mermaid pages load more)
-- Responsive layout and automatic light and dark appearance that follows the operating system
+- Lightweight: approx. 7 KiB gzipped (5.5 KiB CSS, 1.5 KiB JS; search, MathJax, and Mermaid pages load more)
+- Responsive layout with automatic light and dark appearance and an optional System / Light / Dark theme selector
 - Inline and display LaTeX math through MathJax, including `mhchem` chemistry
 - Mermaid diagrams and GoAT ASCII diagrams
 - Syntax highlighting with separate light and dark styles

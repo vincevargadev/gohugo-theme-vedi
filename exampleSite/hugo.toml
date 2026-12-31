@@ -62,6 +62,9 @@ refLinksErrorLevel = 'WARNING'
   # Number of posts shown in the Latest posts list
   recentPostsSize = 6
 
+  # Show the System / Light / Dark theme selector in the sidebar footer (default: true)
+  showColorSchemeToggle = true
+
   # Site icons, relative to ./static
   [params.assets]
     # favicon.ico for legacy browsers

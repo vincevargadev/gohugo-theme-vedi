@@ -218,7 +218,82 @@ function setupSidebarSwipe(sidebar, sidebarCheckbox) {
   }, { passive: true });
 }
 
+const COLOR_SCHEME_STORAGE_KEY = 'vedi-color-scheme';
+
+function readColorSchemePreference() {
+  try {
+    const stored = window.localStorage.getItem(COLOR_SCHEME_STORAGE_KEY);
+    if (stored === 'light' || stored === 'dark') return stored;
+  } catch (error) {}
+  return 'system';
+}
+
+function updateThemeColorMetas(preference) {
+  const metas = document.querySelectorAll('meta[data-theme-color]');
+  for (let i = 0; i < metas.length; i++) {
+    const meta = metas[i];
+    const metaTheme = meta.getAttribute('data-theme-color');
+    let media;
+    if (preference === 'system') {
+      media = `(prefers-color-scheme: ${metaTheme})`;
+    } else {
+      media = preference === metaTheme ? 'all' : 'not all';
+    }
+    meta.setAttribute('media', media);
+  }
+}
+
+function applyColorSchemePreference(preference) {
+  const root = document.documentElement;
+  if (preference === 'light' || preference === 'dark') {
+    root.setAttribute('data-theme', preference);
+  } else {
+    root.removeAttribute('data-theme');
+  }
+  updateThemeColorMetas(preference);
+}
+
+function setupColorSchemeToggle() {
+  const toggle = document.querySelector('.color-scheme-toggle');
+  if (!toggle) return;
+
+  const inputs = toggle.querySelectorAll('input[name="color-scheme"]');
+  function syncInputs(preference) {
+    for (let i = 0; i < inputs.length; i++) {
+      inputs[i].checked = inputs[i].value === preference;
+    }
+  }
+
+  let preference = readColorSchemePreference();
+  applyColorSchemePreference(preference);
+  syncInputs(preference);
+
+  for (let i = 0; i < inputs.length; i++) {
+    const input = inputs[i];
+    input.addEventListener('change', function() {
+      if (!input.checked) return;
+      preference = input.value;
+      try {
+        if (preference === 'system') {
+          window.localStorage.removeItem(COLOR_SCHEME_STORAGE_KEY);
+        } else {
+          window.localStorage.setItem(COLOR_SCHEME_STORAGE_KEY, preference);
+        }
+      } catch (error) {}
+      applyColorSchemePreference(preference);
+    });
+  }
+
+  window.addEventListener('storage', function(event) {
+    if (event.key !== null && event.key !== COLOR_SCHEME_STORAGE_KEY) return;
+    preference = readColorSchemePreference();
+    applyColorSchemePreference(preference);
+    syncInputs(preference);
+  });
+}
+
 document.addEventListener('DOMContentLoaded', () => {
   setupBackToTop();
   setupSidebarToggle();
+  setupColorSchemeToggle();
 });

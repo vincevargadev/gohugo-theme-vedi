@@ -6,7 +6,6 @@ This page is the single public checklist for known limitations and unfinished wo
 
 ## Appearance and accessibility
 
-- Light and dark mode follow the operating system setting. There is no manual light/dark toggle yet.
 - Opening the sidebar does not dim or blur the main content with a backdrop overlay.
 - Keyboard focus order does not follow the visible layout when the sidebar is open. The sidebar comes before the toggle in the DOM, so tabbing from the toggle skips the sidebar and moves into the main content.
 - The sidebar's no-JavaScript behavior still needs work and should remain fully usable and accessible without JavaScript. The rest of the site is intended to remain fully functional without scripts, with features such as search and diagrams treated as optional enhancements.

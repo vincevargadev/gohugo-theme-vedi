@@ -4,6 +4,25 @@
         Built with <a href="https://github.com/vincevargadev/gohugo-theme-vedi" target="_blank" rel="noopener noreferrer">vedi</a>. Distributed under an MIT license.
     </p>
     {{- end }}
+    {{- if ne site.Params.showColorSchemeToggle false }}
+    <fieldset class="color-scheme-toggle" aria-label="{{ i18n "theme" | default "Theme" }}">
+        <legend class="color-scheme-toggle-label">{{ i18n "theme" | default "Theme" }}</legend>
+        <div class="color-scheme-options">
+            <label class="color-scheme-option">
+                <input type="radio" name="color-scheme" value="system" checked>
+                <span>{{ i18n "theme_system" | default "System" }}</span>
+            </label>
+            <label class="color-scheme-option">
+                <input type="radio" name="color-scheme" value="light">
+                <span>{{ i18n "theme_light" | default "Light" }}</span>
+            </label>
+            <label class="color-scheme-option">
+                <input type="radio" name="color-scheme" value="dark">
+                <span>{{ i18n "theme_dark" | default "Dark" }}</span>
+            </label>
+        </div>
+    </fieldset>
+    {{- end }}
     <p class="social">
         {{- with site.Params.social.github -}}
         <a class="github" href="{{ . }}" target="_blank" rel="noopener noreferrer" aria-label="GitHub">

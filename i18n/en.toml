@@ -69,3 +69,15 @@
 
 [callout_caution]
   other = 'Caution'
+
+[theme]
+  other = 'Theme'
+
+[theme_system]
+  other = 'System'
+
+[theme_light]
+  other = 'Light'
+
+[theme_dark]
+  other = 'Dark'

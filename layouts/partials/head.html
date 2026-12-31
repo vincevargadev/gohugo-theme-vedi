@@ -13,6 +13,30 @@
 
     {{ hugo.Generator }}
 
+    <meta name="theme-color" content="#030303" media="(prefers-color-scheme: dark)" data-theme-color="dark">
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" data-theme-color="light">
+    <meta name="color-scheme" content="dark light">
+
+    {{- if ne site.Params.showColorSchemeToggle false }}
+    {{- /* Apply a saved manual theme before the stylesheet loads to avoid a flash. */}}
+    <script>
+        (function () {
+            var root = document.documentElement;
+            root.setAttribute('data-color-scheme-js', '');
+            try {
+                var theme = window.localStorage.getItem('vedi-color-scheme');
+                if (theme !== 'light' && theme !== 'dark') return;
+                root.setAttribute('data-theme', theme);
+                var metas = document.querySelectorAll('meta[data-theme-color]');
+                for (var i = 0; i < metas.length; i++) {
+                    var metaTheme = metas[i].getAttribute('data-theme-color');
+                    metas[i].setAttribute('media', metaTheme === theme ? 'all' : 'not all');
+                }
+            } catch (error) {}
+        })();
+    </script>
+    {{- end }}
+
     {{ partial "styles.html" . }}
 
     {{- /* Favicons */}}
@@ -41,9 +65,6 @@
     <link rel="alternate" hreflang="{{ .Lang }}" href="{{ .Permalink }}">
     {{- end }}
 
-    <meta name="theme-color" content="#030303" media="(prefers-color-scheme: dark)">
-    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
-    <meta name="color-scheme" content="dark light">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 

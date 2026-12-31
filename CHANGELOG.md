@@ -10,6 +10,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 
 - Add dark mode
+- Add an optional three-way System / Light / Dark theme selector in the sidebar
 
 ### Changed
 

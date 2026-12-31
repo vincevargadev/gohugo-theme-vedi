@@ -1,4 +1,6 @@
-:root {
+/* Themeable tokens use zero-specificity selectors so custom-root overrides win. */
+:where(:root) {
+  color-scheme: light;
   /* Typography */
   --font-body: "Palatino Linotype", "Book Antiqua", Palatino, serif;
   --font-heading: sans-serif;
@@ -35,10 +37,22 @@
   --color-callout-important-bg: rgba(130, 80, 223, 0.08);
   --color-callout-warning-bg: rgba(154, 103, 0, 0.08);
   --color-callout-caution-bg: rgba(207, 34, 46, 0.08);
+  /* Component colors - Light theme */
+  --color-code-bg: #f7f7f7;
+  --color-code-text: #1f2328;
+  --color-form-border: #ccc;
+  --color-form-text: #000;
+  --color-masthead-title: #000;
+  --color-masthead-title-stroke: #fff;
+  --color-mermaid-bg: transparent;
+  --color-social-github-hover: #000;
+  --font-weight-sidebar-link: 600;
+  --sidebar-toggle-icon-bg: linear-gradient(to bottom, #555, #555 20%, #fff 20%, #fff 40%, #555 40%, #555 60%, #fff 60%, #fff 80%, #555 80%, #555 100%);
 }
 
 @media (prefers-color-scheme: dark) {
-  :root {
+  :where(:root:not([data-theme="light"])) {
+    color-scheme: dark;
     /* Colors - Dark theme */
     --color-bg: #030303;
     --color-bg-secondary: #1e1e1e;
@@ -64,7 +78,58 @@
     --color-callout-important-bg: rgba(171, 125, 248, 0.12);
     --color-callout-warning-bg: rgba(210, 153, 34, 0.12);
     --color-callout-caution-bg: rgba(248, 81, 73, 0.12);
+    /* Component colors - Dark theme */
+    --color-code-bg: #0d1117;
+    --color-code-text: #e6edf3;
+    --color-form-border: #fff;
+    --color-form-text: #fff;
+    --color-masthead-title: #fff;
+    --color-masthead-title-stroke: #060606;
+    --color-mermaid-bg: #f9f9f9;
+    --color-social-github-hover: #fff;
+    --font-weight-sidebar-link: 400;
+    --sidebar-toggle-icon-bg: linear-gradient(to bottom, #fff, #fff 20%, #555 20%, #555 40%, #fff 40%, #fff 60%, #555 60%, #555 80%, #fff 80%, #fff 100%);
   }
+}
+
+:where(:root[data-theme="dark"]) {
+  color-scheme: dark;
+  /* Colors - Dark theme */
+  --color-bg: #030303;
+  --color-bg-secondary: #1e1e1e;
+  --color-bg-sidebar: rgba(15, 15, 15, 0.5);
+  --color-bg-sidebar-toggle-active: #a73031;
+  --color-text: #dcdcdc;
+  --color-text-muted: #ededed;
+  --color-text-heading: #f8f8f8;
+  --color-text-sidebar: #ececec;
+  --color-link: #ec494b;
+  --color-link-sidebar: #ff4142;
+  --color-border: #2c2c2c;
+  --color-border-light: #2c2c2c;
+  --color-border-sidebar: #2c2c2c;
+  /* Callout colors - GitHub Dark theme */
+  --color-callout-note: #4493f8;
+  --color-callout-tip: #3fb950;
+  --color-callout-important: #ab7df8;
+  --color-callout-warning: #d29922;
+  --color-callout-caution: #f85149;
+  --color-callout-note-bg: rgba(68, 147, 248, 0.12);
+  --color-callout-tip-bg: rgba(63, 185, 80, 0.12);
+  --color-callout-important-bg: rgba(171, 125, 248, 0.12);
+  --color-callout-warning-bg: rgba(210, 153, 34, 0.12);
+  --color-callout-caution-bg: rgba(248, 81, 73, 0.12);
+  /* Component colors - Dark theme */
+  --color-code-bg: #0d1117;
+  --color-code-text: #e6edf3;
+  --color-form-border: #fff;
+  --color-form-text: #fff;
+  --color-masthead-title: #fff;
+  --color-masthead-title-stroke: #060606;
+  --color-mermaid-bg: #f9f9f9;
+  --color-social-github-hover: #fff;
+  --font-weight-sidebar-link: 400;
+  --sidebar-toggle-icon-bg: linear-gradient(to bottom, #fff, #fff 20%, #555 20%, #555 40%, #fff 40%, #fff 60%, #555 60%, #555 80%, #fff 80%, #fff 100%);
 }
 * {
   box-sizing: border-box;
@@ -364,7 +429,7 @@ main#main {
   }
 }
 .sidebar a {
-  font-weight: 600;
+  font-weight: var(--font-weight-sidebar-link);
   color: var(--color-link-sidebar);
 }
 
@@ -445,7 +510,7 @@ a.sidebar-nav-item:focus {
   display: block;
   width: 1rem;
   height: 0.75rem;
-  background-image: linear-gradient(to bottom, #555, #555 20%, #fff 20%, #fff 40%, #555 40%, #555 60%, #fff 60%, #fff 80%, #555 80%, #555 100%);
+  background-image: var(--sidebar-toggle-icon-bg);
 }
 
 .sidebar-toggle:active,
@@ -521,32 +586,12 @@ u {
   font-style: italic;
   letter-spacing: -3px;
   font-weight: 900;
-  color: black;
-  -webkit-text-stroke: 2px white;
+  color: var(--color-masthead-title);
+  -webkit-text-stroke: 2px var(--color-masthead-title-stroke);
   /* Without this, the text stroke looks off. */
   paint-order: stroke fill;
 }
 
-@media (prefers-color-scheme: dark) {
-  html, body {
-    color-scheme: dark;
-  }
-  .sidebar a {
-    font-weight: 400;
-  }
-  .sidebar-toggle-icon {
-    /* Inverted hamburger icon for dark mode */
-    background-image: linear-gradient(to bottom, #fff, #fff 20%, #555 20%, #555 40%, #fff 40%, #fff 60%, #555 60%, #555 80%, #fff 80%, #fff 100%);
-  }
-  /* Mermaid diagrams only work with light background */
-  pre.mermaid {
-    background-color: #f9f9f9 !important;
-  }
-  .masthead-title a {
-    color: white;
-    -webkit-text-stroke: 2px #060606;
-  }
-}
 /* IE support for the HTML5 <template> tag */
 template {
   display: none;
@@ -776,16 +821,9 @@ code {
   padding: 0.25em 0.5em;
   font-size: 85%;
   border-radius: 4px;
-  /* Colors from the GitHub Light theme */
-  color: #1f2328;
-  background-color: #f7f7f7;
-}
-@media (prefers-color-scheme: dark) {
-  code {
-    /* Colors from the GitHub Dark theme */
-    color: #e6edf3;
-    background-color: #0d1117;
-  }
+  /* Colors from the GitHub themes */
+  color: var(--color-code-text);
+  background-color: var(--color-code-bg);
 }
 
 pre {
@@ -797,6 +835,11 @@ pre {
   line-height: 1.4;
   white-space: pre;
   overflow-x: auto;
+}
+
+/* Mermaid diagrams only work with a light background */
+pre.mermaid {
+  background-color: var(--color-mermaid-bg) !important;
 }
 
 pre code {
@@ -815,11 +858,11 @@ pre code {
 }
 
 .form-input {
-  border: 1px solid #ccc;
+  border: 1px solid var(--color-form-border);
   border-radius: 0.2em;
   font-family: inherit;
   font-size: 1.25em;
-  color: #000;
+  color: var(--color-form-text);
   background-color: var(--color-bg);
   width: 100%;
   padding: 0.5em;
@@ -840,12 +883,6 @@ pre code {
   box-shadow: none;
   outline: none;
   border-color: #5e5e5e;
-}
-@media (prefers-color-scheme: dark) {
-  .form-input {
-    border-color: #fff;
-    color: #fff;
-  }
 }
 
 .form-item {
@@ -908,6 +945,81 @@ pre code {
   text-decoration: none;
 }
 
+.color-scheme-toggle {
+  display: none;
+  margin: 0 0 0.9rem;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+
+html[data-color-scheme-js] .color-scheme-toggle {
+  display: block;
+}
+
+.color-scheme-toggle-label {
+  display: block;
+  margin: 0 0 0.35rem;
+  padding: 0;
+  color: var(--color-text-muted);
+  font-size: 0.85em;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+.color-scheme-options {
+  display: flex;
+  gap: 2px;
+  padding: 2px;
+  border: 1px solid var(--color-border-sidebar);
+  border-radius: 9999px;
+  background-color: var(--color-bg-secondary);
+}
+
+.color-scheme-option {
+  position: relative;
+  flex: 1 1 0;
+  min-width: 0;
+  cursor: pointer;
+}
+
+.color-scheme-option input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.color-scheme-option span {
+  display: block;
+  padding: 0.4em 0.2em;
+  border-radius: 9999px;
+  color: var(--color-text-sidebar);
+  font-size: 0.95em;
+  line-height: 1.2;
+  text-align: center;
+  white-space: nowrap;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.color-scheme-option:hover span {
+  background-color: rgba(127, 127, 127, 0.12);
+}
+
+.color-scheme-option input:checked + span {
+  background-color: var(--color-accent);
+  color: #fff;
+}
+
+.color-scheme-option input:focus-visible + span {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
 .sidebar p.social {
   display: flex;
   justify-content: center;
@@ -923,7 +1035,7 @@ pre code {
 
 .sidebar p.social a.github:hover,
 .sidebar p.social a.github:focus {
-  color: #000;
+  color: var(--color-social-github-hover);
 }
 
 .sidebar p.social a.linkedin:hover,
@@ -941,13 +1053,6 @@ pre code {
 .sidebar p.social a.email:hover,
 .sidebar p.social a.email:focus {
   color: var(--color-text);
-}
-
-@media (prefers-color-scheme: dark) {
-  .sidebar p.social a.github:hover,
-  .sidebar p.social a.github:focus {
-    color: #fff;
-  }
 }
 
 .sidebar p.feeds {
