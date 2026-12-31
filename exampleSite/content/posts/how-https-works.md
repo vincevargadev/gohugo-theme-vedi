@@ -8,6 +8,7 @@ tags:
   - networking
   - mermaid
   - diagrams
+  - callouts
 mermaid: true
 ---
 
@@ -56,8 +57,12 @@ checks that:
 The server also has to prove it actually possesses the private key that matches
 the certificate's public key, which it does by signing data from the handshake.
 If all of that checks out, the browser knows that the server controls the
-domain's certificate. The padlock does not mean the site is honest or safe; it
-means the connection is encrypted and the domain was verified.
+domain's certificate.
+
+{{< callout note >}}
+The padlock does not mean the site is honest or safe. It means the connection
+is encrypted and the domain was verified.
+{{< /callout >}}
 
 Certificates used to cost money and required manual renewal. Today Let's
 Encrypt and other CAs issue them for free through the ACME protocol, and web

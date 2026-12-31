@@ -54,3 +54,18 @@
 
 [back_to_top]
   other = 'Back to top'
+
+[callout_note]
+  other = 'Note'
+
+[callout_tip]
+  other = 'Tip'
+
+[callout_important]
+  other = 'Important'
+
+[callout_warning]
+  other = 'Warning'
+
+[callout_caution]
+  other = 'Caution'

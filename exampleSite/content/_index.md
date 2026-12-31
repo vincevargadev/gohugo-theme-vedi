@@ -33,7 +33,7 @@ Installation and configuration instructions are in the
 
 ## Features
 
-- Lightweight: approx. 5 KiB gzipped (4 KiB CSS, 1 KiB JS; search, MathJax, and Mermaid pages load more)
+- Lightweight: approx. 6 KiB gzipped (5 KiB CSS, 1 KiB JS; search, MathJax, and Mermaid pages load more)
 - Responsive layout and automatic light and dark appearance that follows the operating system
 - Inline and display LaTeX math through MathJax, including `mhchem` chemistry
 - Mermaid diagrams and GoAT ASCII diagrams

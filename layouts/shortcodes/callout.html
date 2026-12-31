@@ -1,0 +1,29 @@
+{{- $type := lower (or (.Get "type") (.Get 0) "note") -}}
+{{- $titles := dict
+  "note" (i18n "callout_note" | default "Note")
+  "tip" (i18n "callout_tip" | default "Tip")
+  "important" (i18n "callout_important" | default "Important")
+  "warning" (i18n "callout_warning" | default "Warning")
+  "caution" (i18n "callout_caution" | default "Caution")
+-}}
+{{- if not (isset $titles $type) -}}
+  {{- warnf "callout shortcode: unknown type %q at %s; falling back to note" $type .Position -}}
+  {{- $type = "note" -}}
+{{- end -}}
+{{- $title := or (.Get "title") (.Get 1) (index $titles $type) -}}
+{{- $icons := dict
+  "note" `<svg aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="6.25"/><path d="M8 7.25v3.5"/><path d="M8 5.25h.01"/></svg>`
+  "tip" `<svg aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5.75 10a4.5 4.5 0 1 1 4.5 0c-.4.4-.65.9-.65 1.5h-3.2c0-.6-.25-1.1-.65-1.5Z"/><path d="M6 11.5v1h4v-1"/><path d="M6.5 14h3"/></svg>`
+  "important" `<svg aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2.75 3.75c0-.69.56-1.25 1.25-1.25h8c.69 0 1.25.56 1.25 1.25v5.5c0 .69-.56 1.25-1.25 1.25H7.5L4 13.25v-2.75h-.25c-.69 0-1.25-.56-1.25-1.25Z"/><path d="M8 4.75v2.75"/><path d="M8 9.5h.01"/></svg>`
+  "warning" `<svg aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7.1 2.3a1 1 0 0 1 1.8 0l5.5 10.2a1 1 0 0 1-.9 1.5H2.5a1 1 0 0 1-.9-1.5Z"/><path d="M8 6v3"/><path d="M8 11.25h.01"/></svg>`
+  "caution" `<svg aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5.3 2.25h5.4l3.05 3.05v5.4l-3.05 3.05H5.3L2.25 10.7V5.3Z"/><path d="M8 5v3.5"/><path d="M8 11h.01"/></svg>`
+-}}
+<div class="callout callout-{{ $type }}" role="note">
+  <p class="callout-title">
+    {{ index $icons $type | safeHTML }}
+    <span>{{ $title }}</span>
+  </p>
+  <div class="callout-content">
+    {{ .Page.RenderString (dict "display" "block") .Inner }}
+  </div>
+</div>

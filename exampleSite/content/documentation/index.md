@@ -48,6 +48,7 @@ it possible.
 - Syntax highlighting with separate light and dark Chroma colors
 - Inline and display LaTeX math through MathJax, including `mhchem` chemistry
 - Mermaid diagrams and GoAT ASCII diagrams
+- Callout blocks for notes, tips, important details, warnings, and cautions
 - Client-side search powered by Lunr
 - Tags, categories, tag pages, and pagination
 - RSS 2.0, Atom, and JSON Feed output
@@ -593,6 +594,7 @@ with *vedi*:
 | `link` | `src`, `title`, `class`, `target`, `rel`, `hreflang` | Link with optional attributes. `src` is converted with `absURL`. |
 | `img` | `src`, `alt`, `width`, `height`, `class` | Image tag with optional attributes. |
 | `abbr` | `title`, `text` | Abbreviation with a tooltip. |
+| `callout` | Type, optional `title` | Styled note, tip, important, warning, or caution block. |
 | `raw-html` | Inner content | Output raw HTML without Markdown processing. |
 | `year` | None | Output the current year. |
 | `mini-toc` | None | Render the Latest posts list used on the home page. |
@@ -606,6 +608,128 @@ The current year is {{< year >}}.
 Use `raw-html` when a page needs an intentional HTML block that Markdown should
 not rewrite. Content inside it is not processed as Markdown and is not sanitized
 by the theme, so only use it with trusted content.
+
+### Callouts
+
+Callouts highlight notes, tips, important details, warnings, and cautions. Use
+the `callout` shortcode with one of the five types. Each type has a matching
+title, icon, and color:
+
+```markdown
+{{</* callout note */>}}
+Useful context that readers can safely skip.
+{{</* /callout */>}}
+
+{{</* callout tip */>}}
+A shortcut that makes the next step easier.
+{{</* /callout */>}}
+
+{{</* callout important */>}}
+Information readers need to know before continuing.
+{{</* /callout */>}}
+
+{{</* callout warning */>}}
+Something that can go wrong if it is overlooked.
+{{</* /callout */>}}
+
+{{</* callout caution */>}}
+A risk with serious consequences.
+{{</* /callout */>}}
+```
+
+renders as:
+
+{{< callout note >}}
+Useful context that readers can safely skip.
+{{< /callout >}}
+
+{{< callout tip >}}
+A shortcut that makes the next step easier.
+{{< /callout >}}
+
+{{< callout important >}}
+Information readers need to know before continuing.
+{{< /callout >}}
+
+{{< callout warning >}}
+Something that can go wrong if it is overlooked.
+{{< /callout >}}
+
+{{< callout caution >}}
+A risk with serious consequences.
+{{< /callout >}}
+
+The default title can be replaced by passing a custom title after the type.
+Titles are plain text:
+
+```markdown
+{{</* callout note "Heads up" */>}}
+The styling stays the same while the title changes.
+{{</* /callout */>}}
+```
+
+renders as:
+
+{{< callout note "Heads up" >}}
+The styling stays the same while the title changes.
+{{< /callout >}}
+
+Callouts can hold longer passages with several lines or paragraphs. Give the
+reader enough context to understand why the aside matters:
+
+```markdown
+{{</* callout warning */>}}
+A longer callout can hold several sentences. It wraps normally, keeps the left
+border and title aligned, and gives the reader a visual break without turning
+the passage into a heading or pulling it out of the flow.
+
+Use separate paragraphs when the aside needs more room.
+{{</* /callout */>}}
+```
+
+renders as:
+
+{{< callout warning >}}
+A longer callout can hold several sentences. It wraps normally, keeps the left
+border and title aligned, and gives the reader a visual break without turning
+the passage into a heading or pulling it out of the flow.
+
+Use separate paragraphs when the aside needs more room.
+{{< /callout >}}
+
+The inner content is rendered as Markdown, so callouts can include emphasis,
+inline code, lists, links, and fenced code blocks:
+
+````markdown
+{{</* callout important */>}}
+Callouts render **bold**, *italic*, and `inline code` as Markdown. They can
+also include lists and fenced code blocks:
+
+```go
+func main() {
+    fmt.Println("hello from a callout")
+}
+```
+{{</* /callout */>}}
+````
+
+renders as:
+
+{{< callout important >}}
+Callouts render **bold**, *italic*, and `inline code` as Markdown. They can
+also include lists and fenced code blocks:
+
+```go
+func main() {
+    fmt.Println("hello from a callout")
+}
+```
+{{< /callout >}}
+
+You can also use named parameters: `type="warning"` and `title="Heads up"`.
+Hugo does not allow mixing positional and named parameters in the same
+shortcode call. Unknown types fall back to `note` and produce a warning during
+the build.
 
 ---
 

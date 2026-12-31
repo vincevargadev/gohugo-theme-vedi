@@ -7,6 +7,7 @@ tags:
   - async
   - tokio
   - codeblocks
+  - callouts
 categories:
   - Tutorials
 ---
@@ -80,10 +81,11 @@ starts a Tokio runtime and runs the future to completion. `sleep` returns a
 future. Without `.await`, it would do nothing at all; with `.await`, the task
 suspends until the timer expires.
 
-Do not use `std::thread::sleep` inside async code. It blocks the operating
+{{< callout important >}}
+Never call `std::thread::sleep` inside async code. It blocks the operating
 system thread, which prevents the runtime from running other tasks on that
-thread. If you have genuinely blocking work, wrap it with
-`tokio::task::spawn_blocking`.
+thread. For genuinely blocking work, use `tokio::task::spawn_blocking`.
+{{< /callout >}}
 
 ## Waiting for an HTTP response
 

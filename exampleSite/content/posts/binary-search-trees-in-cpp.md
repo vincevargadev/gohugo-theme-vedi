@@ -8,6 +8,7 @@ tags:
   - goat
   - diagrams
   - algorithms
+  - callouts
 ---
 
 This page is AI-generated fake content for theme demonstration purposes.
@@ -127,8 +128,13 @@ is doing a linear scan with extra steps.
 In the skewed case, a BST is actually worse than a simple linked list. Each
 node still has two child pointers instead of one `next` pointer, so it uses
 more memory. Lookups still have to follow one node at a time, but now they also
-perform comparisons and branch on every step. Recursive insertion on a large
-skewed tree can even exhaust the call stack.
+perform comparisons and branch on every step.
+
+{{< callout caution >}}
+Recursive insertion or traversal on a large skewed tree can exhaust the call
+stack. If keys may arrive sorted, use a self-balancing tree or shuffle the input
+before building a plain BST.
+{{< /callout >}}
 
 ## Avoiding the trap
 
