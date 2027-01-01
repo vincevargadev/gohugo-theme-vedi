@@ -41,6 +41,7 @@ Installation and configuration instructions are in the
 - Built-in client-side search powered by Lunr
 - RSS 2.0, Atom, and JSON Feed output
 - Open Graph, Twitter Card, and Schema.org metadata
+- Per-page social share images generated automatically from page titles
 - Tags, categories, tag pages, and pagination
 - Automatic table of contents in the sidebar or as a shortcode
 - Heading anchor links for sharing sections

@@ -94,21 +94,91 @@
     {{- else if eq $purpose "share" -}}
         {{- $background := resources.Get "/img/share-card-bg.jpg" -}}
         {{- $mask := resources.Get "/img/share-image-mask.png" -}}
+        {{- $font := false -}}
+        {{- with $assets.shareFont -}}
+            {{- $font = resources.Get . -}}
+            {{- if not $font -}}
+                {{- warnf "vedi: params.assets.shareFont %q was not found under assets/." . -}}
+            {{- end -}}
+        {{- end -}}
         {{- if and $background $mask -}}
             {{- $portrait := $source.Fill "380x380 Center q90 png" -}}
             {{- $portrait = $portrait.Filter (images.Mask $mask) -}}
             {{- $card := $background.Filter (images.Overlay $portrait 740 125) -}}
-            {{- $title := site.Params.mastheadTitle | default site.Title | plainify -}}
+            {{- $masthead := site.Params.mastheadTitle | default site.Title | plainify -}}
             {{- $tagline := site.Params.tagline | default site.Params.description | default "" | plainify | truncate 48 -}}
+            {{- $perPageShareImages := ne $assets.perPageShareImages false -}}
+            {{- $page := .page -}}
+            {{- $usePageCard := and $page (not $page.IsHome) $perPageShareImages -}}
+            {{- $title := $masthead -}}
+            {{- $subtitle := $tagline -}}
             {{- $titleSize := 120 -}}
             {{- $titleY := 150 -}}
-            {{- if gt (len $title) 10 -}}
-                {{- $titleSize = 92 -}}
-                {{- $titleY = 172 -}}
+            {{- $titleLinespacing := 14 -}}
+            {{- $titleText := $title -}}
+            {{- $subtitleY := 320 -}}
+            {{- if $usePageCard -}}
+                {{- $pageTitle := $page.Title | plainify | htmlUnescape -}}
+                {{- if $pageTitle -}}
+                    {{- $title = $pageTitle -}}
+                {{- end -}}
+                {{- $subtitle = $masthead -}}
+                {{- $titleLen := strings.RuneCount $title -}}
+                {{- if gt $titleLen 72 -}}
+                    {{- $title = truncate 72 $title -}}
+                    {{- $titleLen = 72 -}}
+                {{- end -}}
+                {{- $maxChars := 13 -}}
+                {{- if gt $titleLen 60 -}}
+                    {{- $titleSize = 46 -}}
+                    {{- $maxChars = 28 -}}
+                {{- else if gt $titleLen 45 -}}
+                    {{- $titleSize = 50 -}}
+                    {{- $maxChars = 26 -}}
+                {{- else if gt $titleLen 26 -}}
+                    {{- $titleSize = 62 -}}
+                    {{- $maxChars = 21 -}}
+                {{- else if gt $titleLen 12 -}}
+                    {{- $titleSize = 76 -}}
+                    {{- $maxChars = 17 -}}
+                {{- else -}}
+                    {{- $titleSize = 96 -}}
+                    {{- $maxChars = 13 -}}
+                {{- end -}}
+                {{- $lines := slice -}}
+                {{- $line := "" -}}
+                {{- range split $title " " -}}
+                    {{- $word := . -}}
+                    {{- $candidate := cond (eq $line "") $word (printf "%s %s" $line $word) -}}
+                    {{- if and (gt (strings.RuneCount $candidate) $maxChars) (ne $line "") -}}
+                        {{- $lines = $lines | append $line -}}
+                        {{- $line = $word -}}
+                    {{- else -}}
+                        {{- $line = $candidate -}}
+                    {{- end -}}
+                {{- end -}}
+                {{- with $line -}}
+                    {{- $lines = $lines | append . -}}
+                {{- end -}}
+                {{- $titleText = delimit $lines "\n" -}}
+                {{- $titleLinespacing = div $titleSize 6 -}}
+                {{- $titleHeight := add (mul (len $lines) $titleSize) (mul (sub (len $lines) 1) $titleLinespacing) -}}
+                {{- $subtitleY = add $titleY (add $titleHeight 32) -}}
+            {{- else -}}
+                {{- if gt (len $title) 10 -}}
+                    {{- $titleSize = 92 -}}
+                    {{- $titleY = 172 -}}
+                {{- end -}}
             {{- end -}}
-            {{- $card = $card.Filter (images.Text $title (dict "color" "#f6f1e7" "size" $titleSize "x" 90 "y" $titleY)) -}}
-            {{- with $tagline -}}
-                {{- $card = $card.Filter (images.Text . (dict "color" "#d8cfc0" "size" 34 "x" 96 "y" 320)) -}}
+            {{- $titleOpts := dict "color" "#f6f1e7" "size" $titleSize "x" 90 "y" $titleY "linespacing" $titleLinespacing -}}
+            {{- $subtitleOpts := dict "color" "#d8cfc0" "size" 34 "x" 96 "y" $subtitleY -}}
+            {{- if $font -}}
+                {{- $titleOpts = merge $titleOpts (dict "font" $font) -}}
+                {{- $subtitleOpts = merge $subtitleOpts (dict "font" $font) -}}
+            {{- end -}}
+            {{- $card = $card.Filter (images.Text $titleText $titleOpts) -}}
+            {{- with $subtitle -}}
+                {{- $card = $card.Filter (images.Text . $subtitleOpts) -}}
             {{- end -}}
             {{- $resource = $card.Process "jpg q88" -}}
         {{- else -}}

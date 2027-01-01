@@ -28,6 +28,7 @@ by [Mark Otto](https://github.com/mdo). See the
 - Tags, categories, tag pages, and pagination
 - RSS 2.0, Atom, and JSON Feed output
 - Open Graph, Twitter Card, and Schema.org metadata
+- Per-page social share images generated automatically from page titles
 - One source image can generate the sidebar image, masthead image, favicons, app icons, logo, and share card through Hugo image processing
 - Configurable sidebar footer, social links, feed links, and sidebar visibility
 - Automatic table of contents in the sidebar or as a shortcode

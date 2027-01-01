@@ -56,6 +56,7 @@ it possible.
 - Tags, categories, tag pages, and pagination
 - RSS 2.0, Atom, and JSON Feed output
 - Open Graph, Twitter Card, and Schema.org metadata
+- Automatic per-page social share images generated with Hugo image processing
 - Table of contents support on pages and in the sidebar
 - Sidebar footer social links and feed links
 - Custom head and script partials for small additions
@@ -260,7 +261,7 @@ enableRobotsTXT = true
 | --- | --- | --- |
 | `description` | Site description | Used in meta descriptions, feeds, and manifest data. |
 | `keywords` | List of strings | Fallback meta keywords when a page has no `keywords` or `tags`. |
-| `tagline` | Short tagline | Used as the manifest `short_name` and generated share card subtitle. |
+| `tagline` | Short tagline | Used as the manifest `short_name` and the home page share card subtitle. |
 | `sidebarImage` | None | Explicit sidebar image path, relative to `assets/` or `static/`. Optional when `assets.sourceImage` is set. |
 | `mastheadTitle` | Site name | Link text in the fixed masthead. |
 | `mastheadTitleImage` | None | Set to `true` to generate a round masthead image from `assets.sourceImage`, or set an explicit image path relative to `assets/` or `static/`. |
@@ -282,7 +283,9 @@ enableRobotsTXT = true
 | `assets.icon_192` | None | Optional 192×192 manifest icon path relative to `static/`. Generated from `sourceImage` when omitted. |
 | `assets.icon_512` | None | Optional 512×512 manifest icon path relative to `static/`. Generated from `sourceImage` when omitted. |
 | `assets.logo` | `/img/open-graph-logo.png` | Square logo under `assets/` used for Schema.org metadata and feed icons, resized to 96×96. Generated from `sourceImage` when omitted. |
-| `assets.shareImage` | None | Default 1200×630 Open Graph and Twitter card image under `assets/`. Generated from `sourceImage` when omitted, otherwise the theme default share card is used. |
+| `assets.perPageShareImages` | `true` | Set to `false` to reuse the home page share card for every page without a `featuredImage`, instead of generating a card per page. |
+| `assets.shareFont` | None | Optional TrueType font under `assets/` used for generated share card text. Defaults to Hugo's built-in Go Regular font. |
+| `assets.shareImage` | None | Optional site-wide 1200×630 Open Graph and Twitter card image under `assets/`. Overrides generated cards when set. |
 | `assets.disable_fingerprinting` | `false` | Set to `true` to skip asset integrity hashes. |
 
 ### Site images and icons
@@ -304,13 +307,61 @@ Hugo then generates every image the theme needs from that single file:
 - An 80×80 WebP masthead image when `mastheadTitleImage = true`
 - A 96×96 PNG favicon, 180×180 Apple touch icon, and 192×192 and 512×512 home screen icons
 - A 512×512 square logo, plus a 96×96 copy for feeds and Schema.org metadata
-- A 1200×630 share card with the site title, tagline, and a circular crop of the source image
+- A 1200×630 home page share card with the masthead title, tagline, and a circular crop of the source image
 
 Purpose-specific settings override the generated image. Icon override paths
 are served from `static/`, while `assets.logo` and `assets.shareImage` are
 resolved from `assets/`. When no `sourceImage` is configured, the theme falls
 back to its built-in icons, logo, and share card. Per-page `featuredImage`
-resources still take precedence for that page's social preview.
+resources still take precedence for that page's cover and social preview.
+
+### Social share images
+
+When `assets.sourceImage` is configured, *vedi* generates `1200x630` JPEG
+social preview cards with Hugo image processing. The card contains:
+
+- A pre-built dark background image with a red accent bar on the left
+- A circular crop of `assets.sourceImage` on the right
+- A title in the upper left area
+- A smaller subtitle below the title
+
+The text is filled in automatically:
+
+- **Home page:** the title is `params.mastheadTitle` (falling back to the site
+  title), and the subtitle is `params.tagline` (falling back to the site
+  description).
+- **Other pages and posts:** the title is the page title, and the subtitle is
+  `params.mastheadTitle` (falling back to the site title). Long titles wrap to
+  fit the left side of the card, and very long titles are truncated.
+
+By default every page without a `featuredImage` gets its own generated card,
+which means `og:image` and `twitter:image` point to a page-specific image.
+Pages with a page bundle `featuredImage` continue to use that image instead.
+Setting `params.assets.shareImage` supplies one explicit image for the whole
+site and skips generated cards.
+
+The card text uses Hugo's built-in Go Regular font by default. To use another
+font, place a TrueType font file under `assets/` and set its path:
+
+```toml
+[params.assets]
+  shareFont = '/fonts/YourFont-Regular.ttf'
+```
+
+Each generated card is a small JPEG (roughly 35 to 55 KB in the showcase).
+Generating one per page adds disk usage and build time proportional to the
+number of pages. On the showcase example site, per-page cards add about
+1.4 MiB of generated images compared with reusing the home card. If that
+becomes a problem, opt out and reuse the home card everywhere:
+
+```toml
+[params.assets]
+  perPageShareImages = false
+```
+
+With per-page generation disabled, every page without a `featuredImage` uses
+the same `1200x630` home page card. The opt-out only affects generated cards;
+explicit `featuredImage` and `assets.shareImage` images are still used.
 
 ### Author and social links
 

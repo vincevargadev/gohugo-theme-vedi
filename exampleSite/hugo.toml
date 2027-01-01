@@ -71,6 +71,14 @@ refLinksErrorLevel = 'WARNING'
     # path is not configured.
     sourceImage = '/img/profile.webp'
 
+    # Generate a 1200x630 social share image for each page from its title.
+    # Set to false to reuse the home page share image for every page instead.
+    perPageShareImages = true
+
+    # Optional TrueType font for generated share card text, relative to ./assets.
+    # When omitted, Hugo's built-in Go Regular font is used.
+    # shareFont = '/fonts/YourFont-Regular.ttf'
+
     # Optional overrides, relative to ./static unless noted otherwise.
     # favicon = '/favicon.ico'
     # svgicon = '/favicon.svg'
