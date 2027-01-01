@@ -39,9 +39,6 @@ refLinksErrorLevel = 'WARNING'
   # "&copy;" and "{year}" will be replaced by © and the current year.
   footer = 'Built with <a href="https://github.com/vincevargadev/gohugo-theme-vedi" target="_blank" rel="noopener noreferrer">vedi</a>. Distributed under an MIT license.'
 
-  # Colour scheme. Options: red, orange, magenta, cyan, blue, brown
-  colorScheme = ''
-
   # Sections to be displayed in:
   # - main page
   # - RSS feeds
