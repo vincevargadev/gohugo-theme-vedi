@@ -259,3 +259,36 @@ update the code colors in style.css.
   /* GenericSubheading */ :where(:root[data-theme="dark"]) .chroma .gu { color:#79c0ff }
   /* GenericTraceback */ :where(:root[data-theme="dark"]) .chroma .gt { color:#ff7b72 }
   /* TextWhitespace */ :where(:root[data-theme="dark"]) .chroma .w { color:#6e7681 }
+
+/* Chroma line numbers in tables */
+/* Lay out the two cells as grid tracks so the line-number column fits its
+   widest number and the code column can scroll long lines without widening
+   the table. Block line numbers keep every number aligned with its code row. */
+.chroma .lntable {
+  display: block;
+  width: 100%;
+}
+.chroma .lntable tbody {
+  display: block;
+}
+.chroma .lntable tr {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+}
+.chroma .lntd:first-child {
+  white-space: nowrap;
+}
+.chroma .lntd:first-child pre {
+  padding-right: 0;
+}
+.chroma .lntd:nth-child(2) pre {
+  padding-left: 0;
+}
+.chroma .lnt {
+  display: block;
+  margin-right: 0;
+  padding: 0 1em 0 0;
+}
+.chroma .lntd:first-child .hl {
+  display: block;
+}

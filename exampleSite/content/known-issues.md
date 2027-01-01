@@ -27,7 +27,6 @@ This page is the single public checklist for known limitations and unfinished wo
 ## Theming and styling
 
 - Core colors and fonts are defined as CSS variables, but many colors are still hardcoded, so a custom palette may need extra overrides beyond the documented variables.
-- Advanced syntax highlighting (`linenos=table`) puts line numbers too close to the code. Fix the spacing between the line-number column and the code in the Chroma stylesheet.
 
 ## Documentation and showcase content
 
