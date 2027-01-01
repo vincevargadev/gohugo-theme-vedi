@@ -297,14 +297,3 @@ refLinksErrorLevel = 'WARNING'
   [minify.tdewolff]
     [minify.tdewolff.html]
       keepQuotes = true
-
-[build]
-  # This is used to dump and array of the class attributes, id attributes,
-  # and tags of every HTML element within your published site.
-  # This datd can be used as a source when removing unused CSS from site.
-  # For more see: https://gohugo.io/hugo-pipes/postprocess/#css-purging-with-postcss
-  [build.buildStats]
-    disableClasses = false
-    disableIDs = false
-    disableTags = false
-    enable = true
