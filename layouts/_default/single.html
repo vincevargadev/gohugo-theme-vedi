@@ -28,6 +28,12 @@
     </div>
     {{- end }}
 
+    {{- with .Resources.GetMatch .Params.featuredImage }}
+    <figure class="post-cover">
+        <img src="{{ .RelPermalink }}" alt="{{ $.Params.featuredImageAlt | default $.Title }}" width="{{ .Width }}" height="{{ .Height }}" fetchpriority="high">
+    </figure>
+    {{- end }}
+
     <div class="{{ $postType }}-body">
         {{ .Content }}
     </div>

@@ -11,6 +11,7 @@
     {{- $image := .Resources.GetMatch .Params.featuredImage }}
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:image" content="{{ $image.Permalink }}">
+    <meta name="twitter:image:alt" content="{{ .Params.featuredImageAlt | default .Title }}">
     {{- else -}}
     {{- $share := partial "assets/image.html" (dict "purpose" "share") }}
         {{- if $share.url }}

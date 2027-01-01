@@ -216,8 +216,10 @@ content/
 ```
 
 The page can then refer to those resources with relative links such as
-`![Diagram](diagram.png)` or use one as its social preview image with
-`featuredImage: cover.webp` in the front matter.
+`![Diagram](diagram.png)` or use one as its cover and social preview image
+with `featuredImage: cover.webp` in the front matter. Posts render the
+featured image as a cover below the post metadata, and social metadata uses
+the same image. Set `featuredImageAlt` to supply alt text for the cover.
 
 The documentation page itself is a leaf bundle. Its `screenshot-home.png` file
 lives next to `index.md` and is used as the page's featured image.
@@ -452,7 +454,8 @@ The rest of the article starts here.
 | `toc` | Set to `true` to render the table of contents in the sidebar instead of the normal sidebar. |
 | `math` | Set to `true` to load MathJax on the page. |
 | `mermaid` | Set to `true` to load Mermaid on pages with Mermaid diagrams. |
-| `featuredImage` | Page bundle resource used for social preview images and Schema.org data. |
+| `featuredImage` | Page bundle resource used as the post cover image and for social preview images and Schema.org data. |
+| `featuredImageAlt` | Alt text for the cover image. Defaults to the page title. |
 | `private` | Omits the page from the search index and Schema.org output. |
 | `searchable` | Set to `false` to keep a page out of the search index. |
 | `semanticType` | Set to `about` to use `AboutPage` in Schema.org output. |

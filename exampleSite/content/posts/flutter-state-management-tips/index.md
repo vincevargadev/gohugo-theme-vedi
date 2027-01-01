@@ -10,6 +10,8 @@ tags:
 categories:
   - Tutorials
 mermaid: true
+featuredImage: puppy-cover.jpg
+featuredImageAlt: "A golden retriever puppy sitting on grass in warm sunlight"
 ---
 
 This page is AI-generated fake content for theme demonstration purposes.

@@ -12,6 +12,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Add dark mode
 - Add an optional three-way System / Light / Dark theme selector in the sidebar
 - Add single-source Hugo image processing for sidebar, masthead, icons, logo, and share card
+- Render `featuredImage` page resources as post cover images
 - Add configurable footer text with `{year}` and `&copy;` replacements
 - Add configurable favicon, SVG icon, Apple touch icon, and manifest icon settings
 
