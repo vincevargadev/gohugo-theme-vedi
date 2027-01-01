@@ -6,8 +6,11 @@
       packages: { '[+]': ['mhchem'] },
     },
     loader: {
-      load: ['[tex]/mhchem', 'ui/safe']
+      load: ['[tex]/mhchem', 'ui/safe'],
+      paths: {
+        'mathjax-mhchem-extension': 'https://cdn.jsdelivr.net/npm/@mathjax/mathjax-mhchem-font-extension@4.1.3'
+      }
     },
   };
 </script>
-<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@4.1.3/tex-mml-chtml.js"></script>
