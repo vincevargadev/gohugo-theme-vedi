@@ -30,3 +30,6 @@ hugo_stats.json
 
 # Ignore the .npmrc file.
 .npmrc
+
+# Generated Hugo resource cache for the example site.
+/exampleSite/resources
