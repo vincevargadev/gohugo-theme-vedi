@@ -8,8 +8,7 @@
 {{- end -}}
 
 {{- $publisher := site.Params.seo.publisher | default site.Title -}}
-{{- $logo := resources.Get (site.Params.assets.logo | default "/img/open-graph-logo.png") -}}
-{{- $logo = $logo.Resize "96x96" }}
+{{- $logo := partial "assets/image.html" (dict "purpose" "logo-96") -}}
 
 {{- $siteAuthorName := "" }}
 {{- $siteAuthorTwitter := "" }}
@@ -77,9 +76,9 @@
             "name": {{ $publisher }},
             "logo": {
                 "@type": "ImageObject",
-                "url": {{ $logo.Permalink | absURL }},
-                "width": "{{ $logo.Width }}",
-                "height": "{{ $logo.Height }}"
+                "url": {{ $logo.permalink | absURL }},
+                "width": "{{ $logo.width }}",
+                "height": "{{ $logo.height }}"
             }
         }
     }

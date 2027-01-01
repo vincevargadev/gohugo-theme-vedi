@@ -60,6 +60,24 @@ it possible.
 - Sidebar footer social links and feed links
 - Custom head and script partials for small additions
 
+### Screenshots
+
+Desktop views:
+
+| Light, sidebar open | Light, sidebar closed |
+| --- | --- |
+| {{< img src="desktop-light-sidebar-open.webp" alt="vedi home page in light mode with the sidebar open" >}} | {{< img src="desktop-light-sidebar-closed.webp" alt="vedi home page in light mode with the sidebar closed" >}} |
+| **Dark, sidebar open** | **Dark, sidebar closed** |
+| {{< img src="desktop-dark-sidebar-open.webp" alt="vedi home page in dark mode with the sidebar open" >}} | {{< img src="desktop-dark-sidebar-closed.webp" alt="vedi home page in dark mode with the sidebar closed" >}} |
+
+Mobile views:
+
+| Light, sidebar open | Light, sidebar closed |
+| --- | --- |
+| {{< img src="mobile-light-sidebar-open.webp" alt="vedi mobile home page in light mode with the sidebar open" width="180" >}} | {{< img src="mobile-light-sidebar-closed.webp" alt="vedi mobile home page in light mode with the sidebar closed" width="180" >}} |
+| **Dark, sidebar open** | **Dark, sidebar closed** |
+| {{< img src="mobile-dark-sidebar-open.webp" alt="vedi mobile home page in dark mode with the sidebar open" width="180" >}} | {{< img src="mobile-dark-sidebar-closed.webp" alt="vedi mobile home page in dark mode with the sidebar closed" width="180" >}} |
+
 ---
 
 ## Prerequisites and installation
@@ -141,6 +159,7 @@ A typical site using *vedi* looks like this:
 my-site/
   assets/
     img/
+      profile.webp
   content/
     _index.md
     posts/
@@ -154,15 +173,16 @@ my-site/
       custom-head.html
       custom-scripts.html
   static/
-    profile.webp
   hugo.toml
 ```
 
 - `content/` holds Markdown pages and page bundles.
 - `layouts/` holds optional template overrides. Files placed here replace files
   with the same path in the theme.
-- `assets/` holds resources processed by Hugo Pipes, such as a custom logo.
-- `static/` holds files copied to the output as-is, such as `profile.webp`.
+- `assets/` holds resources processed by Hugo Pipes, such as `img/profile.webp`
+  and optional custom logo or share images.
+- `static/` holds files copied to the output as-is, such as a CV or a custom
+  icon you want to override directly.
 - `hugo.toml` configures the site, menus, feeds, taxonomies, and theme
   parameters.
 
@@ -221,11 +241,15 @@ enableRobotsTXT = true
   description = 'A short site description used in meta tags and feeds.'
   keywords = ['hugo', 'software', 'writing']
   tagline = 'Notes on software and other things'
-  sidebarImage = '/profile.webp'
   mastheadTitle = 'My Site'
+  mastheadTitleImage = true
   sidebarIntro = 'Hello, <em>reader</em>'
   sidebarTagline = 'A short introduction in the sidebar.'
-  footer = 'Built with <a href="https://github.com/vincevargadev/gohugo-theme-vedi">vedi</a>.'
+  footer = 'Built with <a href="https://github.com/vincevargadev/gohugo-theme-vedi">vedi</a>. &copy; {year}'
+
+  # Optional: generate icons, images, logo, and share card from one source.
+  [params.assets]
+    sourceImage = '/img/profile.webp'
 ```
 
 ### Theme parameters
@@ -234,12 +258,13 @@ enableRobotsTXT = true
 | --- | --- | --- |
 | `description` | Site description | Used in meta descriptions, feeds, and manifest data. |
 | `keywords` | List of strings | Fallback meta keywords when a page has no `keywords` or `tags`. |
-| `tagline` | Short tagline | Used as the manifest `short_name`. |
-| `sidebarImage` | `/profile.webp` | Image at the top of the sidebar. |
+| `tagline` | Short tagline | Used as the manifest `short_name` and generated share card subtitle. |
+| `sidebarImage` | None | Explicit sidebar image path, relative to `assets/` or `static/`. Optional when `assets.sourceImage` is set. |
 | `mastheadTitle` | Site name | Link text in the fixed masthead. |
+| `mastheadTitleImage` | None | Set to `true` to generate a round masthead image from `assets.sourceImage`, or set an explicit image path relative to `assets/` or `static/`. |
 | `sidebarIntro` | HTML string | Intro line in the sidebar. HTML is allowed. |
 | `sidebarTagline` | HTML string | Description below the sidebar intro. HTML is allowed. |
-| `footer` | HTML string | Footer text in the sidebar. |
+| `footer` | HTML string | Footer text in the sidebar. Supports HTML. `{year}` is replaced with the current year and `&copy;` with `©`. |
 | `showSidebarFooter` | `true` | Set to `false` to hide the sidebar footer text. |
 | `showColorSchemeToggle` | `true` | Set to `false` to hide the sidebar System / Light / Dark selector and omit its before-paint script. |
 | `mainSections` | `['posts']` | Sections included in the home page, feeds, and search index. |
@@ -248,8 +273,42 @@ enableRobotsTXT = true
 | `readmore` | `true` | Show a Read more link when a post has a summary divider. |
 | `feedSize` | `25` | Number of items in each feed. |
 | `recentPostsSize` | `6` | Number of posts shown in the Latest posts list. |
-| `assets.logo` | `/img/open-graph-logo.png` | Default social share and feed logo, relative to `assets/`. |
+| `assets.sourceImage` | None | Source image under `assets/` used to generate missing images and icons with Hugo image processing. |
+| `assets.favicon` | None | Optional favicon path relative to `static/`. Defaults to a generated 96×96 PNG when `sourceImage` is set, or `/favicon.ico` otherwise. |
+| `assets.svgicon` | None | Optional SVG icon path relative to `static/`. |
+| `assets.apple_touch_icon` | None | Optional 180×180 Apple touch icon path relative to `static/`. Generated from `sourceImage` when omitted. |
+| `assets.icon_192` | None | Optional 192×192 manifest icon path relative to `static/`. Generated from `sourceImage` when omitted. |
+| `assets.icon_512` | None | Optional 512×512 manifest icon path relative to `static/`. Generated from `sourceImage` when omitted. |
+| `assets.logo` | `/img/open-graph-logo.png` | Square logo under `assets/` used for Schema.org metadata and feed icons, resized to 96×96. Generated from `sourceImage` when omitted. |
+| `assets.shareImage` | None | Default 1200×630 Open Graph and Twitter card image under `assets/`. Generated from `sourceImage` when omitted, otherwise the theme default share card is used. |
 | `assets.disable_fingerprinting` | `false` | Set to `true` to skip asset integrity hashes. |
+
+### Site images and icons
+
+For most sites, add one square image under `assets/` and point
+`params.assets.sourceImage` at it:
+
+```toml
+[params]
+  mastheadTitleImage = true
+
+  [params.assets]
+    sourceImage = '/img/profile.webp'
+```
+
+Hugo then generates every image the theme needs from that single file:
+
+- A 240×240 WebP sidebar image
+- An 80×80 WebP masthead image when `mastheadTitleImage = true`
+- A 96×96 PNG favicon, 180×180 Apple touch icon, and 192×192 and 512×512 home screen icons
+- A 512×512 square logo, plus a 96×96 copy for feeds and Schema.org metadata
+- A 1200×630 share card with the site title, tagline, and a circular crop of the source image
+
+Purpose-specific settings override the generated image. Icon override paths
+are served from `static/`, while `assets.logo` and `assets.shareImage` are
+resolved from `assets/`. When no `sourceImage` is configured, the theme falls
+back to its built-in icons, logo, and share card. Per-page `featuredImage`
+resources still take precedence for that page's social preview.
 
 ### Author and social links
 
@@ -1667,6 +1726,9 @@ Colors, typography, and layout dimensions are defined as CSS variables in
 :root {
   --font-body: "Palatino Linotype", "Book Antiqua", Palatino, serif;
   --font-heading: sans-serif;
+  --font-sidebar: "PT Sans", Helvetica, Arial, sans-serif;
+  --font-code: Menlo, Monaco, "Courier New", monospace;
+  --font-masthead: var(--font-body);
   --font-size-base: 1.25em;
   --color-bg: #fff;
   --color-bg-secondary: #f9f9f9;
@@ -1677,14 +1739,19 @@ Colors, typography, and layout dimensions are defined as CSS variables in
   --color-link-sidebar: #841212;
   --color-border: #eee;
   --color-accent: #ac4142;
+  --color-on-accent: #fff;
+  --color-code-bg: #f7f7f7;
+  --color-code-text: #1f2328;
 }
 ```
 
 Dark mode overrides these values for `@media (prefers-color-scheme: dark)` and
 for an explicit `data-theme="dark"` selection. Token selectors use `:where()`
 with zero specificity, so custom `:root` declarations in `custom-head.html`
-continue to win in every theme. Some component-specific colors remain
-hardcoded in the stylesheet.
+continue to win in every theme. Component tokens cover callout blocks, code
+blocks, forms, search highlights, the sidebar, masthead colors, and social link
+hover colors, so a custom palette can override them without editing the
+stylesheet.
 
 ### Theme selector
 
@@ -1733,7 +1800,8 @@ theme:
 </style>
 ```
 
-You can also change `--font-body` and `--font-heading`. For deeper changes,
+You can also change `--font-body`, `--font-heading`, `--font-sidebar`,
+`--font-code`, and `--font-masthead`. For deeper changes,
 override `assets/css/style.css` in your project or adjust the Chroma colors in
 `assets/css/syntax.css`.
 

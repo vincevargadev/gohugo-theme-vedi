@@ -1,8 +1,9 @@
     <div class="sidebar-item footer">
     {{- if ne site.Params.showSidebarFooter false }}
-    <p>
-        Built with <a href="https://github.com/vincevargadev/gohugo-theme-vedi" target="_blank" rel="noopener noreferrer">vedi</a>. Distributed under an MIT license.
-    </p>
+    {{- $footer := site.Params.footer | default `Built with <a href="https://github.com/vincevargadev/gohugo-theme-vedi" target="_blank" rel="noopener noreferrer">vedi</a>. Distributed under an MIT license.` }}
+    {{- $footer = replace $footer "{year}" (now.Format "2006") }}
+    {{- $footer = replace $footer "&copy;" "©" }}
+    <p>{{ $footer | safeHTML }}</p>
     {{- end }}
     {{- if ne site.Params.showColorSchemeToggle false }}
     <fieldset class="color-scheme-toggle" aria-label="{{ i18n "theme" | default "Theme" }}">

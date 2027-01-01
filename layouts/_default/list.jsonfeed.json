@@ -35,9 +35,9 @@
   "home_page_url": {{ printf "%s?utm_source=json_feed" site.BaseURL  | absURL | jsonify }},
   {{ with .OutputFormats.Get "JSON" }}"feed_url": {{ .Permalink | absURL | jsonify }},{{ end }}
   {{ with site.Params.description}}"description": {{ site.Params.description | jsonify }},{{ end }}
-  {{- $logo := resources.Get (site.Params.assets.logo | default "/img/open-graph-logo.png") }}{{ $logo = $logo.Resize "96x96" }}
-  "icon": {{ $logo.Permalink | jsonify }},
-  "favicon": {{ $logo.Permalink | jsonify }},
+  {{- $logo := partial "assets/image.html" (dict "purpose" "logo-96") }}
+  "icon": {{ $logo.permalink | jsonify }},
+  "favicon": {{ $logo.permalink | jsonify }},
   {{ with $authorName }}"authors": [
     {
       "name": {{ . | jsonify }}{{ with $authorTwitter }},

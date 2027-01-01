@@ -42,8 +42,8 @@
     {{ printf `<link href=%q rel=%q type=%q title=%q />` .RelPermalink $rel .MediaType.Type .Name | safeHTML }}
     {{- end -}}
     {{- end }}
-    {{ $logo := resources.Get (site.Params.assets.logo | default "/img/open-graph-logo.png") }}{{ $logo = $logo.Resize "96x96" }}<icon>{{ $logo.Permalink | absURL }}</icon>
-    <logo>{{ $logo.Permalink | absURL }}</logo>{{ if or (not (eq $authorEmail "")) (not (eq $authorName "")) }}
+    {{ $logo := partial "assets/image.html" (dict "purpose" "logo-96") }}<icon>{{ $logo.permalink | absURL }}</icon>
+    <logo>{{ $logo.permalink | absURL }}</logo>{{ if or (not (eq $authorEmail "")) (not (eq $authorName "")) }}
     <author>
         {{ with $authorName }}<name>{{ . }}</name>{{ end }}
         {{ with $authorEmail }}<email>{{ . | html }}</email>{{ end }}

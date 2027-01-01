@@ -10,28 +10,11 @@ This page is the single public checklist for known limitations and unfinished wo
 - Keyboard focus order does not follow the visible layout when the sidebar is open. The sidebar comes before the toggle in the DOM, so tabbing from the toggle skips the sidebar and moves into the main content.
 - The sidebar's no-JavaScript behavior still needs work and should remain fully usable and accessible without JavaScript. The rest of the site is intended to remain fully functional without scripts, with features such as search and diagrams treated as optional enhancements.
 
-## Social previews, icons, and metadata
-
-- The showcase still uses the inherited Ed artwork for its favicon, Apple touch icon, and default share image (`assets/img/open-graph-logo.png`, 200×200). These should be replaced with properly sized images based on the showcase profile image.
-- `layouts/partials/head.html` hardcodes `/favicon-96x96.png`, `/favicon.svg`, `/site.webmanifest`, and the Apple web app title `vincevarga.dev`. Some of those files are missing and return 404 on the live site, and the generated manifest lives at `/manifest.webmanifest`.
-- The `params.assets` favicon, SVG icon, and Apple touch icon settings are commented out and not wired into the templates. Theme users cannot configure favicons, app icons, or manifest icon paths without editing the theme.
-- Social share previews still show the Ed wordmark, including on `vincevarga.dev`. The default Open Graph and Twitter card image should use a suitably sized *vedi* or user-provided image. Per-post images already work through `featuredImage`, so the remaining gap is the site-wide default.
-- Check whether Hugo image processing can resize one uploaded large image for the sidebar, top app bar, Apple touch icon, share image, and home screen icons. If practical, theme users should provide a single source image and let Hugo generate the required sizes.
-
 ## Features and enhancements
 
 - There is no author sign-off or bio block at the end of posts.
 - There is no built-in series feature for grouping related posts.
 - There is no prompt to add the site to the home screen after a configurable number of visits.
-
-## Theming and styling
-
-- Core colors and fonts are defined as CSS variables, but many colors are still hardcoded, so a custom palette may need extra overrides beyond the documented variables.
-
-## Documentation and showcase content
-
-- The README still describes many inherited Ed features and does not clearly present the features and focus of *vedi*, such as automatic light and dark mode and the developer focus.
-- The screenshots still use old Ed light-theme assets, including `exampleSite/content/documentation/screenshot-home.png`. Replace them with current *vedi* screenshots for mobile and desktop, light and dark mode, sidebar open and closed, and later the no-JavaScript-compatible sidebar.
 
 ## Example site configuration
 

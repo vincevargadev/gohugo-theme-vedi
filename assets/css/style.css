@@ -4,10 +4,15 @@
   /* Typography */
   --font-body: "Palatino Linotype", "Book Antiqua", Palatino, serif;
   --font-heading: sans-serif;
+  --font-masthead: var(--font-body);
+  --font-sidebar: "PT Sans", Helvetica, Arial, sans-serif;
+  --font-code: Menlo, Monaco, "Courier New", monospace;
   --font-size-base: 1.25em; /* 20px / 16px = 1.25em */
   /* Layout - Masthead dimensions */
   --masthead-padding-y: 12px;
   --masthead-content-height: 1.8rem; /* Matches the masthead title line height */
+  --masthead-image-size: 40px;
+  --masthead-image-gap: 14px;
   --masthead-height: calc(var(--masthead-padding-y) * 2 + var(--masthead-content-height) + env(safe-area-inset-top));
   /* Colors - Light theme */
   --color-bg: #fff;
@@ -38,13 +43,24 @@
   --color-callout-warning-bg: rgba(154, 103, 0, 0.08);
   --color-callout-caution-bg: rgba(207, 34, 46, 0.08);
   /* Component colors - Light theme */
+  --color-on-accent: #fff;
   --color-code-bg: #f7f7f7;
   --color-code-text: #1f2328;
+  --color-deleted: #AA3232;
   --color-form-border: #ccc;
+  --color-form-border-focus: #5e5e5e;
+  --color-form-placeholder: #d4dada;
   --color-form-text: #000;
+  --color-hover-subtle: rgba(127, 127, 127, 0.12);
   --color-masthead-title: #000;
   --color-masthead-title-stroke: #fff;
   --color-mermaid-bg: transparent;
+  --color-rule-highlight: #fff;
+  --color-search-highlight: rgb(255, 255, 84);
+  --color-sidebar-border-subtle: rgba(255, 255, 255, 0.1);
+  --color-sidebar-hover-bg: rgba(255, 255, 255, 0.1);
+  --color-sidebar-toc: rgba(255, 255, 255, 0.8);
+  --shadow-top-of-site: drop-shadow(0 2px 5px rgba(0, 0, 0, 0.3));
   --color-social-neutral-hover: #000;
   --color-social-neutral-hover-backdrop: transparent;
   --color-social-linkedin-hover: #2366c2;
@@ -52,6 +68,7 @@
   --color-social-email-hover: #ffb500;
   --font-weight-sidebar-link: 600;
   --sidebar-toggle-icon-bg: linear-gradient(to bottom, #555, #555 20%, #fff 20%, #fff 40%, #555 40%, #555 60%, #fff 60%, #fff 80%, #555 80%, #555 100%);
+  --sidebar-toggle-icon-bg-active: linear-gradient(to bottom, #fff, #fff 20%, #555 20%, #555 40%, #fff 40%, #fff 60%, #555 60%, #555 80%, #fff 80%, #fff 100%);
 }
 
 @media (prefers-color-scheme: dark) {
@@ -252,11 +269,11 @@ hr {
   margin: 1.5rem 0;
   border: 0;
   border-top: 1px solid var(--color-border);
-  border-bottom: 1px solid #fff;
+  border-bottom: 1px solid var(--color-rule-highlight);
 }
 
 mark {
-  color: white;
+  color: var(--color-on-accent);
   background-color: var(--color-link);
 }
 
@@ -376,8 +393,8 @@ main#main {
 }
 
 .masthead-title {
-  color: #505050;
-  font-family: var(--font-body);
+  color: var(--color-masthead-title);
+  font-family: var(--font-masthead);
   font-size: 1.8rem;
   line-height: 1;
   margin: 0;
@@ -385,6 +402,22 @@ main#main {
   display: flex;
   align-items: center;
   justify-content: center;
+}
+
+body.has-masthead-image {
+  --masthead-content-height: var(--masthead-image-size);
+  --masthead-height: calc(var(--masthead-padding-y) * 2 + var(--masthead-content-height) + env(safe-area-inset-top));
+}
+
+.masthead-title img {
+  display: inline-block;
+  flex: none;
+  width: var(--masthead-image-size);
+  height: var(--masthead-image-size);
+  margin: 0 var(--masthead-image-gap) 0 0;
+  border-radius: 50%;
+  opacity: 1;
+  transition: opacity 0.15s ease-in-out;
 }
 /*
   Sidebar
@@ -415,7 +448,7 @@ main#main {
   width: 16rem;
   z-index: 300;
   overflow-y: auto;
-  font-family: "PT Sans", Helvetica, Arial, sans-serif;
+  font-family: var(--font-sidebar);
   font-size: 0.875rem;
   color: var(--color-text-sidebar);
   border-right: 0.5px solid var(--color-border-sidebar);
@@ -467,24 +500,24 @@ main#main {
 }
 
 .sidebar-nav {
-  border-bottom: 0.5px solid rgba(255, 255, 255, 0.1);
+  border-bottom: 0.5px solid var(--color-sidebar-border-subtle);
 }
 
 .sidebar-nav-item {
   display: block;
   padding: 0.5rem 1rem;
-  border-top: 0.5px solid rgba(255, 255, 255, 0.1);
+  border-top: 0.5px solid var(--color-sidebar-border-subtle);
 }
 
 a.sidebar-nav-item-toc {
-  color: rgba(255, 255, 255, 0.8);
+  color: var(--color-sidebar-toc);
 }
 
 .sidebar-nav-item.active,
 a.sidebar-nav-item:hover,
 a.sidebar-nav-item:focus {
   text-decoration: none;
-  background-color: rgba(255, 255, 255, 0.1);
+  background-color: var(--color-sidebar-hover-bg);
   border-color: transparent;
 }
 
@@ -527,14 +560,14 @@ a.sidebar-nav-item:focus {
 
 .sidebar-toggle:active,
 #sidebar-toggle:checked ~ .sidebar-toggle {
-  color: #fff;
+  color: var(--color-on-accent);
   background-color: var(--color-accent);
   border-color: var(--color-bg-sidebar-toggle-active);
 }
 
 .sidebar-toggle:active .sidebar-toggle-icon,
 #sidebar-toggle:checked ~ .sidebar-toggle .sidebar-toggle-icon {
-  background-image: linear-gradient(to bottom, #fff, #fff 20%, #555 20%, #555 40%, #fff 40%, #fff 60%, #555 60%, #555 80%, #fff 80%, #fff 100%);
+  background-image: var(--sidebar-toggle-icon-bg-active);
 }
 
 @media print {
@@ -581,7 +614,7 @@ ins {
 
 del {
   text-decoration: line-through;
-  color: #AA3232;
+  color: var(--color-deleted);
 }
 
 u {
@@ -746,11 +779,11 @@ a.tag {
   border: 1px solid var(--color-link);
   border-radius: 9999px;
   transition: background-color 100ms, color 100ms;
-  font-family: sans-serif;
+  font-family: var(--font-heading);
 }
 a.tag:hover {
   background: var(--color-link);
-  color: #fff;
+  color: var(--color-on-accent);
 }
 
 .tags ul {
@@ -809,7 +842,7 @@ a.external:after {
   text-decoration: none;
 }
 .top-of-site-link svg {
-  filter: drop-shadow(0 2px 5px rgba(0, 0, 0, 0.3));
+  filter: var(--shadow-top-of-site);
 }
 
 .top-of-site-link[data-visible=true] {
@@ -826,7 +859,7 @@ main [id] {
 
 code,
 pre {
-  font-family: Menlo, Monaco, "Courier New", monospace;
+  font-family: var(--font-code);
 }
 
 code {
@@ -894,7 +927,7 @@ pre code {
 .form-input:focus {
   box-shadow: none;
   outline: none;
-  border-color: #5e5e5e;
+  border-color: var(--color-form-border-focus);
 }
 
 .form-item {
@@ -919,7 +952,7 @@ pre code {
 }
 
 ::placeholder {
-  color: #d4dada;
+  color: var(--color-form-placeholder);
 }
 
 .hide-element {
@@ -928,7 +961,7 @@ pre code {
 
 .search-item {
   font-weight: bold;
-  background-color: rgb(255, 255, 84);
+  background-color: var(--color-search-highlight);
 }
 
 .search-error,
@@ -1019,12 +1052,12 @@ html[data-color-scheme-js] .color-scheme-toggle {
 }
 
 .color-scheme-option:hover span {
-  background-color: rgba(127, 127, 127, 0.12);
+  background-color: var(--color-hover-subtle);
 }
 
 .color-scheme-option input:checked + span {
   background-color: var(--color-accent);
-  color: #fff;
+  color: var(--color-on-accent);
 }
 
 .color-scheme-option input:focus-visible + span {

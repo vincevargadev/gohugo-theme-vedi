@@ -11,11 +11,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Add dark mode
 - Add an optional three-way System / Light / Dark theme selector in the sidebar
+- Add single-source Hugo image processing for sidebar, masthead, icons, logo, and share card
+- Add configurable footer text with `{year}` and `&copy;` replacements
+- Add configurable favicon, SVG icon, Apple touch icon, and manifest icon settings
 
 ### Changed
 
 - Make sidebar social icon hover colors consistent in light and dark mode, with a yellow email hover
 - Ensure sidebar toggle can be toggled with keyboard only.
+- Replace inherited Ed artwork with vedi icons, logo, and share card
+- Expand CSS variables to cover component colors and typography
+- Generate social preview metadata and manifest icons from configured assets
+- Rewrite README and documentation with current desktop and mobile screenshots
+- Fix hardcoded favicon, manifest, and Apple web app title links in the head
 
 ### Removed
 

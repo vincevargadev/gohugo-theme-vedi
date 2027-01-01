@@ -6,7 +6,8 @@
       itemtype="https://schema.org/WebPage"
       id="top-of-site">
     {{ partial "head.html" . }}
-    <body>
+    {{- $mastheadImage := partial "assets/image.html" (dict "purpose" "masthead") }}
+    <body{{ if $mastheadImage.url }} class="has-masthead-image"{{ end }}>
         <div id="top-of-site-anchor"></div>
         {{/* Sidebar lives outside the masthead to avoid stacking context issues */}}
         {{ if .Params.toc }}

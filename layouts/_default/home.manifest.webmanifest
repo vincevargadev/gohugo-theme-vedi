@@ -1,5 +1,7 @@
 {{- $url := "index.html?source=pwa" -}}
 {{- $uuid := sha1 (printf "%s/%s" site.BaseURL $url) -}}
+{{- $icon192 := partial "assets/image.html" (dict "purpose" "icon-192") -}}
+{{- $icon512 := partial "assets/image.html" (dict "purpose" "icon-512") -}}
 {
   "$schema": "https://json.schemastore.org/web-manifest",
   "id": "{{ substr $uuid 0 8 }}-{{ substr $uuid 8 4 }}-5{{ substr $uuid 13 3 }}-{{ substr $uuid 16 1 }}9{{ substr $uuid 17 2 }}-{{ substr $uuid 21 12 }}",
@@ -21,12 +23,18 @@
       "url": {{ $m.URL | jsonify }}
     }{{ end }}{{ end }}
   ],
-  "icons": [{{ $t := slice 192 512 }}{{ range $t }}
+  "icons": [
     {
-      "src": "/icon-{{ . }}.png",
-      "type": "image/png",
-      "sizes": "{{ . }}x{{ . }}",
+      "src": {{ $icon192.url | jsonify }},
+      "type": {{ $icon192.type | default "image/png" | jsonify }},
+      "sizes": "192x192",
       "purpose": "any maskable"
-    }{{ if ne . 512 }},{{ end }}{{- end }}
+    },
+    {
+      "src": {{ $icon512.url | jsonify }},
+      "type": {{ $icon512.type | default "image/png" | jsonify }},
+      "sizes": "512x512",
+      "purpose": "any maskable"
+    }
   ]
 }

@@ -4,17 +4,20 @@
     <meta property="og:type" content="{{ if .IsPage }}article{{ else }}website{{ end }}">
     <meta property="og:url" content="{{ .Permalink }}">
 
-{{- $logo := resources.Get (site.Params.assets.logo | default "/img/open-graph-logo.png" ) -}}
-
 {{- if and .IsPage .Params.featuredImage -}}
     {{- $image := .Resources.GetMatch .Params.featuredImage }}
     <meta property="og:image" content="{{ $image.Permalink }}">
     <meta property="og:image:width" content="{{ $image.Width }}">
     <meta property="og:image:height" content="{{ $image.Height }}">
-{{- else }}
-    <meta property="og:image" content="{{ $logo.Permalink }}">
-    <meta property="og:image:width" content="{{ $logo.Width }}">
-    <meta property="og:image:height" content="{{ $logo.Height }}">
+{{- else -}}
+    {{- $share := partial "assets/image.html" (dict "purpose" "share") }}
+    {{- if $share.url }}
+    <meta property="og:image" content="{{ $share.permalink }}">
+        {{- if and $share.width $share.height }}
+    <meta property="og:image:width" content="{{ $share.width }}">
+    <meta property="og:image:height" content="{{ $share.height }}">
+        {{- end }}
+    {{- end }}
 {{- end -}}
 
 {{- if .IsPage -}}

@@ -27,16 +27,17 @@ refLinksErrorLevel = 'WARNING'
   # May be overridden by .Keywords or .Tags in front matter.
   keywords = ['hugo', 'vedi', 'hugo theme', 'developer', 'minimal', 'responsive', 'clean']
 
-  # Used in site header
+  # Short tagline used as the manifest short_name and generated share card subtitle.
   tagline = 'a Hugo theme for software developers'
 
-  # Profile image used in the sidebar
-  sidebarImage = '/profile.webp'
+  # Used in site header. Set mastheadTitleImage to true to generate a round
+  # masthead image from assets.sourceImage.
   mastheadTitle = 'vedi'
+  mastheadTitleImage = true
   sidebarIntro = 'veni, <em>vedi</em>, vici'
   sidebarTagline = '<em>vedi</em> is a lightweight, beautiful Hugo theme for software developers and other technical content writers. Batteries included.'
 
-  # Custom footer text on left sidebar. Use HTMl if needed.
+  # Custom footer text on left sidebar. Use HTML if needed.
   # "&copy;" and "{year}" will be replaced by © and the current year.
   footer = 'Built with <a href="https://github.com/vincevargadev/gohugo-theme-vedi" target="_blank" rel="noopener noreferrer">vedi</a>. Distributed under an MIT license.'
 
@@ -45,7 +46,7 @@ refLinksErrorLevel = 'WARNING'
   # - RSS feeds
   # - search index
   # - ...
-  mainSections = ['posts', 'dramas', 'narratives', 'poems']
+  mainSections = ['posts']
 
   # Posts date format, for example: 2006-01-02
   dateFormat = ':date_long'
@@ -63,19 +64,24 @@ refLinksErrorLevel = 'WARNING'
   # Show the System / Light / Dark theme selector in the sidebar footer (default: true)
   showColorSchemeToggle = true
 
-  # Site icons, relative to ./static
+  # Site images. An optional single source image under assets/ can generate
+  # the sidebar image, masthead image, icons, logo, and share card.
   [params.assets]
-    # favicon.ico for legacy browsers
-    favicon = ''
+    # Source image under assets/ used to generate images when a purpose-specific
+    # path is not configured.
+    sourceImage = '/img/profile.webp'
 
-    # A single SVG icon with a light/dark version for modern browsers
-    svgicon = ''
+    # Optional overrides, relative to ./static unless noted otherwise.
+    # favicon = '/favicon.ico'
+    # svgicon = '/favicon.svg'
+    # apple_touch_icon = '/apple-touch-icon.png'
+    # icon_192 = '/icon-192.png'
+    # icon_512 = '/icon-512.png'
+    # Relative to ./assets
+    # logo = '/img/open-graph-logo.png'
+    # shareImage = '/img/share-card.jpg'
 
-    # 180×180 PNG image for Apple devices
-    apple_touch_icon = ''
-
-    # Logo image, relative to ./assets
-    logo = '/img/open-graph-logo.png'
+    svgicon = '/favicon.svg'
     disable_fingerprinting = false
 
   [params.seo]
@@ -83,7 +89,6 @@ refLinksErrorLevel = 'WARNING'
     # The site.Title  will be used if empty.
     publisher = 'Vince Varga'
 
-  showAuthor = true
   [params.author]
     name = 'Vince Varga'
     email = 'vince@vincevarga.dev'
@@ -108,7 +113,7 @@ refLinksErrorLevel = 'WARNING'
     # required languages below.
     #
     # For more see: https://lunrjs.com/guides/language_support.html
-    languages = ['en', 'es']
+    languages = ['en']
 
 [languages]
   [languages.en]

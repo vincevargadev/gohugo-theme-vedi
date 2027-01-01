@@ -1,0 +1,179 @@
+{{- /*
+    Resolve a site image for a specific purpose.
+
+    Input: dict "purpose" "<name>"
+    Purposes:
+      sidebar, masthead, favicon, svgicon, apple-touch-icon,
+      icon-192, icon-512, logo, logo-96, share
+
+    When params.assets.sourceImage is set (a file under assets/), missing
+    purpose-specific images are generated from that single source with Hugo
+    image processing. Explicit settings override generated images.
+
+    Returns a dict with resource, url, permalink, width, height, and type.
+*/ -}}
+{{- $purpose := .purpose -}}
+{{- $assets := site.Params.assets | default dict -}}
+{{- $raw := "" -}}
+{{- $mastheadFromSource := false -}}
+{{- $source := false -}}
+
+{{- with $assets.sourceImage -}}
+    {{- $source = resources.Get . -}}
+    {{- if not $source -}}
+        {{- warnf "vedi: params.assets.sourceImage %q was not found under assets/." . -}}
+    {{- end -}}
+{{- end -}}
+
+{{- if eq $purpose "sidebar" -}}
+    {{- $raw = site.Params.sidebarImage | default "" -}}
+{{- else if eq $purpose "masthead" -}}
+    {{- with site.Params.mastheadTitleImage -}}
+        {{- if eq (printf "%T" .) "bool" -}}
+            {{- $mastheadFromSource = true -}}
+        {{- else -}}
+            {{- $raw = . -}}
+        {{- end -}}
+    {{- end -}}
+{{- else if eq $purpose "favicon" -}}
+    {{- $raw = $assets.favicon | default "" -}}
+{{- else if eq $purpose "svgicon" -}}
+    {{- $raw = $assets.svgicon | default "" -}}
+{{- else if eq $purpose "apple-touch-icon" -}}
+    {{- $raw = $assets.apple_touch_icon | default "" -}}
+{{- else if eq $purpose "icon-192" -}}
+    {{- $raw = $assets.icon_192 | default "" -}}
+{{- else if eq $purpose "icon-512" -}}
+    {{- $raw = $assets.icon_512 | default "" -}}
+{{- else if or (eq $purpose "logo") (eq $purpose "logo-96") -}}
+    {{- $raw = $assets.logo | default "" -}}
+{{- else if eq $purpose "share" -}}
+    {{- $raw = $assets.shareImage | default "" -}}
+{{- end -}}
+
+{{- $resource := false -}}
+{{- $url := "" -}}
+
+{{- /* Explicit sidebar and masthead paths can live in assets/ or static/. */ -}}
+{{- if and $raw (or (eq $purpose "sidebar") (eq $purpose "masthead")) -}}
+    {{- $resource = resources.Get $raw -}}
+    {{- if not $resource -}}
+        {{- $url = $raw -}}
+    {{- end -}}
+{{- end -}}
+
+{{- /* Explicit logo and share images are assets/ resources. */ -}}
+{{- if and $raw (or (eq $purpose "logo") (eq $purpose "share")) -}}
+    {{- $resource = resources.Get $raw -}}
+    {{- if not $resource -}}
+        {{- warnf "vedi: params.assets image %q was not found under assets/." $raw -}}
+    {{- end -}}
+{{- end -}}
+
+{{- /* Explicit icons are paths under static/ (or site root URLs). */ -}}
+{{- if and $raw (or (eq $purpose "favicon") (eq $purpose "svgicon") (eq $purpose "apple-touch-icon") (eq $purpose "icon-192") (eq $purpose "icon-512")) -}}
+    {{- $url = $raw -}}
+{{- end -}}
+
+{{- /* Derive missing images from the single source image. */ -}}
+{{- if and (not $resource) (not $url) $source -}}
+    {{- if eq $purpose "sidebar" -}}
+        {{- $resource = $source.Fill "240x240 Center webp q85" -}}
+    {{- else if and (eq $purpose "masthead") $mastheadFromSource -}}
+        {{- $resource = $source.Fill "80x80 Center webp q85" -}}
+    {{- else if eq $purpose "apple-touch-icon" -}}
+        {{- $resource = $source.Fill "180x180 Center png" -}}
+    {{- else if eq $purpose "favicon" -}}
+        {{- $resource = $source.Fill "96x96 Center png" -}}
+    {{- else if eq $purpose "icon-192" -}}
+        {{- $resource = $source.Fill "192x192 Center png" -}}
+    {{- else if eq $purpose "icon-512" -}}
+        {{- $resource = $source.Fill "512x512 Center png" -}}
+    {{- else if eq $purpose "logo" -}}
+        {{- $resource = $source.Fill "512x512 Center png" -}}
+    {{- else if eq $purpose "share" -}}
+        {{- $background := resources.Get "/img/share-card-bg.jpg" -}}
+        {{- $mask := resources.Get "/img/share-image-mask.png" -}}
+        {{- if and $background $mask -}}
+            {{- $portrait := $source.Fill "380x380 Center q90 png" -}}
+            {{- $portrait = $portrait.Filter (images.Mask $mask) -}}
+            {{- $card := $background.Filter (images.Overlay $portrait 740 125) -}}
+            {{- $title := site.Params.mastheadTitle | default site.Title | plainify -}}
+            {{- $tagline := site.Params.tagline | default site.Params.description | default "" | plainify | truncate 48 -}}
+            {{- $titleSize := 120 -}}
+            {{- $titleY := 150 -}}
+            {{- if gt (len $title) 10 -}}
+                {{- $titleSize = 92 -}}
+                {{- $titleY = 172 -}}
+            {{- end -}}
+            {{- $card = $card.Filter (images.Text $title (dict "color" "#f6f1e7" "size" $titleSize "x" 90 "y" $titleY)) -}}
+            {{- with $tagline -}}
+                {{- $card = $card.Filter (images.Text . (dict "color" "#d8cfc0" "size" 34 "x" 96 "y" 320)) -}}
+            {{- end -}}
+            {{- $resource = $card.Process "jpg q88" -}}
+        {{- else -}}
+            {{- $resource = $source.Fill "1200x630 Center q85 jpg" -}}
+        {{- end -}}
+    {{- end -}}
+{{- end -}}
+
+{{- /* Resolve logo-96 after the logo itself has been selected. */ -}}
+{{- if and (eq $purpose "logo-96") (not $resource) (not $url) -}}
+    {{- $logo := partial "assets/image.html" (dict "purpose" "logo") -}}
+    {{- if $logo.resource -}}
+        {{- $resource = $logo.resource.Fill "96x96 Center png" -}}
+    {{- else -}}
+        {{- $url = $logo.url -}}
+    {{- end -}}
+{{- end -}}
+
+{{- /* Built-in theme fallbacks when no source image is configured. */ -}}
+{{- if and (not $resource) (not $url) (not $source) -}}
+    {{- if eq $purpose "favicon" -}}
+        {{- $url = "/favicon.ico" -}}
+    {{- else if eq $purpose "svgicon" -}}
+        {{- $url = "/favicon.svg" -}}
+    {{- else if eq $purpose "apple-touch-icon" -}}
+        {{- $url = "/apple-touch-icon.png" -}}
+    {{- else if eq $purpose "icon-192" -}}
+        {{- $url = "/icon-192.png" -}}
+    {{- else if eq $purpose "icon-512" -}}
+        {{- $url = "/icon-512.png" -}}
+    {{- end -}}
+{{- end -}}
+
+{{- if and (eq $purpose "logo") (not $resource) (not $url) -}}
+    {{- $resource = resources.Get "/img/open-graph-logo.png" -}}
+{{- end -}}
+
+{{- if and (eq $purpose "logo-96") (not $resource) (not $url) -}}
+    {{- $logo := resources.Get "/img/open-graph-logo.png" -}}
+    {{- $resource = $logo.Fill "96x96 Center png" -}}
+{{- end -}}
+
+{{- if and (eq $purpose "share") (not $resource) (not $url) -}}
+    {{- $resource = resources.Get "/img/share-card.jpg" -}}
+{{- end -}}
+
+{{- $result := dict "resource" false "url" "" "permalink" "" "width" 0 "height" 0 "type" "" -}}
+{{- with $resource -}}
+    {{- $result = dict "resource" . "url" .RelPermalink "permalink" .Permalink "width" .Width "height" .Height "type" .MediaType.Type -}}
+{{- else -}}
+    {{- with $url -}}
+        {{- $type := "" -}}
+        {{- $ext := path.Ext . | lower -}}
+        {{- if eq $ext ".ico" -}}
+            {{- $type = "image/x-icon" -}}
+        {{- else if eq $ext ".svg" -}}
+            {{- $type = "image/svg+xml" -}}
+        {{- else if eq $ext ".png" -}}
+            {{- $type = "image/png" -}}
+        {{- else if or (eq $ext ".jpg") (eq $ext ".jpeg") -}}
+            {{- $type = "image/jpeg" -}}
+        {{- else if eq $ext ".webp" -}}
+            {{- $type = "image/webp" -}}
+        {{- end -}}
+        {{- $result = dict "resource" false "url" (. | relURL) "permalink" (. | absURL) "width" 0 "height" 0 "type" $type -}}
+    {{- end -}}
+{{- end -}}
+{{- return $result -}}

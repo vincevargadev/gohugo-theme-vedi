@@ -12,7 +12,9 @@
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:image" content="{{ $image.Permalink }}">
     {{- else -}}
-    {{- $logo := resources.Get (site.Params.assets.logo | default "/img/open-graph-logo.png" ) }}
+    {{- $share := partial "assets/image.html" (dict "purpose" "share") }}
+        {{- if $share.url }}
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:image" content="{{ $logo.Permalink }}">
+    <meta name="twitter:image" content="{{ $share.permalink }}">
+        {{- end }}
     {{- end -}}

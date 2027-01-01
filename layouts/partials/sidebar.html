@@ -2,9 +2,12 @@
 <input type="checkbox" class="sidebar-checkbox" id="sidebar-toggle" aria-hidden="true" tabindex="-1">
 
 <aside class="sidebar" id="sidebar">
+    {{- $sidebarImage := partial "assets/image.html" (dict "purpose" "sidebar") }}
+    {{- if $sidebarImage.url }}
     <div class="sidebar-item sidebar-image">
-        <img src="{{site.Params.SidebarImage}}">
+        <img src="{{ $sidebarImage.url }}" alt=""{{ if $sidebarImage.width }} width="{{ $sidebarImage.width }}" height="{{ $sidebarImage.height }}"{{ end }}>
     </div>
+    {{- end }}
     <div class="sidebar-item sidebar-intro">
         <p>{{ site.Params.SidebarIntro | safeHTML }}</p>
     </div>
