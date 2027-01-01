@@ -9,7 +9,6 @@ This page is the single public checklist for known limitations and unfinished wo
 - Opening the sidebar does not dim or blur the main content with a backdrop overlay.
 - Keyboard focus order does not follow the visible layout when the sidebar is open. The sidebar comes before the toggle in the DOM, so tabbing from the toggle skips the sidebar and moves into the main content.
 - The sidebar's no-JavaScript behavior still needs work and should remain fully usable and accessible without JavaScript. The rest of the site is intended to remain fully functional without scripts, with features such as search and diagrams treated as optional enhancements.
-- Sidebar footer social icon hover colors are inconsistent. GitHub, LinkedIn, and Farcaster use brand colors, X and email fall back to body text, and dark-mode contrast has only been adjusted for GitHub. Review the full hover palette in light and dark mode.
 
 ## Social previews, icons, and metadata
 

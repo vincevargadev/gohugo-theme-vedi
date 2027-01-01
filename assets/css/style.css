@@ -46,6 +46,7 @@
   --color-masthead-title-stroke: #fff;
   --color-mermaid-bg: transparent;
   --color-social-neutral-hover: #000;
+  --color-social-neutral-hover-backdrop: transparent;
   --color-social-linkedin-hover: #2366c2;
   --color-social-farcaster-hover: #7959ff;
   --color-social-email-hover: #b8860b;
@@ -89,7 +90,8 @@
     --color-masthead-title: #fff;
     --color-masthead-title-stroke: #060606;
     --color-mermaid-bg: #f9f9f9;
-    --color-social-neutral-hover: #fff;
+    --color-social-neutral-hover: #000;
+    --color-social-neutral-hover-backdrop: #fff;
     --color-social-linkedin-hover: #4a8cff;
     --color-social-farcaster-hover: #9a8cff;
     --color-social-email-hover: #ffd700;
@@ -133,7 +135,8 @@
   --color-masthead-title: #fff;
   --color-masthead-title-stroke: #060606;
   --color-mermaid-bg: #f9f9f9;
-  --color-social-neutral-hover: #fff;
+  --color-social-neutral-hover: #000;
+  --color-social-neutral-hover-backdrop: #fff;
   --color-social-linkedin-hover: #4a8cff;
   --color-social-farcaster-hover: #9a8cff;
   --color-social-email-hover: #ffd700;
@@ -1047,6 +1050,18 @@ html[data-color-scheme-js] .color-scheme-toggle {
 .sidebar p.social a.x:hover,
 .sidebar p.social a.x:focus {
   color: var(--color-social-neutral-hover);
+}
+
+.sidebar p.social .social-icon-backdrop {
+  fill: transparent;
+  transition: fill 0.2s ease;
+}
+
+.sidebar p.social a.github:hover .social-icon-backdrop,
+.sidebar p.social a.github:focus .social-icon-backdrop,
+.sidebar p.social a.x:hover .social-icon-backdrop,
+.sidebar p.social a.x:focus .social-icon-backdrop {
+  fill: var(--color-social-neutral-hover-backdrop);
 }
 
 .sidebar p.social a.linkedin:hover,
