@@ -22,7 +22,7 @@ This page is the single public checklist for known limitations and unfinished wo
 
 - There is no author sign-off or bio block at the end of posts.
 - There is no built-in series feature for grouping related posts.
-- There is no prompt to add the site to the home screen after a configurable number of visits, and no offline cache or service worker for previously visited pages.
+- There is no prompt to add the site to the home screen after a configurable number of visits.
 
 ## Theming and styling
 
