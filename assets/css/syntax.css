@@ -292,3 +292,23 @@ update the code colors in style.css.
 .chroma .lntd:first-child .hl {
   display: block;
 }
+
+/* The generated dark theme uses the same gray for line numbers and highlighted
+   rows, which hides the line number on highlighted lines. Use a subtle
+   highlight tint and a brighter line-number color that contrasts in dark mode. */
+@media (prefers-color-scheme: dark) {
+  :where(:root:not([data-theme="light"])) .chroma .hl {
+    background-color: rgba(110, 118, 129, 0.25);
+  }
+  :where(:root:not([data-theme="light"])) .chroma .lnt,
+  :where(:root:not([data-theme="light"])) .chroma .ln {
+    color: #8b949e;
+  }
+}
+:where(:root[data-theme="dark"]) .chroma .hl {
+  background-color: rgba(110, 118, 129, 0.25);
+}
+:where(:root[data-theme="dark"]) .chroma .lnt,
+:where(:root[data-theme="dark"]) .chroma .ln {
+  color: #8b949e;
+}
