@@ -49,7 +49,7 @@
   --color-social-neutral-hover-backdrop: transparent;
   --color-social-linkedin-hover: #2366c2;
   --color-social-farcaster-hover: #7959ff;
-  --color-social-email-hover: #b8860b;
+  --color-social-email-hover: #ffb500;
   --font-weight-sidebar-link: 600;
   --sidebar-toggle-icon-bg: linear-gradient(to bottom, #555, #555 20%, #fff 20%, #fff 40%, #555 40%, #555 60%, #fff 60%, #fff 80%, #555 80%, #555 100%);
 }
