@@ -37,7 +37,6 @@ This page is the single public checklist for known limitations and unfinished wo
 ## Example site configuration
 
 - The `categories` taxonomy comment in `exampleSite/hugo.toml` says it was removed, but the taxonomy is still configured and one demo post uses a category. Update the configuration and comment consistently.
-- The copyright year in the example site configuration is hardcoded instead of generated.
 
 ## Performance and quality
 

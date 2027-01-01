@@ -214,7 +214,7 @@ This section covers the settings most sites need.
 ```toml
 baseURL = 'https://example.com/'
 title = 'My Site'
-copyright = '© 2026 Your Name'
+copyright = '© {year} Your Name'
 enableRobotsTXT = true
 
 [params]
@@ -1637,7 +1637,7 @@ Hugo's alternative output formats.
 ```
 
 - `feedSize` limits the number of items in each feed.
-- `copyright` and the site author populate feed metadata.
+- `copyright` and the site author populate feed metadata. The `{year}` placeholder in `copyright` is replaced with the current year.
 - `mainSections` controls which posts appear in the home feed.
 - Each post's `description` or summary is used for feed summaries.
 

@@ -1,8 +1,9 @@
 # You may need to change this line for your real project.
 baseURL = 'https://vedi.vincevarga.dev/'
 
-# A "copyright"-line to be added to RSS/Atom files and the footer.
-copyright = '© 2026 Vince Varga'
+# A "copyright" line added to RSS and Atom feed metadata.
+# "{year}" is replaced with the current year.
+copyright = '© {year} Vince Varga'
 
 # Keep title short to prevent overflow.
 # There’s no official guidance on this, but 40 characters for
