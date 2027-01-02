@@ -54,6 +54,31 @@ Mobile:
 | **Dark, sidebar open** | **Dark, sidebar closed** |
 | <img src="exampleSite/content/documentation/mobile-dark-sidebar-open.webp" alt="Mobile dark theme with sidebar open" width="220"> | <img src="exampleSite/content/documentation/mobile-dark-sidebar-closed.webp" alt="Mobile dark theme with sidebar closed" width="220"> |
 
+## Updating screenshots
+
+Screenshots are captured by a small Go program in `scripts/screenshots`. Run it
+from the repository root:
+
+```bash
+go run ./scripts/screenshots
+```
+
+Requirements:
+
+- Hugo on `PATH`
+- Google Chrome or Chromium on macOS, or available as `google-chrome`, `chromium`, or `chrome` on Linux, or set `CHROME_PATH`
+- ImageMagick's `magick` command on `PATH`
+
+The script builds `exampleSite` into a temporary directory, serves it on
+localhost, and drives headless Chrome through the DevTools Protocol. It captures
+desktop `1440x900` and mobile `390x844` views in light and dark mode with the
+sidebar open and closed, then uses ImageMagick to update the documentation
+screenshots, `exampleSite/content/documentation/screenshot-home.png`,
+`images/screenshot.png`, and `images/tn.png`.
+
+Pass `-url` to capture an already-running site instead of building the example
+site. Other flags include `-repo`, `-chrome`, and `-out-root`.
+
 ## Installing and using vedi
 
 The theme requires Hugo 0.173.2 or newer and can be installed as a Hugo Module.

@@ -16,6 +16,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Generate per-page social share cards from page titles by default, with a `perPageShareImages` opt-out and configurable `shareFont`
 - Add configurable footer text with `{year}` and `&copy;` replacements
 - Add configurable favicon, SVG icon, Apple touch icon, and manifest icon settings
+- Add a Go screenshot capture script for documentation and theme listing images
 
 ### Changed
 
