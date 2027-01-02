@@ -33,7 +33,7 @@ refLinksErrorLevel = 'WARNING'
   # Used in site header. Set mastheadTitleImage to true to generate a round
   # masthead image from assets.sourceImage.
   mastheadTitle = 'vedi'
-  mastheadTitleImage = true
+  mastheadTitleImage = false
   sidebarIntro = 'veni, <em>vedi</em>, vici'
   sidebarTagline = '<em>vedi</em> is a lightweight, beautiful Hugo theme for software developers and other technical content writers. Batteries included.'
 
