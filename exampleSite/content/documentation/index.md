@@ -67,17 +67,17 @@ Desktop views:
 
 | Light, sidebar open | Light, sidebar closed |
 | --- | --- |
-| {{< img src="desktop-light-sidebar-open.webp" alt="vedi home page in light mode with the sidebar open" >}} | {{< img src="desktop-light-sidebar-closed.webp" alt="vedi home page in light mode with the sidebar closed" >}} |
+| {{< img src="desktop-light-sidebar-open.webp" alt="vedi home page in light mode with the sidebar open" link="true" >}} | {{< img src="desktop-light-sidebar-closed.webp" alt="vedi home page in light mode with the sidebar closed" link="true" >}} |
 | **Dark, sidebar open** | **Dark, sidebar closed** |
-| {{< img src="desktop-dark-sidebar-open.webp" alt="vedi home page in dark mode with the sidebar open" >}} | {{< img src="desktop-dark-sidebar-closed.webp" alt="vedi home page in dark mode with the sidebar closed" >}} |
+| {{< img src="desktop-dark-sidebar-open.webp" alt="vedi home page in dark mode with the sidebar open" link="true" >}} | {{< img src="desktop-dark-sidebar-closed.webp" alt="vedi home page in dark mode with the sidebar closed" link="true" >}} |
 
 Mobile views:
 
 | Light, sidebar open | Light, sidebar closed |
 | --- | --- |
-| {{< img src="mobile-light-sidebar-open.webp" alt="vedi mobile home page in light mode with the sidebar open" width="180" >}} | {{< img src="mobile-light-sidebar-closed.webp" alt="vedi mobile home page in light mode with the sidebar closed" width="180" >}} |
+| {{< img src="mobile-light-sidebar-open.webp" alt="vedi mobile home page in light mode with the sidebar open" width="180" link="true" >}} | {{< img src="mobile-light-sidebar-closed.webp" alt="vedi mobile home page in light mode with the sidebar closed" width="180" link="true" >}} |
 | **Dark, sidebar open** | **Dark, sidebar closed** |
-| {{< img src="mobile-dark-sidebar-open.webp" alt="vedi mobile home page in dark mode with the sidebar open" width="180" >}} | {{< img src="mobile-dark-sidebar-closed.webp" alt="vedi mobile home page in dark mode with the sidebar closed" width="180" >}} |
+| {{< img src="mobile-dark-sidebar-open.webp" alt="vedi mobile home page in dark mode with the sidebar open" width="180" link="true" >}} | {{< img src="mobile-dark-sidebar-closed.webp" alt="vedi mobile home page in dark mode with the sidebar closed" width="180" link="true" >}} |
 
 ---
 
@@ -142,7 +142,7 @@ hugo server --buildDrafts
 Open the local URL printed by Hugo, usually
 `http://localhost:1313/`. The showcase home page should look like this:
 
-{{< img src="screenshot-home.png" alt="The vedi showcase home page" >}}
+{{< img src="screenshot-home.png" alt="The vedi showcase home page" link="true" >}}
 
 For a production build:
 
@@ -709,7 +709,7 @@ with *vedi*:
 | --- | --- | --- |
 | `toc` | None | Insert the page table of contents. |
 | `link` | `src`, `title`, `class`, `target`, `rel`, `hreflang` | Link with optional attributes. `src` is converted with `absURL`. |
-| `img` | `src`, `alt`, `width`, `height`, `class` | Image tag with optional attributes. |
+| `img` | `src`, `alt`, `width`, `height`, `class`, `link` | Image tag with optional attributes. Set `link="true"` to wrap the image in a new-tab link to the full image. |
 | `abbr` | `title`, `text` | Abbreviation with a tooltip. |
 | `callout` | Type, optional `title` | Styled note, tip, important, warning, or caution block. |
 | `raw-html` | Inner content | Output raw HTML without Markdown processing. |

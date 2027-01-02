@@ -1,5 +1,13 @@
-<img src="{{ .Get "src" }}"
+{{- $src := .Get "src" -}}
+{{- $link := .Get "link" -}}
+{{- if and $link (ne $link "false") -}}
+<a href="{{ $src }}" target="_blank" rel="noopener noreferrer">
+{{- end -}}
+<img src="{{ $src }}"
      {{- with .Get "alt" }} alt="{{ . }}"{{ end }}
      {{- with .Get "width" }} width="{{ . }}"{{ end }}
      {{- with .Get "height" }} height="{{ . }}"{{ end }}
      {{- with .Get "class" }} class="{{ . }}"{{ end }}>
+{{- if and $link (ne $link "false") -}}
+</a>
+{{- end -}}
